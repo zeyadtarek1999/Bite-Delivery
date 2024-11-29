@@ -1,0 +1,30 @@
+
+import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
+import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
+
+import '../../features/first_feature/presentation/screens/feature_screen.dart';
+
+class AppRoutes {
+
+  /// CommonRoutes
+  static String homeScreenRoute = 'homeScreen';
+  static String splashScreenRoute = 'splashScreen';
+  static String onBoardingScreenRoute = 'onBoardingScreen';
+
+  /// TouristRoutes
+
+
+
+
+  /// GuideRoutes
+
+  static get routes {
+    return {
+      /// CommonRoutes
+
+      AppRoutes.homeScreenRoute: (context) => const HomeScreen(),
+      AppRoutes.splashScreenRoute: (context) => const SplashScreen(),
+      AppRoutes.onBoardingScreenRoute: (context) => const OnBoardingScreen(),
+    };
+  }
+}

@@ -1,0 +1,75 @@
+name: satourz
+description: "A new satourz."
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.3 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  dio: ^5.4.3+1
+  flutter_bloc: ^8.1.5
+  bloc: ^8.1.4
+  shared_preferences: ^2.2.3
+  internet_connection_checker: ^1.0.0+1
+  get_it: ^7.7.0
+  dartz: ^0.10.1
+  flutter_svg: ^2.0.10+1
+  flutter_screenutil: ^5.9.1
+  sqflite: ^2.3.3+1
+  easy_localization: ^3.0.7
+  fluttertoast: ^8.2.5
+  permission_handler: ^11.3.1
+  url_launcher: ^6.3.0
+  pretty_dio_logger: ^1.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.11
+  flutter_gen_runner:
+#  flutter_native_splash: ^2.4.3
+#
+#flutter_native_splash:
+#  color: "#231F20"  # Background color of the splash screen
+#  image: assets/images/logo.png  # Path to your splash screen image
+#  android: true  # Enable splash screen for Android
+#  ios: true  # Enable splash screen for iOS
+#  web: false  # Disable splash for web (if not needed)
+#  android_icon: true  # Optional: Use your app icon for Android splash screen
+#  ios_icon: true  # Optional: Use your app icon for iOS splash screen
+
+flutter_gen:
+  output: lib/gen/ # Optional (default: lib/gen/)
+  line_length: 80 # Optional (default: 80)
+
+  integrations:
+    flutter_svg: true
+    flare_flutter: true
+    rive: true
+    lottie: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/languages/
+    - assets/fonts/
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Cairo-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800

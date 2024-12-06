@@ -5,8 +5,7 @@ part 'sign_up_tourist_state.dart';
 
 class SignUpTouristCubit extends Cubit<SignUpTouristState> {
   SignUpTouristCubit() : super(SignUpTouristInitial()) {
-    // Initialize with validation data for password
-    emit(SignUpTouristPasswordValidated(
+     emit(SignUpTouristPasswordValidated(
       isLengthValid: false,
       isUpperCaseValid: false,
       isNumberValid: false,
@@ -28,20 +27,30 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
   bool _isPasswordValidNumber = false;
   bool _isPasswordValid = false;
 
-  // Toggle Password Visibility and Emit State
   void togglePasswordVisibility() {
     _isPasswordVisible = !_isPasswordVisible;
-    emit(SignUpTouristPasswordVisibilityChanged()); // Emit state change
+    emit(SignUpTouristPasswordValidated(
+      isLengthValid: _isPasswordValidLength,
+      isUpperCaseValid: _isPasswordValidUpperCase,
+      isNumberValid: _isPasswordValidNumber,
+      isPasswordValid: _isPasswordValid,
+      rememberMe: _rememberMe,
+    ));
   }
 
-  // Toggle Confirm Password Visibility and Emit State
   void toggleConfirmPasswordVisibility() {
     _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
-    emit(SignUpTouristConfirmPasswordVisibilityChanged()); // Emit state change
+    emit(SignUpTouristPasswordValidated(
+      isLengthValid: _isPasswordValidLength,
+      isUpperCaseValid: _isPasswordValidUpperCase,
+      isNumberValid: _isPasswordValidNumber,
+      isPasswordValid: _isPasswordValid,
+      rememberMe: _rememberMe,
+    ));
   }
 
-  // Toggle Remember Me State
-  void toggleRememberMe(bool value) {
+
+   void toggleRememberMe(bool value) {
     _rememberMe = value;
     emit(SignUpTouristPasswordValidated(
       isLengthValid: _isPasswordValidLength,
@@ -52,8 +61,7 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
     ));
   }
 
-  // Validate Password and Emit Validation State
-  void validatePassword(String password) {
+   void validatePassword(String password) {
     _isPasswordValidLength = password.length >= 8;
     _isPasswordValidUpperCase = RegExp(r'^(?=.*[A-Z])').hasMatch(password);
     _isPasswordValidNumber = RegExp(r'^(?=.*\d)').hasMatch(password);

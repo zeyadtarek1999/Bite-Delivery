@@ -1,4 +1,5 @@
 
+import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_add_phone_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_screen_tourist.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
@@ -16,6 +17,7 @@ class AppRoutes {
 
   /// TouristRoutes
   static String signUpScreenTouristRoute = 'signUpScreenTourist';
+  static String signUpAddPhoneTouristRoute = 'signUpAddPhoneTourist';
 
 
 
@@ -36,6 +38,7 @@ class AppRoutes {
       /// TouristRoutes
 
       AppRoutes.signUpScreenTouristRoute: (context) => const SignUpScreenTourist(),
+      AppRoutes.signUpAddPhoneTouristRoute: (context) => const SignUpAddPhoneTourist(),
 
 
 

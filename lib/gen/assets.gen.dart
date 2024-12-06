@@ -55,6 +55,10 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/Saudi_Arabia_logo.png
+  AssetGenImage get saudiArabiaLogo =>
+      const AssetGenImage('assets/icons/Saudi_Arabia_logo.png');
+
   /// File path: assets/icons/back_arrow.svg
   SvgGenImage get backArrow => const SvgGenImage('assets/icons/back_arrow.svg');
 
@@ -62,7 +66,7 @@ class $AssetsIconsGen {
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
   /// List of all assets
-  List<dynamic> get values => [backArrow, logo];
+  List<dynamic> get values => [saudiArabiaLogo, backArrow, logo];
 }
 
 class $AssetsImagesGen {

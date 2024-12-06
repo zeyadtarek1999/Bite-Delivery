@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/core/validations/app_validation.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_up_tourist_cubit.dart';
@@ -241,7 +242,7 @@ class SignUpScreenTourist extends StatelessWidget {
                   text: LocaleKeys.createAccount.tr(),
                   textStyle: Theme.of(context).textTheme.headlineSmall,
                   onPressed: () {
-                    log('Sign Up button pressed');
+                    Navigator.pushNamed(context, AppRoutes.signUpAddPhoneTouristRoute);
                   },
                 ),
                 SizedBox(height: 50.h),

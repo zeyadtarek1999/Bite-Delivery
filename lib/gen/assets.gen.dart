@@ -71,8 +71,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/onboard1.svg
   SvgGenImage get onboard1 => const SvgGenImage('assets/images/onboard1.svg');
 
+  /// File path: assets/images/onboard2.svg
+  SvgGenImage get onboard2 => const SvgGenImage('assets/images/onboard2.svg');
+
+  /// File path: assets/images/onboard3.svg
+  SvgGenImage get onboard3 => const SvgGenImage('assets/images/onboard3.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values => [onboard1];
+  List<SvgGenImage> get values => [onboard1, onboard2, onboard3];
 }
 
 class $AssetsLanguagesGen {

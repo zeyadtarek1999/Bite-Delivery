@@ -77,36 +77,36 @@ class CustomTextFormFieldWidget extends StatelessWidget {
             border: withBorders
                 ? OutlineInputBorder(
                     borderSide:
-                        BorderSide(color: AppColors.mainColor, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(22.r),
+                        BorderSide(color: AppColors.brown, width: 0.5.w),
+                    borderRadius: BorderRadius.circular(18.r),
                   )
                 : OutlineInputBorder(
                     borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(22.r),
+                    borderRadius: BorderRadius.circular(18.r),
                   ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.mainColor, width: 0.5.w),
-              borderRadius: BorderRadius.circular(22.r),
+              borderSide: BorderSide(color: AppColors.brown, width: 0.5.w),
+              borderRadius: BorderRadius.circular(18.r),
             ),
             errorBorder: withBorders
                 ? OutlineInputBorder(
                     borderSide:
                         BorderSide(color: AppColors.error, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(22.r),
+                    borderRadius: BorderRadius.circular(18.r),
                   )
                 : OutlineInputBorder(
                     borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(22.r),
+                    borderRadius: BorderRadius.circular(18.r),
                   ),
             focusedErrorBorder: withBorders
                 ? OutlineInputBorder(
                     borderSide:
                         BorderSide(color: AppColors.error, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(22.r),
+                    borderRadius: BorderRadius.circular(18.r),
                   )
                 : OutlineInputBorder(
                     borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(22.r),
+                    borderRadius: BorderRadius.circular(18.r),
                   ),
           ),
         )

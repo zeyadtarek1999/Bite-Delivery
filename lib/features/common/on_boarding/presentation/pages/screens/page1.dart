@@ -21,14 +21,14 @@ class OnBoardingPage1 extends StatelessWidget {
                 SizedBox(width: 16.w),
                 Text(
                   'Sartourz',
-                  style: Theme.of(context).textTheme.headlineLarge,
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.white ,fontSize: 28.sp ,fontWeight: FontWeight.w400),
                   textAlign: TextAlign.center,
                 ),
               ],
             ),
             SizedBox(height: 70.h),
             Assets.images.onboard1.svg(width: 250.w, height: 250.h),
-            SizedBox(height: 30.h),
+            SizedBox(height: 50.h),
             Text(
               'تسطيع ان تخطط رحلتك بحرية تامة دون قيود!',
               style: Theme.of(context).textTheme.headlineSmall,

@@ -9,6 +9,7 @@ import 'package:satourz/features/common/on_boarding/presentation/pages/screens/p
 import 'package:satourz/features/common/on_boarding/presentation/pages/screens/page3.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
+import 'dart:ui' as ui;
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
@@ -37,93 +38,95 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => OnBoardingCubit(),
-      child: Scaffold(
-        backgroundColor: AppColors.bgColor,
-        resizeToAvoidBottomInset: true,
-        appBar: const CustomAppBar(
-          showBackArrow: true,
-          title: '',
-          showLanguageButton: true,
-          showTitle: false,
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                onPageChanged: _onPageChanged,
-                children: const [
-                  OnBoardingPage1(),
-                  OnBoardingPage2(),
-                  OnBoardingPage3(),
-                ],
-              ),
-            ),
-            // Page indicator (dots)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 20.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(3, (index) {
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    margin: EdgeInsets.symmetric(horizontal: 5.w),
-                    height: 8.h,
-                    width: _pageIndex == index ? 24.w : 8.w,
-                    decoration: BoxDecoration(
-                      color: _pageIndex == index
-                          ? AppColors.mainColor
-                          : AppColors.hintColor,
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                  );
-                }),
-              ),
-            ),
-            if (_pageIndex != 2)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomElevatedButtonWidget(
-                  btnWidth: 150.w,
-                  btnHeight: 50.h,
-                  text: 'Back',
-                  onPressed: _pageIndex > 0
-                      ? () {
-                    _pageController.previousPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.ease,
-                    );
-                  }
-                      : () {},
+      child: Directionality(
+        textDirection: ui.TextDirection.ltr,
+        child: Scaffold(
+          backgroundColor: AppColors.bgColor,
+          resizeToAvoidBottomInset: true,
+          appBar: const CustomAppBar(
+            showBackArrow: true,
+            title: '',
+            showLanguageButton: true,
+            showTitle: false,
+          ),
+          body: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: _onPageChanged,
+                  children: const [
+                    OnBoardingPage1(),
+                    OnBoardingPage2(),
+                    OnBoardingPage3(),
+                  ],
                 ),
-                SizedBox(width: 10.w),
-                CustomElevatedButtonWidget(
-                  btnWidth: 150.w,
-                  btnHeight: 50.h,
-                  text: 'Next',
-                  onPressed: _pageIndex < 2
-                      ? () {
-                    _pageController.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.ease,
-                    );
-                  }
-                      : () {},
-                ),
-              ],
-            ),
-             if (_pageIndex == 2)
-              CustomElevatedButtonWidget(
-                btnWidth: 200.w,
-                btnHeight: 50.h,
-                text: 'Start App',
-                onPressed: () {
-                  Navigator.pushReplacementNamed(
-                      context, AppRoutes.homeScreenRoute);
-                },
               ),
-          ],
+              // Page indicator (dots)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 20.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(3, (index) {
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      margin: EdgeInsets.symmetric(horizontal: 5.w),
+                      height: 8.h,
+                      width: _pageIndex == index ? 24.w : 8.w,
+                      decoration: BoxDecoration(
+                        color: _pageIndex == index
+                            ? AppColors.mainColor
+                            : AppColors.hintColor,
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+              if (_pageIndex != 2)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.0.w),
+                  child: CustomElevatedButtonWidget(
+                    btnWidth: double.infinity,
+                    btnHeight: 50.h,
+                    text: 'التالي',
+                    textStyle: Theme.of(context).textTheme.headlineSmall,
+                    onPressed: _pageIndex < 2
+                        ? () {
+                            _pageController.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.ease,
+                            );
+                          }
+                        : () {},
+                  ),
+                ),
+              if (_pageIndex == 2)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.0.w),
+                  child: CustomElevatedButtonWidget(
+                    btnWidth: double.infinity,
+                    btnHeight: 50.h,
+                    text: 'التالي',
+                    textStyle: Theme.of(context).textTheme.headlineSmall,
+                    onPressed: _pageIndex < 2
+                        ? () {
+                            _pageController.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.ease,
+                            );
+                          }
+                        : () {
+                            Navigator.pushReplacementNamed(
+                                context, AppRoutes.welcomeScreenRoute);
+                          },
+                  ),
+                ),
+              SizedBox(
+                height: 25.h,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1,1 +1,19 @@
-{}
+{
+  "enterYourEmail": "أدخل بريدك الإلكتروني",
+  "enterValidEmail": "أدخل بريدًا إلكترونيًا صالحًا",
+  "enterYourPassword": "أدخل كلمة المرور الخاصة بك",
+  "passwordAtLeast8": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "passwordMustHaveUpperCase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+  "passwordMustHaveNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+  "enterPhoneNumber": "أدخل رقم هاتفك",
+  "nameRequired": "الاسم مطلوب",
+  "addressRequired": "العنوان مطلوب",
+  "zipCodeRequired": "رمز البريد مطلوب",
+  "enterValidZipCode": "أدخل رمز بريدي صالح",
+  "enterYourUsername": "أدخل اسم المستخدم",
+  "enterYourConfirmPassword": "أدخل تأكيد كلمة المرور",
+  "rememberMe": "تذكرني",
+  "createAccount": "إنشاء حساب",
+  "haveAccount": "هل لديك حساب بالفعل؟",
+  "signUp": "سجل بحسابك"
+}

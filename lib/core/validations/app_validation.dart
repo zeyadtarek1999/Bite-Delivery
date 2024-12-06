@@ -1,3 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
+
 class AppValidator {
   static noValidation() {
     return null;
@@ -5,24 +8,31 @@ class AppValidator {
 
   static String? emailValidation(String? value) {
     if (value == null || value.isEmpty) {
-      return 'LocaleKeys.enterYourEmail.tr()';
+      return LocaleKeys.enterYourEmail.tr();  
     }
     if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-      return 'LocaleKeys.enterValidEmail.tr()';
+      return LocaleKeys.enterValidEmail.tr();  
     }
     return null;
   }
 
   static String? passwordValidation(String? value) {
     if (value == null || value.isEmpty) {
-      return 'LocaleKeys.enterYourPassword.tr()';
+      return LocaleKeys.enterYourPassword.tr();  
     }
-    if (value.length < 6) {
-      return 'LocaleKeys.passwordAtLeast6.tr()';
+    if (value.length < 8) {
+      return LocaleKeys.passwordAtLeast8.tr();  
+    }
+    if (!RegExp(r'^(?=.*[A-Z])').hasMatch(value)) {
+      return LocaleKeys.passwordMustHaveUpperCase.tr();  
+    }
+    if (!RegExp(r'^(?=.*\d)').hasMatch(value)) {
+      return LocaleKeys.passwordMustHaveNumber.tr();  
     }
     return null;
   }
-
+  
+  
   static String? phoneValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'LocaleKeys.enterPhoneNumber.tr()';

@@ -38,7 +38,7 @@ class LanguageToggleButton extends StatelessWidget {
             ],
           ),
           child: Text(
-            currentLocale == const Locale('en') ? 'EN' : 'AR',
+            currentLocale == const Locale('en') ? 'AR' : 'EN',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.thirdTextColor,
                 ),

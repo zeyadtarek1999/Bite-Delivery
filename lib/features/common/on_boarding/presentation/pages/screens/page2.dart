@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/gen/assets.gen.dart';
 
 class OnBoardingPage2 extends StatelessWidget {
   const OnBoardingPage2({Key? key}) : super(key: key);
@@ -7,12 +9,39 @@ class OnBoardingPage2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.account_circle, size: 100),
-          Text('Create your profile!', style: TextStyle(fontSize: 24.sp)),
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 20.0.h),
+        child: Column(
+          children: [
+            SizedBox(height: 40.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Assets.icons.logo.image(),
+                SizedBox(width: 16.w),
+                Text(
+                  'Sartourz',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: AppColors.white,
+                      fontSize: 28.sp,
+                      fontWeight: FontWeight.w400),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+            SizedBox(height: 70.h),
+            Assets.images.onboard2.svg(width: 250.w, height: 250.h),
+            SizedBox(height: 50.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 45.0.w),
+              child: Text(
+                'حدد التاريخ الماسب لك وعدد الافراد المشاركين وانتظر العروض',
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

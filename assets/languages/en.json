@@ -1,1 +1,19 @@
-{}
+{
+  "enterYourEmail": "Enter your email",
+  "enterValidEmail": "Enter a valid email address",
+  "enterYourPassword": "Enter your password",
+  "passwordAtLeast8": "Password must be at least 8 characters",
+  "passwordMustHaveUpperCase": "Password must contain at least one uppercase letter",
+  "passwordMustHaveNumber": "Password must contain at least one number",
+  "enterPhoneNumber": "Enter your phone number",
+  "nameRequired": "Name is required",
+  "addressRequired": "Address is required",
+  "zipCodeRequired": "Zip code is required",
+  "enterValidZipCode": "Enter a valid zip code",
+  "enterYourUsername": "Enter your username",
+  "enterYourConfirmPassword": "Enter your confirm password",
+  "rememberMe": "Remember me",
+  "createAccount": "Create account",
+  "haveAccount": "Do you already have an account?",
+  "signUp": "Sign up with your account"
+}

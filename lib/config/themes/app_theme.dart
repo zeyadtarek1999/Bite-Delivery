@@ -80,7 +80,7 @@ ThemeData appTheme() {
         fontWeight: FontWeight.w400,
         fontFamily: FontFamily.cairo,   
         color: AppColors.mainTextColor,
-        fontSize: 12.sp,
+        fontSize: 13.sp,
       ),
       bodyMedium: TextStyle(
         fontWeight: FontWeight.w400,

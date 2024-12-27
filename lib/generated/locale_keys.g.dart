@@ -18,5 +18,25 @@ abstract class  LocaleKeys {
   static const createAccount = 'createAccount';
   static const haveAccount = 'haveAccount';
   static const signUp = 'signUp';
+  static const next = 'next';
+  static const skip = 'skip';
+  static const finish = 'finish';
+  static const enter_phone_number = 'enter_phone_number';
+  static const hello = 'hello';
+  static const confirm_number = 'confirm_number';
+  static const verification_code = 'verification_code';
+  static const verification_code_sent = 'verification_code_sent';
+  static const enterValidNumber = 'enterValidNumber';
+  static const confirm = 'confirm';
+  static const login_as_tourist = 'login_as_tourist';
+  static const login_as_guide = 'login_as_guide';
+  static const registrationSuccess = 'registrationSuccess';
+  static const forgotPassword = 'forgotPassword';
+  static const login = 'login';
+  static const username = 'username';
+  static const password = 'password';
+  static const onboarding_message1 = 'onboarding_message1';
+  static const onboardingMessage2 = 'onboardingMessage2';
+  static const onboardingMessage3 = 'onboardingMessage3';
 
 }

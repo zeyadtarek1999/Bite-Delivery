@@ -62,11 +62,24 @@ class $AssetsIconsGen {
   /// File path: assets/icons/back_arrow.svg
   SvgGenImage get backArrow => const SvgGenImage('assets/icons/back_arrow.svg');
 
+  /// File path: assets/icons/chat.svg
+  SvgGenImage get chat => const SvgGenImage('assets/icons/chat.svg');
+
+  /// File path: assets/icons/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
+
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
+  /// File path: assets/icons/map.svg
+  SvgGenImage get map => const SvgGenImage('assets/icons/map.svg');
+
+  /// File path: assets/icons/note.svg
+  SvgGenImage get note => const SvgGenImage('assets/icons/note.svg');
+
   /// List of all assets
-  List<dynamic> get values => [saudiArabiaLogo, backArrow, logo];
+  List<dynamic> get values =>
+      [saudiArabiaLogo, backArrow, chat, home, logo, map, note];
 }
 
 class $AssetsImagesGen {
@@ -81,8 +94,11 @@ class $AssetsImagesGen {
   /// File path: assets/images/onboard3.svg
   SvgGenImage get onboard3 => const SvgGenImage('assets/images/onboard3.svg');
 
+  /// File path: assets/images/success.svg
+  SvgGenImage get success => const SvgGenImage('assets/images/success.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values => [onboard1, onboard2, onboard3];
+  List<SvgGenImage> get values => [onboard1, onboard2, onboard3, success];
 }
 
 class $AssetsLanguagesGen {

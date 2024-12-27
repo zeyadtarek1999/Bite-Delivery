@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/config/routes/app_routes.dart';
@@ -5,6 +6,7 @@ import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 
 import 'package:satourz/gen/assets.gen.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
 import 'dart:ui' as ui;
@@ -51,8 +53,11 @@ class WelcomeScreen extends StatelessWidget {
               child: CustomElevatedButtonWidget(
                   btnWidth: double.infinity,
                   btnHeight: 50.h,
-                  text: 'تسجيل الدخول كسائح',
-                  textStyle: Theme.of(context).textTheme.headlineSmall,
+                  text: LocaleKeys.login_as_tourist.tr(),
+                  textStyle: Theme.of(context)
+                      .textTheme
+                      .headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.w700),
                   onPressed: () {
                     Navigator.pushNamed(
                         context, AppRoutes.signUpScreenTouristRoute);
@@ -67,7 +72,7 @@ class WelcomeScreen extends StatelessWidget {
               child: CustomElevatedButtonWidget(
                 btnWidth: double.infinity,
                 btnHeight: 50.h,
-                text: 'تسجيل الدخول كمرشد',
+                text: LocaleKeys.login_as_guide.tr(),
                 textStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: AppColors.mainColor,
                     ),

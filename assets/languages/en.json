@@ -15,5 +15,27 @@
   "rememberMe": "Remember me",
   "createAccount": "Create account",
   "haveAccount": "Do you already have an account?",
-  "signUp": "Sign up with your account"
+  "signUp": "Sign up with your account",
+  "next": "Next",
+  "skip": "Skip",
+  "finish": "Finish",
+  "enter_phone_number": "Enter phone number",
+  "hello": "Hello",
+  "confirm_number": "Confirm Number",
+  "verification_code": "Verification Code",
+  "verification_code_sent": "The verification code has been sent to",
+  "enterValidNumber": "Please enter a valid Saudi Arabian phone number.",
+  "confirm": "Confirm",
+  "login_as_tourist": "Login as Tourist",
+  "login_as_guide": "Login as Guide",
+  "registrationSuccess": "Registration completed successfully",
+  "forgotPassword": "Forgot Password?",
+  "login": "Login",
+  "username": "Username",
+  "password": "Password",
+  "onboarding_message1": "You can plan your trip freely without any restrictions!",
+  "onboardingMessage2": "Select the suitable date for you and the number of participants, then wait for the offers.",
+  "onboardingMessage3": "As a guide, we help you present your services, perform your job, and receive appropriate compensation."
+
+
 }

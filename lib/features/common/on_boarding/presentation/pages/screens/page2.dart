@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/gen/assets.gen.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class OnBoardingPage2 extends StatelessWidget {
   const OnBoardingPage2({Key? key}) : super(key: key);
@@ -35,7 +37,7 @@ class OnBoardingPage2 extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 45.0.w),
               child: Text(
-                'حدد التاريخ الماسب لك وعدد الافراد المشاركين وانتظر العروض',
+                LocaleKeys.onboardingMessage2.tr(),
                 style: Theme.of(context).textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),

@@ -1,10 +1,14 @@
 
+import 'package:satourz/features/Tourist/auth/sign_in/presentation/pages/sign_in_screen_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_add_phone_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_screen_tourist.dart';
+import 'package:satourz/features/Tourist/home_layout_tourist/presentation/pages/home_layout_tourist_screen.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
+import 'package:satourz/shared_widgets/success_screen/success_screen_tourist.dart';
 
+import '../../features/Tourist/auth/sign_up/presentation/pages/sign_up_check_phone_otp_screen.dart';
 import '../../features/first_feature/presentation/screens/feature_screen.dart';
 
 class AppRoutes {
@@ -14,10 +18,14 @@ class AppRoutes {
   static String splashScreenRoute = 'splashScreen';
   static String onBoardingScreenRoute = 'onBoardingScreen';
   static String welcomeScreenRoute = 'welcomeScreen';
+  static String successScreen = 'successScreen';
 
   /// TouristRoutes
   static String signUpScreenTouristRoute = 'signUpScreenTourist';
   static String signUpAddPhoneTouristRoute = 'signUpAddPhoneTourist';
+  static String signUpCheckPhoneOtpScreen = 'signUpCheckPhoneOtpScreen';
+  static String signInScreenTourist = 'signInScreenTourist';
+  static String homeLayoutTourist = 'homeLayoutTourist';
 
 
 
@@ -32,6 +40,7 @@ class AppRoutes {
       AppRoutes.splashScreenRoute: (context) => const SplashScreen(),
       AppRoutes.onBoardingScreenRoute: (context) => const OnBoardingScreen(),
       AppRoutes.welcomeScreenRoute: (context) => const WelcomeScreen(),
+      AppRoutes.successScreen: (context) => const SuccessScreenTourist(),
 
 
 
@@ -39,6 +48,9 @@ class AppRoutes {
 
       AppRoutes.signUpScreenTouristRoute: (context) => const SignUpScreenTourist(),
       AppRoutes.signUpAddPhoneTouristRoute: (context) => const SignUpAddPhoneTourist(),
+      AppRoutes.signUpCheckPhoneOtpScreen: (context) => const SignUpCheckPhoneOtpScreen(),
+      AppRoutes.signInScreenTourist: (context) => const SignInScreenTourist(),
+      AppRoutes.homeLayoutTourist: (context) => const HomeLayoutTourist(),
 
 
 

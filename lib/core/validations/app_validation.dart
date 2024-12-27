@@ -31,17 +31,25 @@ class AppValidator {
     }
     return null;
   }
-  
-  
+
+
   static String? phoneValidation(String? value) {
     if (value == null || value.isEmpty) {
-      return 'LocaleKeys.enterPhoneNumber.tr()';
+      return LocaleKeys.enterPhoneNumber.tr();
     }
-    // if (!RegExp(r'^\(\d{3}\) \d{3}-\d{4}$').hasMatch(value)) {
-    //   return LocaleKeys.enterValidNumber.tr();
-    // }
+
+    // Regex to validate Saudi Arabian phone numbers without +966 prefix
+    final saudiPhoneRegex = RegExp(r'^(?:0)(5\d{8})$');
+
+    // Check if the phone number matches the expected pattern
+    if (!saudiPhoneRegex.hasMatch(value)) {
+      return LocaleKeys.enterValidNumber.tr();
+    }
+
     return null;
   }
+
+
 
   static String? nameValidation(String? name) {
     if (name == null || name.isEmpty) {

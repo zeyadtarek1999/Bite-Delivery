@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:satourz/features/common/on_boarding/presentation/manager/on_boar
 import 'package:satourz/features/common/on_boarding/presentation/pages/screens/page1.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/screens/page2.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/screens/page3.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
 import 'dart:ui' as ui;
@@ -89,7 +91,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   child: CustomElevatedButtonWidget(
                     btnWidth: double.infinity,
                     btnHeight: 50.h,
-                    text: 'التالي',
+                    text:  LocaleKeys.next.tr(),
                     textStyle: Theme.of(context).textTheme.headlineSmall,
                     onPressed: _pageIndex < 2
                         ? () {
@@ -107,9 +109,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   child: CustomElevatedButtonWidget(
                     btnWidth: double.infinity,
                     btnHeight: 50.h,
-                    text: 'التالي',
-                    textStyle: Theme.of(context).textTheme.headlineSmall,
-                    onPressed: _pageIndex < 2
+                    text: LocaleKeys.next.tr(),
+                    textStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+
+                        fontWeight: FontWeight.w700
+                    ),                    onPressed: _pageIndex < 2
                         ? () {
                             _pageController.nextPage(
                               duration: const Duration(milliseconds: 300),

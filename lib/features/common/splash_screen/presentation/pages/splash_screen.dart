@@ -5,6 +5,7 @@ import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
  import 'package:satourz/features/common/splash_screen/domain/use_cases/splash_uc.dart';
 
+import '../../../../../injection_container.dart';
 import '../manager/splash_screen_cubit.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -13,13 +14,16 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SplashScreenCubit(splashUseCase: SplashUseCase())..checkForInitialData(),
+      create: (context) {
+
+        return getIt<SplashScreenCubit>()..checkForInitialData();
+      },
       child: BlocListener<SplashScreenCubit, SplashScreenState>(
         listener: (context, state) {
           if (state is SplashScreenFailure) {
-             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
+            //  ScaffoldMessenger.of(context).showSnackBar(
+            //   SnackBar(content: Text(state.message)),
+            // );
           } else if (state is SplashScreenSuccess) {
             Navigator.pushReplacementNamed(context, AppRoutes.onBoardingScreenRoute);
           }

@@ -15,5 +15,27 @@
   "rememberMe": "تذكرني",
   "createAccount": "إنشاء حساب",
   "haveAccount": "هل لديك حساب بالفعل؟",
-  "signUp": "سجل بحسابك"
+  "signUp": "سجل بحسابك",
+  "next": "التالي",
+  "skip": "تخطي",
+  "finish": "إنهاء",
+  "enter_phone_number": "أدخل رقم الهاتف",
+  "hello": "مرحباً",
+  "confirm_number": "تأكيد الرقم",
+  "verification_code": "رمز التحقق",
+  "verification_code_sent": "تم ارسال رمز التحقق إلي",
+  "enterValidNumber": "يرجى إدخال رقم هاتف سعودي صحيح.",
+  "confirm": "تأكيد",
+  "login_as_tourist": "تسجيل الدخول كسائح",
+  "login_as_guide": "تسجيل الدخول كمرشد",
+  "registrationSuccess": "تم التسجيل بنجاح",
+  "forgotPassword": "هل نسيت كلمة السر؟",
+  "login": "تسجيل الدخول",
+  "username": "اسم المستخدم",
+  "password": "كلمة السر",
+  "onboarding_message1": "تستطيع أن تخطط رحلتك بحرية تامة دون قيود!",
+  "onboardingMessage2": "حدد التاريخ المناسب لك وعدد الأفراد المشاركين وانتظر العروض.",
+  "onboardingMessage3": "كمرشد نساعدك على عرض خدماتك وممارسة وظيفتك والحصول على المقابل المادي المناسب."
+
+
 }

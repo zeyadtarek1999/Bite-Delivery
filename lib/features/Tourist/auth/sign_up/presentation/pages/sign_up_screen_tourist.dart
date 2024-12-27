@@ -9,6 +9,7 @@ import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_
 import 'dart:ui' as ui;
 import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
+import 'package:satourz/injection_container.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
 import 'package:satourz/shared_widgets/custom_text_form_field.dart';
@@ -21,10 +22,10 @@ class SignUpScreenTourist extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    GetIt.instance<SignUpTouristCubit>().validatePassword('');
+    getIt<SignUpTouristCubit>().validatePassword('');
 
     return BlocProvider(
-      create: (_) => GetIt.instance<SignUpTouristCubit>(),
+      create: (_) => getIt<SignUpTouristCubit>(),
       child: Scaffold(
         backgroundColor: AppColors.bgColor,
         resizeToAvoidBottomInset: true,
@@ -240,14 +241,16 @@ class SignUpScreenTourist extends StatelessWidget {
                   btnWidth: double.infinity,
                   btnHeight: 50.h,
                   text: LocaleKeys.createAccount.tr(),
-                  textStyle: Theme.of(context).textTheme.headlineSmall,
-                  onPressed: () {
+                  textStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+
+                      fontWeight: FontWeight.w700
+                  ),                  onPressed: () {
                     Navigator.pushNamed(context, AppRoutes.signUpAddPhoneTouristRoute);
                   },
                 ),
                 SizedBox(height: 50.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
                   children: [
                     Text(
                       LocaleKeys.haveAccount.tr(),
@@ -258,7 +261,7 @@ class SignUpScreenTourist extends StatelessWidget {
                     SizedBox(width: 8.0.w),
                     GestureDetector(
                       onTap: () {
-                        log('Navigate to login screen');
+                        Navigator.pushNamed(context, AppRoutes.signInScreenTourist);
                       },
                       child: Text(
                         LocaleKeys.signUp.tr(),

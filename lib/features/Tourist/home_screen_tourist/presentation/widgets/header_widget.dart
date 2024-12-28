@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
@@ -82,7 +83,8 @@ class HeaderWidget extends StatelessWidget {
               ),
               SizedBox(height: 15.h),
               GestureDetector(
-                onTap: () {},
+                onTap: () {                        Navigator.pushNamed(context, AppRoutes.searchScreenTourist);
+                },
                 child: Container(
                   padding:
                       EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),

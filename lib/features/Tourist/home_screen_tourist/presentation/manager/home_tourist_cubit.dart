@@ -4,20 +4,35 @@ import 'package:meta/meta.dart';
 part 'home_tourist_state.dart';
 
 class HomeTouristCubit extends Cubit<HomeTouristState> {
-
-  HomeTouristCubit( )
-      : super(HomeTouristState(isAnimatedList: List.generate(3, (_) => false))) {
+  HomeTouristCubit()
+      : super(
+    HomeTouristState(
+      isAnimatedList: List.generate(3, (_) => false),
+      places: [
+        {'title': 'البوليفارد', 'image': 'https://via.placeholder.com/150/1'},
+        {'title': 'الدرعية', 'image': 'https://via.placeholder.com/150/2'},
+        {'title': 'ZOO الرياض', 'image': 'https://via.placeholder.com/150/3'},
+        {'title': 'شارع التحلية', 'image': 'https://via.placeholder.com/150/4'},
+      ],
+    ),
+  ) {
     _startAnimationLoop();
   }
+
+  final List<Map<String, String>> _allPlaces = [
+    {'title': 'البوليفارد', 'image': 'https://via.placeholder.com/150/1'},
+    {'title': 'الدرعية', 'image': 'https://via.placeholder.com/150/2'},
+    {'title': 'ZOO الرياض', 'image': 'https://via.placeholder.com/150/3'},
+    {'title': 'شارع التحلية', 'image': 'https://via.placeholder.com/150/4'},
+  ];
 
   Future<void> _animateDots() async {
     final List<bool> newAnimatedList = List.generate(3, (_) => false);
 
-    // Sequentially animate dots
     for (int i = 0; i < 3; i++) {
       await Future.delayed(const Duration(milliseconds: 500));
       newAnimatedList[i] = true;
-      emit(HomeTouristState(isAnimatedList: List.from(newAnimatedList)));
+      emit(state.copyWith(isAnimatedList: List.from(newAnimatedList)));
     }
   }
 
@@ -31,7 +46,19 @@ class HomeTouristCubit extends Cubit<HomeTouristState> {
   }
 
   void resetAndAnimateDots() {
-    emit(HomeTouristState(isAnimatedList: List.generate(3, (_) => false)));
+    emit(state.copyWith(isAnimatedList: List.generate(3, (_) => false)));
     _animateDots();
+  }
+
+  void search(String query) {
+    if (query.isEmpty) {
+      emit(state.copyWith(places: _allPlaces));
+    } else {
+      final filteredPlaces = _allPlaces
+          .where((place) =>
+          place['title']!.toLowerCase().contains(query.toLowerCase()))
+          .toList();
+      emit(state.copyWith(places: filteredPlaces));
+    }
   }
 }

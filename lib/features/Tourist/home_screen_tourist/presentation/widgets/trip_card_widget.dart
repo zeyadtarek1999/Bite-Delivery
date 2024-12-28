@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/features/Tourist/home_screen_tourist/presentation/widgets/animated_dot.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
 
 class TripCardWidget extends StatelessWidget {
@@ -80,27 +81,8 @@ class TripCardWidget extends StatelessWidget {
                 SizedBox(
                   width: 8.w,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                  child: Column(
-                    children: List.generate(places.length, (index) {
-                      return Column(
-                        children: [
-                          CircleAvatar(
-                            radius: 3.r,
-                            backgroundColor: AppColors.mainColor,
-                          ),
-                          if (index != places.length - 1)
-                            DottedLine(
-                              direction: Axis.vertical,
-                              dashLength: 2.0,
-                              dashColor: AppColors.black,
-                              lineLength: 20.h,
-                            ),
-                        ],
-                      );
-                    }),
-                  ),
+                const AnimatedDotConnection(
+
                 ),
                 SizedBox(
                   width: 8.w,

@@ -6,6 +6,7 @@ part 'offers_tourist_state.dart';
 class OffersTouristCubit extends Cubit<OffersTouristState> {
   OffersTouristCubit() : super(OffersTouristInitial());
 
+  // Categories and Places
   final List<String> categories = [
     'ترفيهي',
     'ثقافي',
@@ -48,8 +49,24 @@ class OffersTouristCubit extends Cubit<OffersTouristState> {
 
   void changeCategory(int index) {
     if (!isClosed) {
-       currentIndex = index;
+      currentIndex = index;
       emit(OffersTouristCategoryChanged(index));
+    }
+  }
+
+  // Offer Details Variables
+  final List<String> imageUrls = [
+    'https://via.placeholder.com/375x200',
+    'https://via.placeholder.com/375x200/111',
+    'https://via.placeholder.com/375x200/222',
+  ];
+
+  int currentPage = 0;
+
+  void changePage(int index) {
+    if (!isClosed) {
+      currentPage = index;
+      emit(OffersTouristPageChanged(index));
     }
   }
 }

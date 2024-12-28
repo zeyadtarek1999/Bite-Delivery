@@ -9,3 +9,8 @@ class OffersTouristCategoryChanged extends OffersTouristState {
   final int index;
   OffersTouristCategoryChanged(this.index);
 }
+
+class OffersTouristPageChanged extends OffersTouristState {
+  final int index;
+  OffersTouristPageChanged(this.index);
+}

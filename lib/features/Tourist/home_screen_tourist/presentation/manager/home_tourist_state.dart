@@ -1,6 +1,7 @@
 part of 'home_tourist_cubit.dart';
 
-@immutable
-abstract class HomeTouristState {}
+class HomeTouristState {
+  final List<bool> isAnimatedList;
 
-class HomeTouristInitial extends HomeTouristState {}
+  HomeTouristState({required this.isAnimatedList});
+}

@@ -1,7 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
 
 import 'app.dart';
 import 'core/observers/bloc_observer.dart';
@@ -14,9 +16,20 @@ void main() async {
   EasyLocalization.ensureInitialized();
   await getItInit();
 
-  runApp(EasyLocalization(
+  runApp(
+    EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/languages',
       fallbackLocale: const Locale('en'),
-      child: const MyApp()));
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<OffersTouristCubit>(
+            create: (context) => getIt<OffersTouristCubit>(),
+          ),
+
+         ],
+        child: const MyApp(),
+      ),
+    ),
+  );
 }

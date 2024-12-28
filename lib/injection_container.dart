@@ -4,8 +4,8 @@ import 'package:satourz/core/services/permission_service.dart';
 import 'package:satourz/features/Tourist/auth/sign_in/presentation/manager/sign_in_cubit.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_up_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manager/home_layout_cubit.dart';
-import 'package:satourz/features/Tourist/home_screen_tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
-import 'package:satourz/features/Tourist/home_screen_tourist/presentation/manager/home_tourist_cubit.dart';
+ import 'package:satourz/features/Tourist/home_screen_tourist/presentation/manager/home_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
 
 import 'package:satourz/features/common/splash_screen/domain/use_cases/splash_uc.dart';
 import 'package:satourz/features/common/splash_screen/presentation/manager/splash_screen_cubit.dart';

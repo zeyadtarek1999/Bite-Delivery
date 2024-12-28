@@ -11,10 +11,14 @@ class AppColors {
   static Color error = const Color(0xffcb0505);
   static Color lineColor = const Color(0xff8E8E8E);
   static Color thirdTextColor = const Color(0xffE8E8E8);
+  static Color forthTextColor = const Color(0xffBBBBBB);
+
+///---------------------------------------------------------------
 
   static Color red = const Color(0xffD42A0F);
   static Color green = const Color(0xff39A238);
   static Color white = const Color(0xffffffff);
   static Color black = const Color(0xff000000);
   static Color brown = const Color(0xff333333);
+  static Color darkGrey = const Color(0xff4A4A4A);
 }

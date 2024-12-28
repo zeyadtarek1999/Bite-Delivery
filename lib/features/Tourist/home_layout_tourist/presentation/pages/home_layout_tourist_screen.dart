@@ -1,10 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manager/home_layout_cubit.dart';
+import 'package:satourz/features/Tourist/home_layout_tourist/presentation/widgets/nav_item_widget.dart';
 import 'package:satourz/gen/assets.gen.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 import 'package:satourz/injection_container.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class HomeLayoutTourist extends StatelessWidget {
   const HomeLayoutTourist({super.key});
@@ -15,63 +18,71 @@ class HomeLayoutTourist extends StatelessWidget {
       create: (_) => getIt<HomeLayoutCubit>(),
       child: BlocBuilder<HomeLayoutCubit, HomeLayoutState>(
         builder: (context, state) {
-          final cubit = context.read<HomeLayoutCubit>();
+          final cubit = getIt<HomeLayoutCubit>();
+          Color mainColor = AppColors.bgColor;
 
           return Scaffold(
-            body: Column(
+            backgroundColor: Colors.transparent,
+            body: Stack(
               children: [
-                Expanded(
-                  child: cubit.getCurrentPage(),
+                Column(
+                  children: [
+                    Expanded(
+                      child: cubit.getCurrentPage(),
+                    ),
+                  ],
                 ),
-                SafeArea(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: Container(
-                        height: 70.h,
-                        padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        margin: EdgeInsets.only(bottom: 15.h),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(40.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 10,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            _buildNavItem(
-                              icon: Assets.icons.home.path,
-                              label: 'Home',
-                              isSelected: cubit.currentIndex == 0,
-                              onTap: () => cubit.changePage(0),
-                            ),
-                            _buildNavItem(
-                              icon: Assets.icons.map.path,
-                              label: 'Favorites',
-                              isSelected: cubit.currentIndex == 1,
-                              onTap: () => cubit.changePage(1),
-                            ),
-                            _buildNavItem(
-                              icon: Assets.icons.note.path,
-                              label: 'Search',
-                              isSelected: cubit.currentIndex == 2,
-                              onTap: () => cubit.changePage(2),
-                            ),
-                            _buildNavItem(
-                              icon: Assets.icons.chat.path,
-                              label: 'Profile',
-                              isSelected: cubit.currentIndex == 3,
-                              onTap: () => cubit.changePage(3),
-                            ),
-                          ],
-                        ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
+                    child: Container(
+                      height: 70.h,
+                      padding: EdgeInsets.symmetric(horizontal: 6.w),
+                      margin: EdgeInsets.only(bottom: 15.h),
+                      decoration: BoxDecoration(
+                        color: mainColor,
+                        borderRadius: BorderRadius.circular(40.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 10,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          NavItemWidget(
+                            icon: Assets.icons.home.path,
+                            label: LocaleKeys.home.tr(),
+                            isSelected: cubit.currentIndex == 0,
+                            mainColor: AppColors.mainColor,
+                            onTap: () => cubit.changePage(0),
+                          ),
+                          NavItemWidget(
+                            icon: Assets.icons.map.path,
+                            label: LocaleKeys.plan_trip.tr(),
+                            isSelected: cubit.currentIndex == 1,
+                            mainColor: AppColors.mainColor,
+                            onTap: () => cubit.changePage(1),
+                          ),
+                          NavItemWidget(
+                            icon: Assets.icons.note.path,
+                            label: LocaleKeys.bookings.tr(),
+                            isSelected: cubit.currentIndex == 2,
+                            mainColor: AppColors.mainColor,
+                            onTap: () => cubit.changePage(2),
+                          ),
+                          NavItemWidget(
+                            icon: Assets.icons.chat.path,
+                            label: LocaleKeys.messages.tr(),
+                            isSelected: cubit.currentIndex == 3,
+                            mainColor: AppColors.mainColor,
+                            onTap: () => cubit.changePage(3),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -80,56 +91,6 @@ class HomeLayoutTourist extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-
-  _buildNavItem({
-    required String icon,
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    Color mainColor = Colors.blue;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        padding: EdgeInsets.symmetric(vertical: 7.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedScale(
-              duration: const Duration(milliseconds: 200),
-              scale: isSelected ? 1.2 : 1.0,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: SvgPicture.asset(
-                  icon,
-                  key: ValueKey<bool>(isSelected),
-                  height: 24.sp,
-                  width: 24.sp,
-                  colorFilter: ColorFilter.mode(
-                    isSelected ? mainColor : Colors.grey,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: 5.h),
-            AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 200),
-              style: TextStyle(
-                color: isSelected ? mainColor : Colors.grey,
-                fontSize: 12.sp,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-              ),
-              child: Text(label),
-            ),
-          ],
-        ),
       ),
     );
   }

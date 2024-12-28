@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
+import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/home_screen_tourist.dart';
 
 import '../../../../first_feature/presentation/screens/feature_screen.dart';
 
@@ -11,21 +12,19 @@ class HomeLayoutCubit extends Cubit<HomeLayoutState> {
 
   HomeLayoutCubit() : super(HomeLayoutInitial());
 
-  // Method to change the current page
   void changePage(int index) {
     currentIndex = index;
     emit(HomeLayoutPageChanged(index));
   }
 
-  // Return the widget corresponding to the current tab
   Widget getCurrentPage() {
     switch (currentIndex) {
       case 0:
-        return const HomeScreen();
+        return const HomeTouristScreen();
       case 1:
-        return const HomeScreen();
+        return const HomeTouristScreen();
       case 2:
-        return const HomeScreen();
+        return const HomeTouristScreen();
       default:
         return const HomeScreen();
     }

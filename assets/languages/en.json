@@ -35,7 +35,22 @@
   "password": "Password",
   "onboarding_message1": "You can plan your trip freely without any restrictions!",
   "onboardingMessage2": "Select the suitable date for you and the number of participants, then wait for the offers.",
-  "onboardingMessage3": "As a guide, we help you present your services, perform your job, and receive appropriate compensation."
-
+  "onboardingMessage3": "As a guide, we help you present your services, perform your job, and receive appropriate compensation.",
+  "home": "Home",
+  "bookings": "Your Bookings",
+  "messages": "Messages",
+  "plan_trip": "Plan Your Trip",
+  "welcome": "Hello",
+  "places": "Places",
+  "more": "More",
+  "sort_by": "Sort by",
+  "low_price": "Lowest Price",
+  "high_price": "Highest Price",
+  "apply": "Apply",
+  "popular_trips": "Popular Trips",
+  "day": "Day",
+  "place": "Place",
+  "view_trip": "View Trip",
+  "offers": "Offers"
 
 }

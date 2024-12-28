@@ -3,6 +3,8 @@ import 'package:satourz/features/Tourist/auth/sign_in/presentation/pages/sign_in
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_add_phone_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_screen_tourist.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/pages/home_layout_tourist_screen.dart';
+import 'package:satourz/features/Tourist/home_screen_tourist/offer_screen_tourist/presentation/pages/offers_screen.dart';
+import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/home_screen_tourist.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
@@ -26,6 +28,8 @@ class AppRoutes {
   static String signUpCheckPhoneOtpScreen = 'signUpCheckPhoneOtpScreen';
   static String signInScreenTourist = 'signInScreenTourist';
   static String homeLayoutTourist = 'homeLayoutTourist';
+  static String homeTouristScreen = 'homeTouristScreen';
+  static String offersScreenTourist = 'offersScreenTourist';
 
 
 
@@ -51,6 +55,8 @@ class AppRoutes {
       AppRoutes.signUpCheckPhoneOtpScreen: (context) => const SignUpCheckPhoneOtpScreen(),
       AppRoutes.signInScreenTourist: (context) => const SignInScreenTourist(),
       AppRoutes.homeLayoutTourist: (context) => const HomeLayoutTourist(),
+      AppRoutes.homeTouristScreen: (context) => const HomeTouristScreen(),
+      AppRoutes.offersScreenTourist: (context) => const OffersScreenTourist(),
 
 
 

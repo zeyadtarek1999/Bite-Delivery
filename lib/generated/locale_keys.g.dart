@@ -38,5 +38,21 @@ abstract class  LocaleKeys {
   static const onboarding_message1 = 'onboarding_message1';
   static const onboardingMessage2 = 'onboardingMessage2';
   static const onboardingMessage3 = 'onboardingMessage3';
+  static const home = 'home';
+  static const bookings = 'bookings';
+  static const messages = 'messages';
+  static const plan_trip = 'plan_trip';
+  static const welcome = 'welcome';
+  static const places = 'places';
+  static const more = 'more';
+  static const sort_by = 'sort_by';
+  static const low_price = 'low_price';
+  static const high_price = 'high_price';
+  static const apply = 'apply';
+  static const popular_trips = 'popular_trips';
+  static const day = 'day';
+  static const place = 'place';
+  static const view_trip = 'view_trip';
+  static const offers = 'offers';
 
 }

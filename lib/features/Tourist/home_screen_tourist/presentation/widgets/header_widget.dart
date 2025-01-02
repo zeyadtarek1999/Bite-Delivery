@@ -83,7 +83,8 @@ class HeaderWidget extends StatelessWidget {
               ),
               SizedBox(height: 15.h),
               GestureDetector(
-                onTap: () {                        Navigator.pushNamed(context, AppRoutes.searchScreenTourist);
+                onTap: () {
+                  Navigator.pushNamed(context, AppRoutes.searchScreenTourist);
                 },
                 child: Container(
                   padding:

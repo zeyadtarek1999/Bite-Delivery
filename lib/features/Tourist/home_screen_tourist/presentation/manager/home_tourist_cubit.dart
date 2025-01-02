@@ -31,6 +31,7 @@ class HomeTouristCubit extends Cubit<HomeTouristState> {
 
     for (int i = 0; i < 3; i++) {
       await Future.delayed(const Duration(milliseconds: 500));
+      if (isClosed) return;
       newAnimatedList[i] = true;
       emit(state.copyWith(isAnimatedList: List.from(newAnimatedList)));
     }
@@ -45,7 +46,9 @@ class HomeTouristCubit extends Cubit<HomeTouristState> {
     });
   }
 
+
   void resetAndAnimateDots() {
+    if (isClosed) return;
     emit(state.copyWith(isAnimatedList: List.generate(3, (_) => false)));
     _animateDots();
   }

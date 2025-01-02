@@ -5,6 +5,7 @@ import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/pages/home_layout_tourist_screen.dart';
  import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/home_screen_tourist.dart';
 import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/search_screen.dart';
+import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/make_your_plan_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offer_details_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offers_screen.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
@@ -34,6 +35,7 @@ class AppRoutes {
   static String offersScreenTourist = 'offersScreenTourist';
   static String offerDetailsScreen = 'offerDetailsScreen';
   static String searchScreenTourist = 'searchScreenTourist';
+  static String makeYourPlanScreen = 'makeYourPlanScreen';
 
 
 
@@ -63,6 +65,7 @@ class AppRoutes {
       AppRoutes.offersScreenTourist: (context) => const OffersScreenTourist(),
       AppRoutes.offerDetailsScreen: (context) => const OfferDetailsScreen(),
       AppRoutes.searchScreenTourist: (context) => const SearchScreenTourist(),
+      AppRoutes.makeYourPlanScreen: (context) => const MakeYourPlanScreen(),
 
 
 

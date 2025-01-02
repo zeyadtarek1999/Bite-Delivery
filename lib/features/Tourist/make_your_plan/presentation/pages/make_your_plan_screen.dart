@@ -13,6 +13,8 @@ class MakeYourPlanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
     return BlocConsumer<MakeYourPlanCubit, MakeYourPlanState>(
       listener: (context, state) {},
       builder: (context, state) {
@@ -30,39 +32,6 @@ class MakeYourPlanScreen extends StatelessWidget {
                 color: AppColors.white,
                 child: Row(
                   children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () =>
-                            context.read<MakeYourPlanCubit>().switchTab(0),
-                        child: Container(
-                          height: 60.h,
-                          decoration: BoxDecoration(
-                            color: AppColors.bgColor,
-                            border: Border(
-                              bottom: BorderSide(
-                                color: AppColors.lineColor,
-                                width: 1,
-                              ),
-                              right: BorderSide(
-                                color: AppColors.lineColor,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'العروض',
-                              style: TextStyle(
-                                color: state is MakeYourPlanTabSwitched &&
-                                        state.tabIndex == 0
-                                    ? AppColors.mainColor
-                                    : AppColors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
                     Expanded(
                       child: GestureDetector(
                         onTap: () =>
@@ -84,7 +53,49 @@ class MakeYourPlanScreen extends StatelessWidget {
                               'خطط رحلتك',
                               style: TextStyle(
                                 color: state is MakeYourPlanTabSwitched &&
-                                        state.tabIndex == 1
+                                    state.tabIndex == 1
+                                    ? AppColors.mainColor
+                                    : AppColors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () =>
+                            context.read<MakeYourPlanCubit>().switchTab(0),
+                        child: Container(
+                          height: 60.h,
+                          decoration: BoxDecoration(
+                            color: AppColors.bgColor,
+                            border: Border(
+                              bottom: BorderSide(
+                                color: AppColors.lineColor,
+                                width: 1,
+                              ),
+                              left: isArabic
+                                  ? BorderSide.none
+                                  : BorderSide(
+                                color: AppColors.lineColor,
+                                width: 2,
+                              ),
+                              right: isArabic
+                                  ? BorderSide(
+                                color: AppColors.lineColor,
+                                width: 2,
+                              )
+                                  : BorderSide.none,
+                            ),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'العروض',
+                              style: TextStyle(
+                                color: state is MakeYourPlanTabSwitched &&
+                                    state.tabIndex == 0
                                     ? AppColors.mainColor
                                     : AppColors.white,
                               ),

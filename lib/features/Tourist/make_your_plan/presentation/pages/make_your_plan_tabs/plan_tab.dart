@@ -11,8 +11,8 @@ class PlanTab extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('إنشاء الرحلة',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            // Section: إنشاء الرحلة
+            SectionTitle(title: 'إنشاء الرحلة', icon: Icons.calendar_today),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -35,9 +35,10 @@ class PlanTab extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            const Text('عدد المشاركين',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Divider(height: 32),
+
+            // Section: عدد المشاركين
+            SectionTitle(title: 'عدد المشاركين', icon: Icons.group),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -60,9 +61,10 @@ class PlanTab extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            const Text('اختيار الوجهة',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Divider(height: 32),
+
+            // Section: اختيار الوجهة
+            SectionTitle(title: 'اختيار الوجهة', icon: Icons.place),
             const SizedBox(height: 8),
             TextFormField(
               decoration: InputDecoration(
@@ -72,19 +74,55 @@ class PlanTab extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const CheckboxListTile(
-              title: Text('الدرجة'),
-              value: false,
-              onChanged: null,
-            ),
-            const CheckboxListTile(
-              title: Text('البوغارد'),
-              value: false,
-              onChanged: null,
+            Row(
+              children: [
+                Expanded(
+                  child: CheckboxListTile(
+                    title: const Text('الدرجة'),
+                    value: false,
+                    onChanged: (value) {},
+                  ),
+                ),
+                Expanded(
+                  child: CheckboxListTile(
+                    title: const Text('البوغارد'),
+                    value: false,
+                    onChanged: (value) {},
+                  ),
+                ),
+              ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class SectionTitle extends StatelessWidget {
+  final String title;
+  final IconData icon;
+
+  const SectionTitle({
+    required this.title,
+    required this.icon,
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, color: Colors.black),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
     );
   }
 }

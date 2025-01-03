@@ -51,6 +51,23 @@
   "day": "Day",
   "place": "Place",
   "view_trip": "View Trip",
-  "offers": "Offers"
+  "offers": "Offers",
+  "no_internet_title": "No Internet Connection",
+  "no_internet_description": "Please check your connection and try again.",
+  "retry": "Retry",
+  "connected_message": "Internet connection restored.",
+  "no_internet_message": "No internet connection. Please try again later.",
+  "plan_your_trip": "Plan Your Trip",
+  "create_trip": "Create Trip",
+  "select_date": "Select Date",
+  "select_time": "Select Time",
+  "participants": "Participants",
+  "adults_above_12": "Number of Adults (Above 12 years)",
+  "children_below_12": "Number of Children (Below 12 years)",
+  "select_destination": "Select Destination",
+  "search_destination": "Search your destination",
+  "classs": "Class",
+  "bougarde": "Bougarde",
+  "recommendations": "Recommendations"
 
 }

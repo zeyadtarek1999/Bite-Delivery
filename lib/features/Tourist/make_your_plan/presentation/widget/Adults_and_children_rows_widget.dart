@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
+
+class AdultsAndChildrenRowsWidget extends StatelessWidget {
+  const AdultsAndChildrenRowsWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<MakeYourPlanCubit, MakeYourPlanState>(
+      builder: (context, state) {
+        final cubit = context.read<MakeYourPlanCubit>();
+        return Column(
+          children: [
+            _buildRow(
+              context,
+              'عدد البالغين',
+              ' (فوق 12 سنة)',
+              'بالغين',
+              cubit.adultsCount.toString(),
+                  (value) => cubit.updateAdultsCount(int.tryParse(value) ?? 0),
+            ),
+            const SizedBox(height: 16),
+            _buildRow(
+              context,
+              'عدد الأطفال',
+              ' (تحت 12 سنة)',
+              'أطفال',
+
+              cubit.childrenCount.toString(),
+                  (value) => cubit.updateChildrenCount(int.tryParse(value) ?? 0),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildRow(
+      BuildContext context,
+      String label,
+      String hint,
+      String countText,
+      String count,
+      Function(String) onChanged,
+      ) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 14.sp,
+                color: AppColors.black,
+              ),
+            ),
+            Text(
+              hint,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 14.sp,
+                color: AppColors.hintColor, // Hint color
+              ),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(
+              width: 60.w,
+              height: 40.h,
+              child: TextFormField(
+                initialValue: count,
+                onChanged: onChanged,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(color: AppColors.secondColor, width: 0.5),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(4.r),
+                    borderSide: BorderSide(color: AppColors.secondColor, width: 1),
+                  ),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8.w),
+                ),
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+SizedBox(width: 12.w,),
+            Text(
+              countText,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 14.sp,
+                color: AppColors.hintColor,
+              ),
+            ),
+          ],
+        ),
+
+      ],
+    );
+  }
+}

@@ -1,12 +1,23 @@
+import 'package:connectivity_wrapper/connectivity_wrapper.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:satourz/app.dart';
+import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/gen/assets.gen.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
+import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
+
+import '../../config/routes/app_routes.dart';
 
 class NoInternetScreen extends StatelessWidget {
-  const NoInternetScreen({Key? key}) : super(key: key);
+  const NoInternetScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.bgColor,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -15,58 +26,73 @@ class NoInternetScreen extends StatelessWidget {
               // Image or Illustration
               Padding(
                 padding: const EdgeInsets.all(20.0),
-                child: Image.asset(
-                  'assets/images/no_internet.png', // Add a suitable asset image
-                  height: 200,
-                ),
+                child: Assets.images.noInternet
+                    .image(width: 200.w, height: 200.w),
               ),
               // Title
               Text(
-                'No Internet Connection',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
+                LocaleKeys.no_internet_title.tr(),
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineMedium
+                    ?.copyWith(color: AppColors.white),
               ),
               const SizedBox(height: 10),
               // Description
               Text(
-                'Please check your connection and try again.',
+                LocaleKeys.no_internet_description.tr(),
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black54,
-                ),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: AppColors.white),
               ),
               const SizedBox(height: 30),
               // Retry Button
-              ElevatedButton.icon(
-                onPressed: () {
-                  // Add functionality to retry or navigate
-                  // Example: Navigator.pushReplacement or Connectivity Check
-                },
-                icon: const Icon(Icons.refresh, size: 20),
-                label: const Text('Retry'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 12, horizontal: 24),
-                  textStyle: const TextStyle(fontSize: 18),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.0.w),
+                child: CustomElevatedButtonWidget(
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Theme.of(context).primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                   ),
+                  btnWidth: double.infinity,
+                  btnHeight: 50.h,
+                  text: LocaleKeys.retry.tr(),
+                  textStyle: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white,
+                  ),
+                  onPressed: () async {
+                    if (await ConnectivityWrapper.instance.isConnected) {
+                      Fluttertoast.showToast(
+                        msg: LocaleKeys.connected_message.tr(),
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.BOTTOM,
+                        backgroundColor: Colors.green,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                      );
+                    } else {
+                      Fluttertoast.showToast(
+                        msg: LocaleKeys.no_internet_message.tr(),
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.BOTTOM,
+                        backgroundColor: Colors.red,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                      );
+                    }
+                  },
                 ),
               ),
               const SizedBox(height: 20),
-              // Additional Information
-              Text(
-                'Still having trouble? Contact support.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.blueAccent,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
             ],
           ),
         ),

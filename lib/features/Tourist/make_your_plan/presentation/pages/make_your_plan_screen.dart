@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:satourz/app.dart';
-import 'package:satourz/core/utils/app_colors.dart';
+ import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/make_your_plan_tabs/offers_tab.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/make_your_plan_tabs/plan_tab.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class MakeYourPlanScreen extends StatelessWidget {
   const MakeYourPlanScreen({super.key});
@@ -19,10 +20,10 @@ class MakeYourPlanScreen extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: AppColors.white,
-          appBar: const CustomAppBar(
+          backgroundColor: AppColors.thirdTextColor,
+          appBar: CustomAppBar(
             showBackArrow: false,
-            title: 'خطط رحلتك',
+            title: LocaleKeys.plan_your_trip.tr(),
             showLanguageButton: false,
             showTitle: true,
           ),
@@ -50,7 +51,7 @@ class MakeYourPlanScreen extends StatelessWidget {
                           ),
                           child: Center(
                             child: Text(
-                              'خطط رحلتك',
+                              LocaleKeys.plan_your_trip.tr(),
                               style: TextStyle(
                                 color: state is MakeYourPlanTabSwitched &&
                                     state.tabIndex == 1
@@ -62,7 +63,6 @@ class MakeYourPlanScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     Expanded(
                       child: GestureDetector(
                         onTap: () =>
@@ -92,7 +92,7 @@ class MakeYourPlanScreen extends StatelessWidget {
                           ),
                           child: Center(
                             child: Text(
-                              'العروض',
+                              LocaleKeys.offers.tr(),
                               style: TextStyle(
                                 color: state is MakeYourPlanTabSwitched &&
                                     state.tabIndex == 0

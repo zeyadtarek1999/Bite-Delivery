@@ -51,6 +51,23 @@
   "day": "اليوم",
   "place": "المكان",
   "view_trip": "عرض الرحلة",
-  "offers": "العروض"
+  "offers": "العروض",
+  "no_internet_title": "لا يوجد اتصال بالإنترنت",
+  "no_internet_description": "يرجى التحقق من الاتصال وحاول مرة أخرى.",
+  "retry": "أعد المحاولة",
+  "connected_message": "تم استعادة الاتصال بالإنترنت.",
+  "no_internet_message": "لا يوجد اتصال بالإنترنت. يرجى المحاولة مرة أخرى لاحقًا.",
+  "plan_your_trip": "خطط رحلتك",
+  "create_trip": "إنشاء الرحلة",
+  "select_date": "حدد التاريخ",
+  "select_time": "حدد الساعة",
+  "participants": "عدد المشاركين",
+  "adults_above_12": "عدد البالغين (فوق 12 سنة)",
+  "children_below_12": "عدد الأطفال (تحت 12 سنة)",
+  "select_destination": "اختيار الوجهة",
+  "search_destination": "حدد وجهتك",
+  "classs": "الدرجة",
+  "bougarde": "البوغارد",
+  "recommendations": "التوصيات"
 
 }

@@ -54,5 +54,22 @@ abstract class  LocaleKeys {
   static const place = 'place';
   static const view_trip = 'view_trip';
   static const offers = 'offers';
+  static const no_internet_title = 'no_internet_title';
+  static const no_internet_description = 'no_internet_description';
+  static const retry = 'retry';
+  static const connected_message = 'connected_message';
+  static const no_internet_message = 'no_internet_message';
+  static const plan_your_trip = 'plan_your_trip';
+  static const create_trip = 'create_trip';
+  static const select_date = 'select_date';
+  static const select_time = 'select_time';
+  static const participants = 'participants';
+  static const adults_above_12 = 'adults_above_12';
+  static const children_below_12 = 'children_below_12';
+  static const select_destination = 'select_destination';
+  static const search_destination = 'search_destination';
+  static const classs = 'classs';
+  static const bougarde = 'bougarde';
+  static const recommendations = 'recommendations';
 
 }

@@ -62,6 +62,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/back_arrow.svg
   SvgGenImage get backArrow => const SvgGenImage('assets/icons/back_arrow.svg');
 
+  /// File path: assets/icons/book.svg
+  SvgGenImage get book => const SvgGenImage('assets/icons/book.svg');
+
+  /// File path: assets/icons/calender.svg
+  SvgGenImage get calender => const SvgGenImage('assets/icons/calender.svg');
+
   /// File path: assets/icons/chat.svg
   SvgGenImage get chat => const SvgGenImage('assets/icons/chat.svg');
 
@@ -70,6 +76,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/filter.svg
   SvgGenImage get filter => const SvgGenImage('assets/icons/filter.svg');
+
+  /// File path: assets/icons/filter_icon.svg
+  SvgGenImage get filterIcon =>
+      const SvgGenImage('assets/icons/filter_icon.svg');
 
   /// File path: assets/icons/home.svg
   SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
@@ -90,6 +100,9 @@ class $AssetsIconsGen {
   SvgGenImage get notification =>
       const SvgGenImage('assets/icons/notification.svg');
 
+  /// File path: assets/icons/people.svg
+  SvgGenImage get people => const SvgGenImage('assets/icons/people.svg');
+
   /// File path: assets/icons/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/icons/profile.svg');
 
@@ -100,15 +113,19 @@ class $AssetsIconsGen {
   List<dynamic> get values => [
         saudiArabiaLogo,
         backArrow,
+        book,
+        calender,
         chat,
         error,
         filter,
+        filterIcon,
         home,
         location,
         logo,
         map,
         note,
         notification,
+        people,
         profile,
         search
       ];
@@ -116,6 +133,10 @@ class $AssetsIconsGen {
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/no_internet.png
+  AssetGenImage get noInternet =>
+      const AssetGenImage('assets/images/no_internet.png');
 
   /// File path: assets/images/onboard1.svg
   SvgGenImage get onboard1 => const SvgGenImage('assets/images/onboard1.svg');
@@ -130,7 +151,8 @@ class $AssetsImagesGen {
   SvgGenImage get success => const SvgGenImage('assets/images/success.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [onboard1, onboard2, onboard3, success];
+  List<dynamic> get values =>
+      [noInternet, onboard1, onboard2, onboard3, success];
 }
 
 class $AssetsLanguagesGen {

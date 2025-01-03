@@ -145,6 +145,15 @@ ThemeData appTheme() {
         ),
       ),
     ),
+    // Scrollbar Theme
+    scrollbarTheme: ScrollbarThemeData(trackVisibility: WidgetStatePropertyAll(true),
+      thumbColor: MaterialStateProperty.all(AppColors.mainColor), // Thumb color
+      trackColor: MaterialStateProperty.all(AppColors.black), // Track color
+      trackBorderColor: MaterialStateProperty.all(Colors.transparent), // Track border
+      radius: Radius.circular(8.r),thumbVisibility: WidgetStatePropertyAll(true),crossAxisMargin: -3,
+      thickness: MaterialStateProperty.all(8.w), // Thumb width
+     ),
+
 
     // Dialog Theme
     dialogTheme: DialogTheme(

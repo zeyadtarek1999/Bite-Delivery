@@ -55,4 +55,8 @@ class MakeYourPlanSliderUpdated extends MakeYourPlanState {
   final double sliderValue;
 
   MakeYourPlanSliderUpdated(this.sliderValue);
+}class MakeYourPlanSheetDestinationToggled extends MakeYourPlanState {
+  final String selectedCity;
+
+  MakeYourPlanSheetDestinationToggled(this.selectedCity);
 }

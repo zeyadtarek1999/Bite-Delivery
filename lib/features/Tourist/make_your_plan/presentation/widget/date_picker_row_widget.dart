@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class DatePickerRow extends StatelessWidget {
   const DatePickerRow({super.key});
@@ -24,7 +26,7 @@ class DatePickerRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'تاريخ بداية الرحلة',
+              LocaleKeys.trip_start_date.tr(),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w400,
                 fontSize: 14.sp,

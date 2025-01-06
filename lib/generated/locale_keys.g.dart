@@ -71,5 +71,28 @@ abstract class  LocaleKeys {
   static const classs = 'classs';
   static const bougarde = 'bougarde';
   static const recommendations = 'recommendations';
+  static const trip_start_date = 'trip_start_date';
+  static const set_time = 'set_time';
+  static const adults_count = 'adults_count';
+  static const above_12_years = 'above_12_years';
+  static const adults = 'adults';
+  static const children_count = 'children_count';
+  static const below_12_years = 'below_12_years';
+  static const children = 'children';
+  static const set_destination = 'set_destination';
+  static const enter_daily_plan = 'enter_daily_plan';
+  static const am = 'am';
+  static const pm = 'pm';
+  static const choose_city = 'choose_city';
+  static const trip_details = 'trip_details';
+  static const no_destinations = 'no_destinations';
+  static const no_recommendations = 'no_recommendations';
+  static const confirm_trip = 'confirm_trip';
+  static const not_set = 'not_set';
+  static const no_start_date = 'no_start_date';
+  static const no_time = 'no_time';
+  static const no_adults = 'no_adults';
+  static const no_children = 'no_children';
+  static const no = 'no';
 
 }

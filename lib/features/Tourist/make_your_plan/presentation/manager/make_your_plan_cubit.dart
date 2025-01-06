@@ -21,7 +21,8 @@ class MakeYourPlanCubit extends Cubit<MakeYourPlanState> {
   int childrenCount = 0;
   final TextEditingController recommendationController =
       TextEditingController();
-
+  final ScrollController recommendationControllerScroll =
+  ScrollController();
   List<String> allDestinations = [
     'الدرعية التاريخية',
     'البوليفارد رياض سيتي',
@@ -104,7 +105,11 @@ class MakeYourPlanCubit extends Cubit<MakeYourPlanState> {
     }
     emit(MakeYourPlanDestinationToggled(selectedDestinations));
   }
-
+  String? selectedCity;
+  void toggleSheetDestination(String destination) {
+    selectedCity = destination;
+    emit(MakeYourPlanSheetDestinationToggled(destination));
+  }
   void updateSliderValue(double value) {
     sliderValue = value;
     emit(MakeYourPlanSliderUpdated(sliderValue));

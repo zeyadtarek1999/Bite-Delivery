@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 
 class RecomendationTextFormField extends StatelessWidget {
-  final TextEditingController controller;
-
-  const RecomendationTextFormField({super.key, required this.controller});
+  const RecomendationTextFormField({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<MakeYourPlanCubit>();
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
@@ -20,16 +22,18 @@ class RecomendationTextFormField extends StatelessWidget {
         ),
       ),
       child: Scrollbar(
+        controller: cubit.recommendationControllerScroll,
         thumbVisibility: true,
         child: SingleChildScrollView(
+          controller: cubit.recommendationControllerScroll,
           scrollDirection: Axis.vertical,
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: 150.h,  // Minimum height
-              maxHeight: 300.h,  // Maximum scrollable height
+              minHeight: 150.h,
+              maxHeight: 300.h,
             ),
             child: TextFormField(
-              controller: controller,
+              controller: cubit.recommendationController,
               maxLines: null,
               keyboardType: TextInputType.multiline,
               decoration: InputDecoration(

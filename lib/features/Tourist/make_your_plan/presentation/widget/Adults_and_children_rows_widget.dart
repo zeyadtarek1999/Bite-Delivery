@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class AdultsAndChildrenRowsWidget extends StatelessWidget {
   const AdultsAndChildrenRowsWidget({super.key});
@@ -16,20 +18,19 @@ class AdultsAndChildrenRowsWidget extends StatelessWidget {
           children: [
             _buildRow(
               context,
-              'عدد البالغين',
-              ' (فوق 12 سنة)',
-              'بالغين',
-              cubit.adultsCount.toString(),
+              LocaleKeys.adults_count.tr(),
+              LocaleKeys.above_12_years.tr(),
+              LocaleKeys.adults.tr(),
+              cubit.adultsCount,
                   (value) => cubit.updateAdultsCount(int.tryParse(value) ?? 0),
             ),
             const SizedBox(height: 16),
             _buildRow(
               context,
-              'عدد الأطفال',
-              ' (تحت 12 سنة)',
-              'أطفال',
-
-              cubit.childrenCount.toString(),
+              LocaleKeys.children_count.tr(),
+              LocaleKeys.below_12_years.tr(),
+              LocaleKeys.children.tr(),
+              cubit.childrenCount,
                   (value) => cubit.updateChildrenCount(int.tryParse(value) ?? 0),
             ),
           ],
@@ -43,7 +44,7 @@ class AdultsAndChildrenRowsWidget extends StatelessWidget {
       String label,
       String hint,
       String countText,
-      String count,
+      int count,
       Function(String) onChanged,
       ) {
     return Row(
@@ -64,7 +65,7 @@ class AdultsAndChildrenRowsWidget extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w400,
                 fontSize: 14.sp,
-                color: AppColors.hintColor, // Hint color
+                color: AppColors.hintColor,
               ),
             ),
           ],
@@ -75,7 +76,7 @@ class AdultsAndChildrenRowsWidget extends StatelessWidget {
               width: 60.w,
               height: 40.h,
               child: TextFormField(
-                initialValue: count,
+                initialValue: count.toString(),
                 onChanged: onChanged,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
@@ -92,12 +93,12 @@ class AdultsAndChildrenRowsWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: count == 0 ? AppColors.hintColor : Colors.black,
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
-SizedBox(width: 12.w,),
+            SizedBox(width: 12.w),
             Text(
               countText,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -108,7 +109,6 @@ SizedBox(width: 12.w,),
             ),
           ],
         ),
-
       ],
     );
   }

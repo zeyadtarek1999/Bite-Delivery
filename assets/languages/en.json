@@ -68,6 +68,34 @@
   "search_destination": "Search your destination",
   "classs": "Class",
   "bougarde": "Bougarde",
-  "recommendations": "Recommendations"
+  "recommendations": "Recommendations",
+  "trip_start_date": "Trip Start Date",
+  "set_time": "Set Time",
+  "adults_count": "Adults Count",
+  "above_12_years": "(Above 12 years)",
+  "adults": "Adults",
+  "children_count": "Children Count",
+  "below_12_years": "(Below 12 years)",
+  "children": "Children",
+  "set_destination": "Set Destination",
+  "enter_daily_plan": "Enter Your Daily Plan",
+  "am": "AM",
+  "pm": "PM",
+  "choose_city": "Choose a City",
+  "trip_details": "Trip Details",
+  "no_destinations": "No Destinations Selected",
+  "no_recommendations": "No Recommendations",
+  "confirm_trip": "Confirm Trip",
+  "not_set": "Not Set",
+
+
+  "no_start_date": "No Start Date Set",
+  "no_time": "No Time Set",
+  "no_adults": "No Adults",
+  "no_children": "No Children",
+
+  "no": "No"
+
+
 
 }

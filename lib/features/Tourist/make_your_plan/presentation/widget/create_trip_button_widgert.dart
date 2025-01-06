@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 
 class CreateTripButtonWidget extends StatelessWidget {
@@ -20,7 +22,7 @@ class CreateTripButtonWidget extends StatelessWidget {
       child: CustomElevatedButtonWidget(
         btnWidth: double.infinity,
         btnHeight: 50.h,
-        text: 'إنشاء الرحلة',
+        text:  LocaleKeys.create_trip.tr(),
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.mainColor,
@@ -30,7 +32,7 @@ class CreateTripButtonWidget extends StatelessWidget {
         ),
         textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
           color: AppColors.white,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

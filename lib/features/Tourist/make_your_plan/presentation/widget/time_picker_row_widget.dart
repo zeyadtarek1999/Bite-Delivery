@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class TimePickerRow extends StatelessWidget {
   const TimePickerRow({super.key});
@@ -23,12 +25,12 @@ class TimePickerRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'حدد الساعة',
+              LocaleKeys.set_time.tr(),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w400,
-                fontSize: 14.sp,
-                color: AppColors.black,
-              ),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14.sp,
+                    color: AppColors.black,
+                  ),
             ),
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -40,7 +42,8 @@ class TimePickerRow extends StatelessWidget {
                     height: 40.h,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.secondColor, width: 1.2),
+                      border:
+                          Border.all(color: AppColors.secondColor, width: 1.2),
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                     child: Text(
@@ -48,10 +51,10 @@ class TimePickerRow extends StatelessWidget {
                           ? "${selectedTime.hourOfPeriod.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}"
                           : '00:00',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize:   16.sp  ,
-                        color:  Colors.black,
-                      ),
+                            fontWeight: FontWeight.w400,
+                            fontSize: 16.sp,
+                            color: Colors.black,
+                          ),
                     ),
                   ),
                 ),
@@ -71,12 +74,12 @@ class TimePickerRow extends StatelessWidget {
                       color: AppColors.white,
                     ),
                     child: Text(
-                      isAm ? 'ص' : 'م',
+                      isAm ? LocaleKeys.am.tr() : LocaleKeys.pm.tr(),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize:   16.sp  ,
-                        color:  AppColors.mainColor,
-                      ),
+                            fontWeight: FontWeight.w400,
+                            fontSize: 16.sp,
+                            color: AppColors.mainColor,
+                          ),
                     ),
                   ),
                 ),

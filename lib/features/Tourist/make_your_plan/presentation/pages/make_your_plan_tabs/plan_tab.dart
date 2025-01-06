@@ -1,9 +1,10 @@
+import 'dart:developer';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:satourz/app.dart';
+import 'package:satourz/config/routes/app_routes.dart';
+
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/adults_and_children_rows_widget.dart';
@@ -14,7 +15,6 @@ import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/plan
 import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/time_picker_row_widget.dart';
 import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
-
 import '../../widget/recomendation_text_form_field.dart';
 
 class PlanTab extends StatelessWidget {
@@ -22,14 +22,12 @@ class PlanTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<MakeYourPlanCubit>();
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 9.0.h),
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // Section: Create Trip
           SectionContainer(
             circularBorder: true,
             title: LocaleKeys.create_trip.tr(),
@@ -53,28 +51,25 @@ class PlanTab extends StatelessWidget {
             svgIcon: Assets.icons.people.path,
             child: const AdultsAndChildrenRowsWidget(),
           ),
-          // Section: Select Destination
-          SectionContainer(
+           SectionContainer(
             title: LocaleKeys.select_destination.tr(),
             svgIcon: Assets.icons.location.path,
-            child: const DestinationFilterWidget()
+            child: const DestinationFilterWidget(),
           ),
-           SectionContainer(
+          SectionContainer(
             title: LocaleKeys.recommendations.tr(),
             svgIcon: Assets.icons.book.path,
-            child: RecomendationTextFormField(
-              controller: cubit.recommendationController,
-            ),
+            child: const RecomendationTextFormField(),
           ),
+          // Create Trip Button
           CreateTripButtonWidget(
             onPressed: () {
-              // Add your button action here
-              print('Create Trip Button Pressed');
+              log('Create Trip Button Pressed');
+              Navigator.pushNamed(context, AppRoutes.tripDetailsScreen);
+
             },
           ),
-
-          SizedBox(height: 80.h,)
-
+          SizedBox(height: 80.h),
         ],
       ),
     );

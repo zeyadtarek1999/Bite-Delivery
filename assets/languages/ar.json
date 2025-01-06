@@ -68,6 +68,30 @@
   "search_destination": "حدد وجهتك",
   "classs": "الدرجة",
   "bougarde": "البوغارد",
-  "recommendations": "التوصيات"
+  "recommendations": "التوصيات",
+  "trip_start_date": "تاريخ بداية الرحلة",
+  "set_time": "حدد الساعة",
+  "adults_count": "عدد البالغين",
+  "above_12_years": " (فوق 12 سنة)",
+  "adults": "بالغين",
+  "children_count": "عدد الأطفال",
+  "below_12_years": " (تحت 12 سنة)",
+  "children": "أطفال",
+  "set_destination": "حدد وجهتك",
+  "enter_daily_plan": "أدخل خطتك اليومية...",
+  "am": "ص",
+  "pm": "م",
+  "choose_city": "حدد المدينة",
+  "trip_details": "تفاصيل الرحلة",
+  "no_destinations": "لا توجد وجهات مختارة",
+  "no_recommendations": "لا توجد توصيات",
+  "confirm_trip": "تأكيد الرحلة",
+  "not_set": "غير محدد",
 
+  "no_start_date": "لم يتم تعيين تاريخ البداية",
+  "no_time": "لم يتم تعيين الوقت",
+  "no_adults": "لا يوجد بالغين",
+  "no_children": "لا يوجد أطفال",
+
+  "no": "لا"
 }

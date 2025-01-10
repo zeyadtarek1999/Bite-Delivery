@@ -2,6 +2,7 @@
 import 'package:satourz/features/Tourist/auth/sign_in/presentation/pages/sign_in_screen_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_add_phone_tourist.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/pages/sign_up_screen_tourist.dart';
+import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/pages/guide_profile_tourist_view_screen.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/pages/home_layout_tourist_screen.dart';
  import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/home_screen_tourist.dart';
 import 'package:satourz/features/Tourist/home_screen_tourist/presentation/pages/search_screen.dart';
@@ -38,6 +39,7 @@ class AppRoutes {
   static String searchScreenTourist = 'searchScreenTourist';
   static String makeYourPlanScreen = 'makeYourPlanScreen';
   static String tripDetailsScreen = 'tripDetailsScreen';
+  static String guideProfileScreen = 'guideProfileScreen';
 
 
 
@@ -69,6 +71,7 @@ class AppRoutes {
       AppRoutes.searchScreenTourist: (context) => const SearchScreenTourist(),
       AppRoutes.makeYourPlanScreen: (context) => const MakeYourPlanScreen(),
       AppRoutes.tripDetailsScreen: (context) => const TripDetailsScreen(),
+      AppRoutes.guideProfileScreen: (context) => const GuideProfileScreen(),
 
 
 

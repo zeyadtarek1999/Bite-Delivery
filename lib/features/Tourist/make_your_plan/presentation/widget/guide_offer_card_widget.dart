@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/cached_network_image_widget.dart';
@@ -43,12 +44,18 @@ class GuideOfferCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-               CachedNetworkImageWidget(
-                url: profileImage,
-                height: 60.h,
-                width: 60.h,
-                radius: 30.r,
-              ),
+               GestureDetector(onTap: (){
+
+                 Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
+
+               },
+                 child: CachedNetworkImageWidget(
+                  url: profileImage,
+                  height: 60.h,
+                  width: 60.h,
+                  radius: 30.r,
+                               ),
+               ),
               SizedBox(width: 12.w),
 
                Expanded(
@@ -57,15 +64,17 @@ class GuideOfferCard extends StatelessWidget {
                   children: [
                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Flexible Guide Name to avoid overflow
-                        Flexible(
-                          child: Text(
-                            guideName,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.black,
+                         GestureDetector(onTap: (){                 Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
+                        },
+                          child: Flexible(
+                            child: Text(
+                              guideName,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.black,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         SizedBox(width: 8.w),

@@ -12,13 +12,13 @@ class CachedNetworkImageWidget extends StatelessWidget {
     this.height,
     this.width,
     required this.radius,
-  });
+    this.fit = BoxFit.cover,    });
 
   final String url;
   final double? height;
   final double? width;
   final double radius;
-
+  final BoxFit fit;
   @override
   Widget build(BuildContext context) {
     return url.isNotEmpty
@@ -30,7 +30,7 @@ class CachedNetworkImageWidget extends StatelessWidget {
       imageBuilder: (context, imageProvider) {
         return Container(
           decoration: BoxDecoration(
-            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+            image: DecorationImage(image: imageProvider, fit: fit), // Use the fit parameter
             borderRadius: BorderRadius.all(Radius.circular(radius.r)),
           ),
         );

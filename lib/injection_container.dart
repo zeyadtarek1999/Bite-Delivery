@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:satourz/core/services/permission_service.dart';
 import 'package:satourz/features/Tourist/auth/sign_in/presentation/manager/sign_in_cubit.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_up_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/manager/guide_profile_tourist_view_cubit.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manager/home_layout_cubit.dart';
  import 'package:satourz/features/Tourist/home_screen_tourist/presentation/manager/home_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
@@ -42,6 +43,7 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<HomeTouristCubit>(() => HomeTouristCubit());
   getIt.registerLazySingleton<OffersTouristCubit>(() => OffersTouristCubit());
   getIt.registerLazySingleton<MakeYourPlanCubit>(() => MakeYourPlanCubit());
+  getIt.registerLazySingleton<GuideProfileTouristViewCubit>(() => GuideProfileTouristViewCubit());
 
   /// Use cases
 

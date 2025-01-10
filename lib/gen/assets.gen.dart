@@ -71,6 +71,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/chat.svg
   SvgGenImage get chat => const SvgGenImage('assets/icons/chat.svg');
 
+  /// File path: assets/icons/chat_icon.svg
+  SvgGenImage get chatIcon => const SvgGenImage('assets/icons/chat_icon.svg');
+
   /// File path: assets/icons/delete.svg
   SvgGenImage get delete => const SvgGenImage('assets/icons/delete.svg');
 
@@ -119,6 +122,7 @@ class $AssetsIconsGen {
         book,
         calender,
         chat,
+        chatIcon,
         delete,
         error,
         filter,

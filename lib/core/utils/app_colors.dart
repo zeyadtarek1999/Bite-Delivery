@@ -21,4 +21,5 @@ class AppColors {
   static Color black = const Color(0xff000000);
   static Color brown = const Color(0xff333333);
   static Color darkGrey = const Color(0xff4A4A4A);
+  static Color darkYellow = const Color(0xffDFB400);
 }

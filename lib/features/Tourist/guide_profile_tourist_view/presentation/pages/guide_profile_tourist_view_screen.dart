@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/manager/guide_profile_tourist_view_cubit.dart';
+import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/widgets/review_card_widget.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/plan_section_widget.dart';
+import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/injection_container.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/cached_network_image_widget.dart';
@@ -44,33 +46,107 @@ class GuideProfileScreen extends StatelessWidget {
                   svgIcon: 'assets/icons/profile.svg',
                   circularBorder: true,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    padding: EdgeInsets.symmetric(horizontal: 16.0.w),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // First Row: Age
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: const [
-                            Text(
-                              'العمر: 34',
-                              style: TextStyle(fontSize: 18),
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  'العمر:',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.black,
+                                      ),
+                                ),
+                                SizedBox(width: 4.w),
+                                Text(
+                                  '34',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 16.sp,
+                                        color: AppColors.black,
+                                      ),
+                                ),
+                              ],
                             ),
-                            Text(
-                              'المؤهل: بكالريوس إدارة الضيافة',
-                              style: TextStyle(fontSize: 18),
+                            Row(
+                              children: [
+                                Text(
+                                  '(214)',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.lineColor,
+                                      ),
+                                ),
+                                Icon(Icons.star,
+                                    color: Colors.amber, size: 20.w),
+                                SizedBox(width: 4.w),
+                                Text(
+                                  '4.9',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.black,
+                                      ),
+                                ),
+                                SizedBox(width: 4.w),
+                              ],
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 12.h),
+                        // Second Row: Qualification
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(Icons.star, color: Colors.amber, size: 24),
-                            SizedBox(width: 4),
-                            Text('4.9', style: TextStyle(fontSize: 18)),
-                            SizedBox(width: 4),
-                            Text('(214)',
-                                style: TextStyle(
-                                    fontSize: 16, color: Colors.grey)),
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  'المؤهل:',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.black,
+                                      ),
+                                ),
+                                SizedBox(
+                                  width: 4.w,
+                                ),
+                                Text(
+                                  'بكالريوس إدارة الضيافة',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontSize: 16.sp,
+                                        color: AppColors.lineColor,
+                                      ),
+                                ),
+                              ],
+                            ),
+                            Assets.icons.chatIcon.svg()
                           ],
                         ),
                       ],
@@ -82,68 +158,26 @@ class GuideProfileScreen extends StatelessWidget {
                   svgIcon: 'assets/icons/reviews.svg',
                   showViewAll: true,
                   circularBorder: true,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 2,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 16.0, vertical: 8.0),
-                        padding: const EdgeInsets.all(16.0),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.2),
-                              blurRadius: 5,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const CircleAvatar(
-                              radius: 25,
-                              backgroundImage:
-                                  AssetImage('assets/profile_image.png'),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: const [
-                                  Text(
-                                    'فواز العتيبي',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    'مرشد نشيط وودود، ومتعاون لابعد حد، ملتزم بالمواعيد.',
-                                    style: TextStyle(fontSize: 16),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Row(
-                              children: const [
-                                Icon(Icons.star, color: Colors.amber, size: 20),
-                                SizedBox(width: 4),
-                                Text('5.0', style: TextStyle(fontSize: 16)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      );
-                    },
+                  child: SizedBox(
+                    height: 188.h,
+                    width: double.infinity,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 5,
+                      itemBuilder: (context, index) {
+                        return ReviewCard(
+                          profileImageUrl:
+                              'https://randomuser.me/api/portraits/men/$index.jpg',
+                          reviewerName: 'فواز العتيبي',
+                          reviewText:
+                              'مرشد نشيط وودود، ومتعاون لابعد حد، ملتزم بالمواعيد.',
+                          rating: 5.0,
+                        );
+                      },
+                    ),
                   ),
                 ),
-                 Container(
+                Container(
                   decoration: BoxDecoration(
                     color: AppColors.white,
                   ),

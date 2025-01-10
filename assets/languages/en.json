@@ -94,8 +94,18 @@
   "no_adults": "No Adults",
   "no_children": "No Children",
 
-  "no": "No"
+  "no": "No",
+  "success_trip_creation":  "The trip has been successfully created",
 
-
-
+  "trip": "Trip",
+  "destinations": "Destinations",
+  "trip_date": "Trip Date",
+  "accept": "Accept",
+  "reject": "Reject",
+  "guide_proposal": "View Guide Proposal",
+  "show_guide_proposal": "Guide Proposal",
+  "price_suffix": "SAR",
+  "delete_trip_confirmation": "Are you sure you want to delete the trip?",
+  "cancel": "Cancel",
+  "delete": "Delete"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/trip_details_section.dart';
@@ -215,8 +216,14 @@ class TripDetailsScreen extends StatelessWidget {
                         btnHeight: 50.h,
                         text: LocaleKeys.confirm_trip.tr(),
                         onPressed: () {
-                          // Confirm action
-                        },
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.successScreen,
+                            arguments: {
+                              'message': LocaleKeys.success_trip_creation.tr(),
+                              'route': AppRoutes.homeLayoutTourist,
+                            },
+                          );                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.mainColor,
                           shape: RoundedRectangleBorder(

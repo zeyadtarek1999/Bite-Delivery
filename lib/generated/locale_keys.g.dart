@@ -94,5 +94,17 @@ abstract class  LocaleKeys {
   static const no_adults = 'no_adults';
   static const no_children = 'no_children';
   static const no = 'no';
+  static const success_trip_creation = 'success_trip_creation';
+  static const trip = 'trip';
+  static const destinations = 'destinations';
+  static const trip_date = 'trip_date';
+  static const accept = 'accept';
+  static const reject = 'reject';
+  static const guide_proposal = 'guide_proposal';
+  static const show_guide_proposal = 'show_guide_proposal';
+  static const price_suffix = 'price_suffix';
+  static const delete_trip_confirmation = 'delete_trip_confirmation';
+  static const cancel = 'cancel';
+  static const delete = 'delete';
 
 }

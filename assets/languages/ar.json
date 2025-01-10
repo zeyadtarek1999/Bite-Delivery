@@ -93,5 +93,18 @@
   "no_adults": "لا يوجد بالغين",
   "no_children": "لا يوجد أطفال",
 
-  "no": "لا"
+  "no": "لا",
+  "success_trip_creation": "تم إنشاء الرحلة بنجاح",
+  "trip": "الرحلة",
+  "destinations": "الوجهات",
+  "trip_date": "تاريخ الرحلة",
+  "accept": "قبول",
+  "reject": "رفض",
+  "guide_proposal": "عرض اقتراح المرشد",
+  "show_guide_proposal": "اقتراح المرشد",
+  "price_suffix": "ريال",
+  "delete_trip_confirmation": "هل انت متأكد انك تريد حذف الرحلة؟",
+  "cancel": "إلغاء",
+  "delete": "حذف"
+
 }

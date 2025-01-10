@@ -15,6 +15,7 @@ class MakeYourPlanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    context.read<MakeYourPlanCubit>().switchTab(0);
 
     return BlocConsumer<MakeYourPlanCubit, MakeYourPlanState>(
       listener: (context, state) {},

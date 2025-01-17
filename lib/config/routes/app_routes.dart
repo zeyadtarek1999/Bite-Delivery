@@ -14,6 +14,7 @@ import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
+import 'package:satourz/features/reservation_tourist/presentation/pages/reservation_details_tourist_screen.dart';
 import 'package:satourz/features/reservation_tourist/presentation/pages/reservation_tourist_screen.dart';
 import 'package:satourz/shared_widgets/success_screen/success_screen_tourist.dart';
 
@@ -44,6 +45,7 @@ class AppRoutes {
   static String guideProfileScreen = 'guideProfileScreen';
   static String allReviewsTouristScreen = 'allReviewsTouristScreen';
   static String reservationTouristScreen = 'reservationTouristScreen';
+  static String reservationDetailsTouristScreen = 'reservationDetailsTouristScreen';
 
 
 
@@ -78,6 +80,7 @@ class AppRoutes {
       AppRoutes.guideProfileScreen: (context) => const GuideProfileScreen(),
       AppRoutes.allReviewsTouristScreen: (context) => const AllReviewsTouristScreen(),
       AppRoutes.reservationTouristScreen: (context) => const ReservationTouristScreen(),
+      AppRoutes.reservationDetailsTouristScreen: (context) => const ReservationDetailsTouristScreen(),
 
 
 

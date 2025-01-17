@@ -107,5 +107,14 @@
   "price_suffix": "SAR",
   "delete_trip_confirmation": "Are you sure you want to delete the trip?",
   "cancel": "Cancel",
-  "delete": "Delete"
+  "delete": "Delete",
+  "title": "Mohamed Elsayed",
+  "age": "Age:",
+  "rating": "Rating:",
+  "qualification": "Qualification:",
+  "qualification_value": "Bachelor's in Hospitality Management",
+  "reviews": "Reviews",
+  "confirm_booking": "Confirm Booking",
+  "review_text": "An active, friendly, and highly cooperative guide, punctual and committed to schedules.",
+  "chat": "Chat"
 }

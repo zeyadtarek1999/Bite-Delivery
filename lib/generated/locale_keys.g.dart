@@ -106,5 +106,14 @@ abstract class  LocaleKeys {
   static const delete_trip_confirmation = 'delete_trip_confirmation';
   static const cancel = 'cancel';
   static const delete = 'delete';
+  static const title = 'title';
+  static const age = 'age';
+  static const rating = 'rating';
+  static const qualification = 'qualification';
+  static const qualification_value = 'qualification_value';
+  static const reviews = 'reviews';
+  static const confirm_booking = 'confirm_booking';
+  static const review_text = 'review_text';
+  static const chat = 'chat';
 
 }

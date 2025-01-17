@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/manager/guide_profile_tourist_view_cubit.dart';
 import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/widgets/review_card_widget.dart';
@@ -154,12 +155,16 @@ class GuideProfileScreen extends StatelessWidget {
                   ),
                 ),
                 SectionContainer(
+                  onViewAll: () {
+                    Navigator.pushNamed(
+                        context, AppRoutes.allReviewsTouristScreen);
+                  },
                   title: 'التقييمات',
                   svgIcon: 'assets/icons/reviews.svg',
                   showViewAll: true,
                   circularBorder: true,
                   child: SizedBox(
-                    height: 188.h,
+                    height: 180.h,
                     width: double.infinity,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,

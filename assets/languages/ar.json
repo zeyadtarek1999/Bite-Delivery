@@ -105,6 +105,15 @@
   "price_suffix": "ريال",
   "delete_trip_confirmation": "هل انت متأكد انك تريد حذف الرحلة؟",
   "cancel": "إلغاء",
-  "delete": "حذف"
+  "delete": "حذف",
+  "title": "محمد السيد",
+  "age": "العمر:",
+  "rating": "التقييم:",
+  "qualification": "المؤهل:",
+  "qualification_value": "بكالريوس إدارة الضيافة",
+  "reviews": "التقييمات",
+  "confirm_booking": "تأكيد الحجز",
+  "review_text": "مرشد نشيط وودود، ومتعاون لابعد حد، ملتزم بالمواعيد.",
+  "chat": "دردشة"
 
 }

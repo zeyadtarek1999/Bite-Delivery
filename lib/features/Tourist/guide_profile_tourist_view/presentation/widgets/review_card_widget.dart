@@ -20,7 +20,7 @@ class ReviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 300.w,
+      width: 370.w,
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.lineColor, width: 1.0),
@@ -79,6 +79,8 @@ class ReviewCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          SizedBox(height: 8.h
           ),
         ],
       ),

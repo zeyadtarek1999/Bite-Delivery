@@ -142,6 +142,10 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/empty_image.svg
+  SvgGenImage get emptyImage =>
+      const SvgGenImage('assets/images/empty_image.svg');
+
   /// File path: assets/images/no_internet.png
   AssetGenImage get noInternet =>
       const AssetGenImage('assets/images/no_internet.png');
@@ -160,7 +164,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values =>
-      [noInternet, onboard1, onboard2, onboard3, success];
+      [emptyImage, noInternet, onboard1, onboard2, onboard3, success];
 }
 
 class $AssetsLanguagesGen {

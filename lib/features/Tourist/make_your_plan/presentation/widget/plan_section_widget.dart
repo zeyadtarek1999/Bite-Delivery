@@ -10,6 +10,7 @@ class SectionContainer extends StatelessWidget {
   final bool circularBorder;
   final bool showIcon;
   final bool showViewAll;
+  final VoidCallback? onViewAll;
 
   const SectionContainer({
     required this.title,
@@ -18,6 +19,7 @@ class SectionContainer extends StatelessWidget {
     this.circularBorder = false,
     this.showIcon = true,
     this.showViewAll = false,
+    this.onViewAll,
     super.key,
   });
 
@@ -30,9 +32,9 @@ class SectionContainer extends StatelessWidget {
         color: Colors.white,
         borderRadius: circularBorder
             ? BorderRadius.only(
-                topLeft: Radius.circular(12.0.r),
-                topRight: Radius.circular(12.0.r),
-              )
+          topLeft: Radius.circular(12.0.r),
+          topRight: Radius.circular(12.0.r),
+        )
             : BorderRadius.zero,
       ),
       child: Column(
@@ -42,7 +44,8 @@ class SectionContainer extends StatelessWidget {
             title: title,
             svgIcon: svgIcon,
             showIcon: showIcon,
-            showViewAll: showViewAll, // Pass showViewAll to SectionTitle
+            showViewAll: showViewAll,
+            onViewAll: onViewAll,
           ),
           Divider(color: AppColors.lineColor),
           SizedBox(height: 9.h),
@@ -58,12 +61,14 @@ class SectionTitle extends StatelessWidget {
   final String svgIcon;
   final bool showIcon;
   final bool showViewAll;
+  final VoidCallback? onViewAll;
 
   const SectionTitle({
     required this.title,
     required this.svgIcon,
     this.showIcon = true,
     this.showViewAll = false,
+    this.onViewAll,
     super.key,
   });
 
@@ -91,10 +96,10 @@ class SectionTitle extends StatelessWidget {
                 Text(
                   title,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 16.sp,
-                        color: AppColors.black,
-                      ),
+                    fontWeight: FontWeight.w400,
+                    fontSize: 16.sp,
+                    color: AppColors.black,
+                  ),
                 ),
               ],
             ),
@@ -104,19 +109,16 @@ class SectionTitle extends StatelessWidget {
                 // Adds spacing between title and "View All"
                 if (showViewAll)
                   GestureDetector(
-                    onTap: () {
-                      // Add your "View All" navigation logic here
-                    },
+                    onTap: onViewAll,
                     child: Text(
                       'View All',
                       style: Theme.of(context)
                           .textTheme
                           .headlineMedium
                           ?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14.sp,
-                            color: AppColors.mainColor, // Use a highlight color
-                          ),
+                        fontWeight: FontWeight.w400,
+                        fontSize: 14.sp,
+                        color: AppColors.mainColor,     ),
                     ),
                   ),
               ],

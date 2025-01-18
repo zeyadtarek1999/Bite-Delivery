@@ -127,6 +127,6 @@
   "delete_confirmation": "If you delete the trip less than 24 hours before its date, 50% of the trip cost will be deducted from your account.",
   "delete_success": "The trip has been successfully deleted.",
   "trip_guide": "Trip Guide",
-  "reservation_details": "Reservation Details",
+  "reservation_details": "Reservation Details"
 
 }

@@ -11,13 +11,15 @@ import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/make_
 import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/trip_details_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offer_details_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offers_screen.dart';
+import 'package:satourz/features/Tourist/reservation_tourist/presentation/pages/reservation_details_tourist_screen.dart';
+import 'package:satourz/features/Tourist/reservation_tourist/presentation/pages/reservation_tourist_screen.dart';
+import 'package:satourz/features/Tourist/tourist_profile/presentation/pages/edit_profile_tourist_screen.dart';
+import 'package:satourz/features/Tourist/tourist_profile/presentation/pages/profile_tourist_screen.dart';
 import 'package:satourz/features/common/notification/presentation/pages/notification_screen.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
-import 'package:satourz/features/reservation_tourist/presentation/pages/reservation_details_tourist_screen.dart';
-import 'package:satourz/features/reservation_tourist/presentation/pages/reservation_tourist_screen.dart';
-import 'package:satourz/shared_widgets/success_screen/success_screen_tourist.dart';
+  import 'package:satourz/shared_widgets/success_screen/success_screen_tourist.dart';
 
 import '../../features/Tourist/auth/sign_up/presentation/pages/sign_up_check_phone_otp_screen.dart';
 import '../../features/first_feature/presentation/screens/feature_screen.dart';
@@ -48,6 +50,8 @@ class AppRoutes {
   static String allReviewsTouristScreen = 'allReviewsTouristScreen';
   static String reservationTouristScreen = 'reservationTouristScreen';
   static String reservationDetailsTouristScreen = 'reservationDetailsTouristScreen';
+  static String touristProfileScreen = 'touristProfileScreen';
+  static String editProfileScreen = 'editProfileScreen';
 
 
 
@@ -84,6 +88,8 @@ class AppRoutes {
       AppRoutes.allReviewsTouristScreen: (context) => const AllReviewsTouristScreen(),
       AppRoutes.reservationTouristScreen: (context) => const ReservationTouristScreen(),
       AppRoutes.reservationDetailsTouristScreen: (context) => const ReservationDetailsTouristScreen(),
+      AppRoutes.touristProfileScreen: (context) => const TouristProfileScreen(),
+      AppRoutes.editProfileScreen: (context) => const EditProfileScreen(),
 
 
 

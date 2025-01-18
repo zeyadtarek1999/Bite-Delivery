@@ -1,10 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/shared_widgets/cached_network_image_widget.dart';
 import 'package:satourz/shared_widgets/delete_pop_up/delete_bottom_sheet.dart';
-import '../../../../core/services/dotline_services.dart';
+import '../../../../../core/services/dotline_services.dart';
 
 class ReservationCard extends StatelessWidget {
   final List<String> cities;
@@ -78,7 +80,7 @@ class ReservationCard extends StatelessWidget {
                         confirmationMessage: deleteConfirmationMessage,
                         onDelete: () {
                           // Handle delete action
-                          print("Trip deleted!");
+                          log("Trip deleted!");
                         },
                       );
                     },

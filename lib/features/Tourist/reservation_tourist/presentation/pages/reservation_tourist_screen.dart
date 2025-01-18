@@ -5,12 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/config/routes/app_routes.dart';
  import 'package:satourz/core/utils/app_colors.dart';
- import 'package:satourz/features/reservation_tourist/presentation/manager/reservation_tourist_cubit.dart';
- import 'package:satourz/features/reservation_tourist/presentation/widgets/reservation_section_widget.dart';
-import 'package:satourz/injection_container.dart';
+import 'package:satourz/features/Tourist/reservation_tourist/presentation/manager/reservation_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/reservation_tourist/presentation/widgets/reservation_section_widget.dart';
+import 'package:satourz/gen/assets.gen.dart';
+  import 'package:satourz/injection_container.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
 
-import '../../../../gen/assets.gen.dart';
 
 class ReservationTouristScreen extends StatelessWidget {
   const ReservationTouristScreen({super.key});

@@ -15,51 +15,48 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<NotificationCubit>()..loadNotifications(),
-      child: Scaffold(
-        backgroundColor: AppColors.white,
-        appBar: CustomAppBar(
-          showBackArrow: true,
-          title: 'الإشعارات',
-          showLanguageButton: false,
-          showTitle: true,
-        ),
-        body: BlocBuilder<NotificationCubit, NotificationState>(
-          builder: (context, state) {
-            if (state is NotificationLoaded) {
-              return ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-                itemCount: state.notifications.length + 1,
-                separatorBuilder: (context, index) => Divider(
-                  color: AppColors.lineColor,
-                  thickness: 1,
-                  height: 0,
-                ),
-                itemBuilder: (context, index) {
-                  if (index == state.notifications.length) {
-                    // Add a divider after the last notification
-                    return Divider(
-                      color: AppColors.lineColor,
-                      thickness: 1,
-                      height: 0,
-                    );
-                  }
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: CustomAppBar(
+        showBackArrow: true,
+        title: 'الإشعارات',
+        showLanguageButton: false,
+        showTitle: true,
+      ),
+      body: BlocBuilder<NotificationCubit, NotificationState>(
+        builder: (context, state) {
+          if (state is NotificationLoaded) {
+            return ListView.separated(
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              itemCount: state.notifications.length + 1,
+              separatorBuilder: (context, index) => Divider(
+                color: AppColors.lineColor,
+                thickness: 1,
+                height: 0,
+              ),
+              itemBuilder: (context, index) {
+                if (index == state.notifications.length) {
+                  // Add a divider after the last notification
+                  return Divider(
+                    color: AppColors.lineColor,
+                    thickness: 1,
+                    height: 0,
+                  );
+                }
 
-                  final notification = state.notifications[index];
-                  if (notification.containsKey("rating")) {
-                    return RatingNotificationWidget(notification: notification);
-                  } else if (notification.containsKey("actions")) {
-                    return ActionNotificationWidget(notification: notification);
-                  } else {
-                    return BasicNotificationWidget(notification: notification);
-                  }
-                },
-              );
-            }
-            return const Center(child: CircularProgressIndicator());
-          },
-        ),
+                final notification = state.notifications[index];
+                if (notification.containsKey("rating")) {
+                  return RatingNotificationWidget(notification: notification);
+                } else if (notification.containsKey("actions")) {
+                  return ActionNotificationWidget(notification: notification);
+                } else {
+                  return BasicNotificationWidget(notification: notification);
+                }
+              },
+            );
+          }
+          return const Center(child: CircularProgressIndicator());
+        },
       ),
     );
   }

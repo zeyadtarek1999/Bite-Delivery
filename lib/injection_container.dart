@@ -8,6 +8,8 @@ import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manage
  import 'package:satourz/features/Tourist/home_screen_tourist/presentation/manager/home_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/reservation_tourist/presentation/manager/reservation_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/tourist_profile/presentation/manager/profile_tourist_cubit.dart';
 import 'package:satourz/features/common/notification/presentation/manager/notification_cubit.dart';
 
 import 'package:satourz/features/common/splash_screen/domain/use_cases/splash_uc.dart';
@@ -20,8 +22,7 @@ import 'package:satourz/features/first_feature/presentation/manager/cat_fact_cub
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:satourz/features/reservation_tourist/presentation/manager/reservation_tourist_cubit.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/api/api_consumer.dart';
 import 'core/api/app_interceptors.dart';
 import 'core/api/dio_consumer.dart';
@@ -48,6 +49,7 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<GuideProfileTouristViewCubit>(() => GuideProfileTouristViewCubit());
   getIt.registerLazySingleton<ReservationTouristCubit>(() => ReservationTouristCubit());
   getIt.registerLazySingleton<NotificationCubit>(() => NotificationCubit());
+  getIt.registerLazySingleton<ProfileTouristCubit>(() => ProfileTouristCubit());
 
   /// Use cases
 

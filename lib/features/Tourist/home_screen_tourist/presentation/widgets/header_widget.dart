@@ -70,7 +70,13 @@ class HeaderWidget extends StatelessWidget {
                       ),
                       SizedBox(width: 10.w),
                       GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.touristProfileScreen,
+
+                          );
+                        },
                         child: Assets.icons.profile.svg(
                           colorFilter: ColorFilter.mode(
                             AppColors.secTextColor,

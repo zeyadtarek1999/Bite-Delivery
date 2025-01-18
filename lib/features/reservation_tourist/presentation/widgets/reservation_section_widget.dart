@@ -9,11 +9,13 @@ import '../../../../gen/assets.gen.dart';
 class SectionContainerWidget extends StatelessWidget {
   final String title;
   final List<Map<String, dynamic>> reservations;
+  final void Function() onDetailsPressed;
 
   const SectionContainerWidget({
     super.key,
     required this.title,
     required this.reservations,
+    required this.onDetailsPressed,
   });
 
   @override
@@ -36,9 +38,7 @@ class SectionContainerWidget extends StatelessWidget {
             deleteConfirmationMessage: reservation["deleteConfirmationMessage"],
             imageUrl: reservation["imageUrl"],
             guideName: reservation["guideName"],
-            onDetailsPressed: () {
-              Navigator.pushNamed(context, AppRoutes.reservationDetailsTouristScreen);
-            },
+            onDetailsPressed: onDetailsPressed, // Passed from the constructor
           );
         },
       ),

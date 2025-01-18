@@ -11,6 +11,7 @@ import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/make_
 import 'package:satourz/features/Tourist/make_your_plan/presentation/pages/trip_details_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offer_details_screen.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/pages/offers_screen.dart';
+import 'package:satourz/features/common/notification/presentation/pages/notification_screen.dart';
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
@@ -29,6 +30,7 @@ class AppRoutes {
   static String onBoardingScreenRoute = 'onBoardingScreen';
   static String welcomeScreenRoute = 'welcomeScreen';
   static String successScreen = 'successScreen';
+  static String notificationScreen = 'notificationScreen';
 
   /// TouristRoutes
   static String signUpScreenTouristRoute = 'signUpScreenTourist';
@@ -61,6 +63,7 @@ class AppRoutes {
       AppRoutes.onBoardingScreenRoute: (context) => const OnBoardingScreen(),
       AppRoutes.welcomeScreenRoute: (context) => const WelcomeScreen(),
       AppRoutes.successScreen: (context) => const SuccessScreenTourist(),
+      AppRoutes.notificationScreen: (context) => const NotificationScreen(),
 
 
 

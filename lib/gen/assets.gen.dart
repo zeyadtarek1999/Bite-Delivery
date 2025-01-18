@@ -99,6 +99,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/map.svg
   SvgGenImage get map => const SvgGenImage('assets/icons/map.svg');
 
+  /// File path: assets/icons/money_icon.svg
+  SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
+
   /// File path: assets/icons/note.svg
   SvgGenImage get note => const SvgGenImage('assets/icons/note.svg');
 
@@ -131,6 +134,7 @@ class $AssetsIconsGen {
         location,
         logo,
         map,
+        moneyIcon,
         note,
         notification,
         people,

@@ -8,6 +8,7 @@ import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manage
  import 'package:satourz/features/Tourist/home_screen_tourist/presentation/manager/home_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
+import 'package:satourz/features/common/notification/presentation/manager/notification_cubit.dart';
 
 import 'package:satourz/features/common/splash_screen/domain/use_cases/splash_uc.dart';
 import 'package:satourz/features/common/splash_screen/presentation/manager/splash_screen_cubit.dart';
@@ -46,6 +47,7 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<MakeYourPlanCubit>(() => MakeYourPlanCubit());
   getIt.registerLazySingleton<GuideProfileTouristViewCubit>(() => GuideProfileTouristViewCubit());
   getIt.registerLazySingleton<ReservationTouristCubit>(() => ReservationTouristCubit());
+  getIt.registerLazySingleton<NotificationCubit>(() => NotificationCubit());
 
   /// Use cases
 

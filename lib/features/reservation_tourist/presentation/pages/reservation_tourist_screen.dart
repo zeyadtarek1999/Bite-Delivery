@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/config/routes/app_routes.dart';
  import 'package:satourz/core/utils/app_colors.dart';
  import 'package:satourz/features/reservation_tourist/presentation/manager/reservation_tourist_cubit.dart';
  import 'package:satourz/features/reservation_tourist/presentation/widgets/reservation_section_widget.dart';
@@ -44,16 +45,36 @@ class ReservationTouristScreen extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 children: [
                   SizedBox(height: 8.h),
+                  SizedBox(height: 8.h),
                   if (showTomorrowSection)
                     SectionContainerWidget(
-                       title: 'رحلة غداً',
+                      title: 'رحلة غداً',
                       reservations: state.reservationsTomorrow,
+                      onDetailsPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.reservationDetailsTouristScreen,
+                          arguments: {
+                            'appBarTitle': 'رحلة غداً',
+                          },
+                        );
+                      },
                     ),
                   if (showUpcomingSection)
                     SectionContainerWidget(
-                       title: 'الرحلات القادمةً',
+                      title: 'الرحلات القادمةً',
                       reservations: state.upcomingReservations,
+                      onDetailsPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.reservationDetailsTouristScreen,
+                          arguments: {
+                            'appBarTitle': 'الرحلات القادمةً',
+                          },
+                        );
+                      },
                     ),
+
                   SizedBox(height: 50.h,)
                 ],
               );

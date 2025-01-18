@@ -24,7 +24,7 @@ class OffersTab extends StatelessWidget {
     ];
     final String tripDate = '9-12/01/2025';
 
-     final List<Map<String, dynamic>> offers = [
+    final List<Map<String, dynamic>> offers = [
       {
         'price': '500',
         'guideName': 'محمد السيد',
@@ -62,8 +62,8 @@ class OffersTab extends StatelessWidget {
                 Text(
                   LocaleKeys.destinations.tr(),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.hintColor,
-                      ),
+                    color: AppColors.hintColor,
+                  ),
                 ),
                 SizedBox(height: 8.h),
                 Row(
@@ -71,25 +71,25 @@ class OffersTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // City Connections using Wrap
-                    Flexible(
-                      child:
-                          DotLineService.buildCityConnections(cities, context),
+                    Expanded(
+                      child: DotLineService.buildCityConnections(cities, context),
                     ),
                     // Delete Icon
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8.0.w),
-                      child: GestureDetector( onTap: (){
-                        showDeleteConfirmationBottomSheet(
-                          context: context,
-                          confirmationMessage: LocaleKeys.delete_trip_confirmation.tr(),
-                          onDelete: () {
-                            // Handle delete action
-                            log("Trip deleted!");
-                          },
-                        );
-
-
-                      },child: Assets.icons.delete.svg()),
+                      child: GestureDetector(
+                        onTap: () {
+                          showDeleteConfirmationBottomSheet(
+                            context: context,
+                            confirmationMessage:
+                            LocaleKeys.delete_trip_confirmation.tr(),
+                            onDelete: () {
+                              log("Trip deleted!");
+                            },
+                          );
+                        },
+                        child: Assets.icons.delete.svg(),
+                      ),
                     ),
                   ],
                 ),
@@ -97,16 +97,16 @@ class OffersTab extends StatelessWidget {
                 Text(
                   LocaleKeys.trip_date.tr(),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.hintColor,
-                      ),
+                    color: AppColors.hintColor,
+                  ),
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   tripDate,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.black,
-                        fontWeight: FontWeight.w400,
-                      ),
+                    color: AppColors.black,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
               ],
             ),

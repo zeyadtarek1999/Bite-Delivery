@@ -55,7 +55,10 @@ class HeaderWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.pushNamed(context, AppRoutes. notificationScreen);
+
+                        },
                         child: Assets.icons.notification.svg(
                           colorFilter: ColorFilter.mode(
                             AppColors.secTextColor,

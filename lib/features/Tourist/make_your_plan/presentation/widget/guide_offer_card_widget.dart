@@ -44,41 +44,39 @@ class GuideOfferCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-               GestureDetector(onTap: (){
-
-                 Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
-
-               },
-                 child: CachedNetworkImageWidget(
+              GestureDetector(
+                onTap: () {
+                  Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
+                },
+                child: CachedNetworkImageWidget(
                   url: profileImage,
                   height: 60.h,
                   width: 60.h,
                   radius: 30.r,
-                               ),
-               ),
+                ),
+              ),
               SizedBox(width: 12.w),
-
-               Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                         GestureDetector(onTap: (){                 Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
-                        },
-                          child: Flexible(
-                            child: Text(
-                              guideName,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.black,
-                              ),
-                              overflow: TextOverflow.ellipsis,
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(context, AppRoutes.guideProfileScreen);
+                          },
+                          child: Text(
+                            guideName,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.black,
                             ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         SizedBox(width: 8.w),
-                        // Price
                         Text(
                           '$price ${LocaleKeys.price_suffix.tr()}',
                           style: theme.textTheme.bodyLarge?.copyWith(
@@ -105,13 +103,15 @@ class GuideOfferCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                     SizedBox(height: 12.h),
+                    SizedBox(height: 12.h),
                     GestureDetector(
-                      onTap: () {showGuideProposalBottomSheet(context, [
-                        'اليوم الأول: الدرعية، والتحلية',
-                        'اليوم الثاني: البوليفارد',
-                        'ويمكننا الذهاب إلى حديقة الرياض في اليوم الثاني داخل العرض',
-                      ]);},
+                      onTap: () {
+                        showGuideProposalBottomSheet(context, [
+                          'اليوم الأول: الدرعية، والتحلية',
+                          'اليوم الثاني: البوليفارد',
+                          'ويمكننا الذهاب إلى حديقة الرياض في اليوم الثاني داخل العرض',
+                        ]);
+                      },
                       child: Text(
                         LocaleKeys.guide_proposal.tr(),
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -128,11 +128,10 @@ class GuideOfferCard extends StatelessWidget {
               ),
             ],
           ),
-
-           SizedBox(height: 25.h),
+          SizedBox(height: 25.h),
           Row(
             children: [
-               Expanded(
+              Expanded(
                 child: CustomElevatedButtonWidget(
                   btnWidth: double.infinity,
                   btnHeight: 42.h,
@@ -151,18 +150,18 @@ class GuideOfferCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 15.w),
-               Expanded(
+              Expanded(
                 child: CustomElevatedButtonWidget(
                   btnWidth: double.infinity,
                   btnHeight: 42.h,
                   text: LocaleKeys.reject.tr(),
                   onPressed: onReject,
                   style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(Colors.white),
-                    side: WidgetStateProperty.all(
+                    backgroundColor: MaterialStateProperty.all(Colors.white),
+                    side: MaterialStateProperty.all(
                       BorderSide(color: AppColors.mainColor, width: 1.2),
                     ),
-                    shape: WidgetStateProperty.all(
+                    shape: MaterialStateProperty.all(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16.r),
                       ),

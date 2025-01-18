@@ -116,5 +116,17 @@
   "reviews": "Reviews",
   "confirm_booking": "Confirm Booking",
   "review_text": "An active, friendly, and highly cooperative guide, punctual and committed to schedules.",
-  "chat": "Chat"
+  "chat": "Chat",
+  "total_cost": "Total Cost",
+  "selected_city": "Selected City",
+  "app_bar_title": "Reservation Details",
+
+
+  "trip_price": "Trip Price",
+   "guide": "Trip Guide",
+  "delete_confirmation": "If you delete the trip less than 24 hours before its date, 50% of the trip cost will be deducted from your account.",
+  "delete_success": "The trip has been successfully deleted.",
+  "trip_guide": "Trip Guide",
+  "reservation_details": "Reservation Details",
+
 }

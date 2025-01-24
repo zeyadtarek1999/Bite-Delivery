@@ -29,7 +29,7 @@ class OnBoardingPage1 extends StatelessWidget {
               ],
             ),
             SizedBox(height: 70.h),
-            Assets.images.onboard1.svg(width: 250.w, height: 250.h),
+            Assets.images.firstimageonboard1.image(width: 250.w, height: 250.h),
             SizedBox(height: 50.h),
             Text(
               LocaleKeys.onboarding_message1.tr(),

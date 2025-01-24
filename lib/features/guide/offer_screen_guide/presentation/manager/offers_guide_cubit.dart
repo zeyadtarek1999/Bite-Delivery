@@ -1,5 +1,7 @@
 import 'package:bloc/bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:meta/meta.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 part 'offers_guide_state.dart';
 
@@ -7,13 +9,13 @@ class OffersGuideCubit extends Cubit<OffersGuideState> {
   OffersGuideCubit() : super(OffersGuideInitial());
 
   final List<String> categories = [
-    'المقبولة',
-    'المعلقة',
-    'المرفوضة',
+    LocaleKeys.accepted.tr(),
+    LocaleKeys.pending.tr(),
+    LocaleKeys.rejected.tr(),
   ];
 
   final Map<String, List<Map<String, dynamic>>> categorizedPlaces = {
-    'المقبولة': [
+  LocaleKeys.accepted.tr(): [
       {
         'title': 'شارع التحلية',
         'image': 'https://via.placeholder.com/150/1',
@@ -39,7 +41,7 @@ class OffersGuideCubit extends Cubit<OffersGuideState> {
         'date': '16/01/2025',
       },
     ],
-    'المعلقة': [
+    LocaleKeys.pending.tr(): [
       {
         'title': 'منتزه الملك عبدالله',
         'image': 'https://via.placeholder.com/150/4',
@@ -57,7 +59,7 @@ class OffersGuideCubit extends Cubit<OffersGuideState> {
         'date': '18/01/2025',
       },
     ],
-    'المرفوضة': [
+    LocaleKeys.rejected.tr(): [
       {
         'title': 'مسجد الراجحي',
         'image': 'https://via.placeholder.com/150/7',

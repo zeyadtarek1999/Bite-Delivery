@@ -7,20 +7,18 @@ class HomeGuideCubit extends Cubit<HomeGuideState> {
   HomeGuideCubit() : super(HomeGuideInitial());
 
   final List<Map<String, dynamic>> _orders = [];
-  bool isActive = false;
+  bool isActive = true;
   bool _isTextVisible = true;
 
   bool get isTextVisible => _isTextVisible;
-  List<Map<String, dynamic>> get orders => isActive ? _orders : []; // Show orders only when active
+  List<Map<String, dynamic>> get orders => isActive ? _orders : [];
 
   void loadOrders({List<Map<String, dynamic>>? additionalOrders}) {
     emit(HomeGuideLoading());
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 0), () {
       if (!isClosed) {
-        // Clear the existing orders to avoid duplication
         _orders.clear();
 
-        // Default list of orders
         _orders.addAll([
           {
             "name": "رامي الثبيت",

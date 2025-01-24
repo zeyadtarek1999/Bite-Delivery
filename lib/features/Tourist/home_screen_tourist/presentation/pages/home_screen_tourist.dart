@@ -64,7 +64,8 @@ class HomeTouristScreen extends StatelessWidget {
                         children: [
                           Padding(
                             padding: EdgeInsets.symmetric(
-                                horizontal: 16.w,  ),
+                              horizontal: 16.w,
+                            ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -77,7 +78,8 @@ class HomeTouristScreen extends StatelessWidget {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    Navigator.pushNamed(context, AppRoutes.offersScreenTourist);
+                                    Navigator.pushNamed(
+                                        context, AppRoutes.offersScreenTourist);
                                   },
                                   child: Text(
                                     LocaleKeys.more.tr(),
@@ -99,8 +101,11 @@ class HomeTouristScreen extends StatelessWidget {
                               itemCount: places.length,
                               itemBuilder: (context, index) {
                                 final place = places[index];
-                                return GestureDetector(onTap: (){                        Navigator.pushNamed(context, AppRoutes.offerDetailsScreen);
-                                },
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                        context, AppRoutes.offerDetailsScreen);
+                                  },
                                   child: PlaceCardWidget(
                                     title: place.title,
                                     imagePath: place.imagePath,
@@ -134,17 +139,20 @@ class HomeTouristScreen extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       Text(
-                                      LocaleKeys.sort_by.tr(),
-                                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                          color: AppColors.black,
-                                        ),
+                                        LocaleKeys.sort_by.tr(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: AppColors.black,
+                                            ),
                                       ),
                                       SizedBox(width: 12.w),
-                                      Assets.icons.filter.svg(width: 20.w, height: 20.h),
+                                      Assets.icons.filter
+                                          .svg(width: 20.w, height: 20.h),
                                     ],
                                   ),
                                 )
-
                               ],
                             ),
                           ),
@@ -176,7 +184,9 @@ class HomeTouristScreen extends StatelessWidget {
                               },
                             ),
                           ),
-                          SizedBox(height: 100.h,)
+                          SizedBox(
+                            height: 100.h,
+                          )
                         ],
                       ),
                     ),

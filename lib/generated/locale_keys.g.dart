@@ -183,5 +183,10 @@ abstract class  LocaleKeys {
   static const recommendation_hint = 'recommendation_hint';
   static const guide_profile = 'guide_profile';
   static const view_all = 'view_all';
+  static const accepted = 'accepted';
+  static const pending = 'pending';
+  static const rejected = 'rejected';
+  static const logout = 'logout';
+  static const profile = 'profile';
 
 }

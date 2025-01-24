@@ -212,6 +212,14 @@ class $AssetsImagesGen {
   SvgGenImage get emptyImage =>
       const SvgGenImage('assets/images/empty_image.svg');
 
+  /// File path: assets/images/firstimageonboard.svg
+  SvgGenImage get firstimageonboard =>
+      const SvgGenImage('assets/images/firstimageonboard.svg');
+
+  /// File path: assets/images/firstimageonboard1.png
+  AssetGenImage get firstimageonboard1 =>
+      const AssetGenImage('assets/images/firstimageonboard1.png');
+
   /// File path: assets/images/no_internet.png
   AssetGenImage get noInternet =>
       const AssetGenImage('assets/images/no_internet.png');
@@ -229,8 +237,16 @@ class $AssetsImagesGen {
   SvgGenImage get success => const SvgGenImage('assets/images/success.svg');
 
   /// List of all assets
-  List<dynamic> get values =>
-      [emptyImage, noInternet, onboard1, onboard2, onboard3, success];
+  List<dynamic> get values => [
+        emptyImage,
+        firstimageonboard,
+        firstimageonboard1,
+        noInternet,
+        onboard1,
+        onboard2,
+        onboard3,
+        success
+      ];
 }
 
 class $AssetsLanguagesGen {

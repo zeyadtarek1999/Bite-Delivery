@@ -1,6 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key});
@@ -14,8 +17,11 @@ class LogoutButton extends StatelessWidget {
         width: double.infinity,
         child: ElevatedButton(
           onPressed: () {
-            // Handle logout action
-          },
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.welcomeScreenRoute,
+                  (Route<dynamic> route) => false,
+            );       },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.mainColor,
             padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -24,7 +30,7 @@ class LogoutButton extends StatelessWidget {
             ),
           ),
           child: Text(
-            "تسجيل الخروج",
+            LocaleKeys.logout.tr(),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 16.sp,
               fontWeight: FontWeight.bold,

@@ -189,5 +189,12 @@
   "reviews_count": "(٢١٤)",
    "recommendation_hint": "أدخل خطتك اليومية...",
   "guide_profile": "بيانات المرشد",
-   "view_all": "عرض الكل"
+   "view_all": "عرض الكل",
+  "accepted": "المقبولة",
+  "pending": "المعلقة",
+  "rejected": "المرفوضة",
+  "logout": "تسجيل الخروج",
+  "profile"
+     : "الشخصية"
+
 }

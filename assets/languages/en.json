@@ -192,5 +192,11 @@
   "reviews_count": "(214)",
    "recommendation_hint": "Enter your daily plan...",
   "guide_profile": "Guide Profile",
-   "view_all": "View All"
+   "view_all": "View All",
+  "accepted": "Accepted",
+  "pending": "Pending",
+  "rejected": "Rejected",
+  "logout": "Logout",
+  "profile"
+  : "Profile"
 }

@@ -21,72 +21,70 @@ class TripsGuidesScreens extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<TripsGuideCubit>()..loadReservations(),
-      child: Scaffold(
-        backgroundColor: AppColors.thirdTextColor,
-        appBar: CustomAppBar(
-          showBackArrow: false,
-          title: LocaleKeys.your_trips.tr(),
-          showLanguageButton: false,
-          showTitle: true,
-        ),
-        body: BlocBuilder<TripsGuideCubit, TripsGuideState>(
-          builder: (context, state) {
-            if (state is TripsGuideLoaded) {
-              final showTomorrowSection = state.reservationsTomorrow.isNotEmpty;
-              final showUpcomingSection = state.upcomingReservations.isNotEmpty;
+    getIt<TripsGuideCubit>().loadReservations();
+    return Scaffold(
+      backgroundColor: AppColors.thirdTextColor,
+      appBar: CustomAppBar(
+        showBackArrow: false,
+        title: LocaleKeys.your_trips.tr(),
+        showLanguageButton: false,
+        showTitle: true,
+      ),
+      body: BlocBuilder<TripsGuideCubit, TripsGuideState>(
+        builder: (context, state) {
+          if (state is TripsGuideLoaded) {
+            final showTomorrowSection = state.reservationsTomorrow.isNotEmpty;
+            final showUpcomingSection = state.upcomingReservations.isNotEmpty;
 
-              if (!showTomorrowSection && !showUpcomingSection) {
-                return Center(
-                  child: Assets.images.emptyImage.svg(
-                    fit: BoxFit.contain,
-                  ),
-                );
-              }
-
-              return ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  SizedBox(height: 8.h),
-                  SizedBox(height: 8.h),
-                  if (showTomorrowSection)
-                    TripSectionsDetails(
-                      title: LocaleKeys.trip_tomorrow.tr(),
-                      reservations: state.reservationsTomorrow,
-                      onDetailsPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.tripDetailsGuideScreen,
-                          arguments: {
-                            'appBarTitle': LocaleKeys.trip_tomorrow.tr(),
-                          },
-                        );
-                      },
-                    ),
-                  if (showUpcomingSection)
-                    TripSectionsDetails(
-                      title: LocaleKeys.upcoming_trips.tr(),
-                      reservations: state.upcomingReservations,
-                      onDetailsPressed: () {
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.tripDetailsGuideScreen,
-                          arguments: {
-                            'appBarTitle': LocaleKeys.upcoming_trips.tr(),
-                          },
-                        );
-                      },
-                    ),
-
-                  SizedBox(height: 50.h,)
-                ],
+            if (!showTomorrowSection && !showUpcomingSection) {
+              return Center(
+                child: Assets.images.emptyImage.svg(
+                  fit: BoxFit.contain,
+                ),
               );
             }
 
-            return const Center(child: CircularProgressIndicator());
-          },
-        ),
+            return ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                SizedBox(height: 8.h),
+                SizedBox(height: 8.h),
+                if (showTomorrowSection)
+                  TripSectionsDetails(
+                    title: LocaleKeys.trip_tomorrow.tr(),
+                    reservations: state.reservationsTomorrow,
+                    onDetailsPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.tripDetailsGuideScreen,
+                        arguments: {
+                          'appBarTitle': LocaleKeys.trip_tomorrow.tr(),
+                        },
+                      );
+                    },
+                  ),
+                if (showUpcomingSection)
+                  TripSectionsDetails(
+                    title: LocaleKeys.upcoming_trips.tr(),
+                    reservations: state.upcomingReservations,
+                    onDetailsPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.tripDetailsGuideScreen,
+                        arguments: {
+                          'appBarTitle': LocaleKeys.upcoming_trips.tr(),
+                        },
+                      );
+                    },
+                  ),
+
+                SizedBox(height: 50.h,)
+              ],
+            );
+          }
+
+          return const Center(child: CircularProgressIndicator());
+        },
       ),
     );
   }

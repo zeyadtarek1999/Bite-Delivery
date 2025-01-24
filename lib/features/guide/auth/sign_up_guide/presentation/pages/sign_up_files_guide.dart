@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/guide/auth/sign_up_guide/presentation/manager/sign_up_guide_cubit.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/widgets/upload_card_widget.dart';
 import 'dart:ui' as ui;
 
 import 'package:satourz/gen/assets.gen.dart';
@@ -66,7 +67,7 @@ class SignUpFilesGuide extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 40.h),
-                      _buildUploadCard(
+                      UploadCardWidget(
                         context: context,
                         title: LocaleKeys.uploadTourismLicense.tr(),
                         description: LocaleKeys.tourismLicenseDescription.tr(),
@@ -76,7 +77,7 @@ class SignUpFilesGuide extends StatelessWidget {
                             .validateTourismLicense(),
                       ),
                       SizedBox(height: 20.h),
-                      _buildUploadCard(
+                      UploadCardWidget(
                         context: context,
                         title: LocaleKeys.uploadDrivingLicense.tr(),
                         description: LocaleKeys.drivingLicenseDescription.tr(),
@@ -86,7 +87,7 @@ class SignUpFilesGuide extends StatelessWidget {
                             .validateDrivingLicense(),
                       ),
                       SizedBox(height: 20.h),
-                      _buildUploadCard(
+                      UploadCardWidget(
                         context: context,
                         title: LocaleKeys.uploadPersonalPhoto.tr(),
                         description: LocaleKeys.personalPhotoDescription.tr(),
@@ -161,60 +162,4 @@ class SignUpFilesGuide extends StatelessWidget {
         },
       ),
     );
-  }
-
-  Widget _buildUploadCard({
-    required String title,
-    required String description,
-    required BuildContext context,
-    required VoidCallback onTap,
-    required bool isValid,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.0.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          GestureDetector(
-            onTap: onTap,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
-              decoration: BoxDecoration(
-                color: AppColors.brown,
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 13.sp,
-                            color: AppColors.white,
-                          ),
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Assets.icons.attachment.svg(),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            description,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 11.sp,
-                  color: isValid ? AppColors.green : AppColors.white,
-                ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+  }}

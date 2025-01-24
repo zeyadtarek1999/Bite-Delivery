@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class SectionContainer extends StatelessWidget {
   final String title;
@@ -106,12 +108,11 @@ class SectionTitle extends StatelessWidget {
             Row(
               children: [
                 if (showViewAll) SizedBox(height: 8.h),
-                // Adds spacing between title and "View All"
-                if (showViewAll)
+                 if (showViewAll)
                   GestureDetector(
                     onTap: onViewAll,
                     child: Text(
-                      'View All',
+                      LocaleKeys.view_all.tr(),
                       style: Theme.of(context)
                           .textTheme
                           .headlineMedium

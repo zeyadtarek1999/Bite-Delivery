@@ -166,7 +166,7 @@ class GuideProfileScreen extends StatelessWidget {
                   showViewAll: true,
                   circularBorder: true,
                   child: SizedBox(
-                    height: 180.h,
+                    height: 190.h,
                     width: double.infinity,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +8,7 @@ import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation
 import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/widgets/review_card_widget.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/widget/plan_section_widget.dart';
 import 'package:satourz/gen/assets.gen.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 import 'package:satourz/injection_container.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/cached_network_image_widget.dart';
@@ -43,7 +45,7 @@ class GuideProfileScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 SectionContainer(
                   showIcon: false,
-                  title: 'بيانات المرشد',
+                  title: LocaleKeys.guide_profile.tr(),
                   svgIcon: 'assets/icons/profile.svg',
                   circularBorder: true,
                   child: Padding(
@@ -58,54 +60,54 @@ class GuideProfileScreen extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  'العمر:',
+                                  LocaleKeys.age.tr(),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.black,
-                                      ),
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.black,
+                                  ),
                                 ),
                                 SizedBox(width: 4.w),
                                 Text(
-                                  '34',
+                                  LocaleKeys.age_value.tr(),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        color: AppColors.black,
-                                      ),
+                                    fontSize: 16.sp,
+                                    color: AppColors.black,
+                                  ),
                                 ),
                               ],
                             ),
                             Row(
                               children: [
                                 Text(
-                                  '(214)',
+                                  LocaleKeys.reviews_count.tr(),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 14.sp,
-                                        color: AppColors.lineColor,
-                                      ),
+                                    fontSize: 14.sp,
+                                    color: AppColors.lineColor,
+                                  ),
                                 ),
                                 Icon(Icons.star,
                                     color: Colors.amber, size: 20.w),
                                 SizedBox(width: 4.w),
                                 Text(
-                                  '4.9',
+                                  LocaleKeys.rating.tr(),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.black,
-                                      ),
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.black,
+                                  ),
                                 ),
                                 SizedBox(width: 4.w),
                               ],
@@ -120,30 +122,30 @@ class GuideProfileScreen extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  'المؤهل:',
+                                  LocaleKeys.qualification.tr(),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.black,
-                                      ),
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.black,
+                                  ),
                                 ),
                                 SizedBox(
                                   width: 4.w,
                                 ),
                                 Text(
-                                  'بكالريوس إدارة الضيافة',
+                                  LocaleKeys.qualification_value.tr(),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
                                       ?.copyWith(
-                                        fontSize: 16.sp,
-                                        color: AppColors.lineColor,
-                                      ),
+                                    fontSize: 16.sp,
+                                    color: AppColors.lineColor,
+                                  ),
                                 ),
                               ],
                             ),
@@ -159,7 +161,7 @@ class GuideProfileScreen extends StatelessWidget {
                     Navigator.pushNamed(
                         context, AppRoutes.allReviewsTouristScreen);
                   },
-                  title: 'التقييمات',
+                  title: LocaleKeys.reviews.tr(),
                   svgIcon: 'assets/icons/reviews.svg',
                   showViewAll: true,
                   circularBorder: true,
@@ -172,10 +174,10 @@ class GuideProfileScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return ReviewCard(
                           profileImageUrl:
-                              'https://randomuser.me/api/portraits/men/$index.jpg',
+                          'https://randomuser.me/api/portraits/men/$index.jpg',
                           reviewerName: 'فواز العتيبي',
                           reviewText:
-                              'مرشد نشيط وودود، ومتعاون لابعد حد، ملتزم بالمواعيد.',
+                          'مرشد نشيط وودود، ومتعاون لابعد حد، ملتزم بالمواعيد.',
                           rating: 5.0,
                         );
                       },
@@ -187,11 +189,11 @@ class GuideProfileScreen extends StatelessWidget {
                     color: AppColors.white,
                   ),
                   padding:
-                      EdgeInsets.symmetric(vertical: 40.h, horizontal: 20.w),
+                  EdgeInsets.symmetric(vertical: 40.h, horizontal: 20.w),
                   child: CustomElevatedButtonWidget(
                     btnWidth: double.infinity,
                     btnHeight: 50.h,
-                    text: 'تأكيد الحجز',
+                    text: LocaleKeys.confirm_booking.tr(),
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.mainColor,
@@ -200,9 +202,9 @@ class GuideProfileScreen extends StatelessWidget {
                       ),
                     ),
                     textStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 24),

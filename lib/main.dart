@@ -7,6 +7,10 @@ import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manage
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
 import 'package:satourz/features/common/notification/presentation/manager/notification_cubit.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/manager/sign_up_guide_cubit.dart';
+import 'package:satourz/features/guide/home_layout_guide/presentation/manager/home_layout_guide_cubit.dart';
+import 'package:satourz/features/guide/home_screen_guide/presentation/manager/home_guide_cubit.dart';
+import 'package:satourz/features/guide/offer_screen_guide/presentation/manager/offers_guide_cubit.dart';
 
 import 'app.dart';
 import 'core/observers/bloc_observer.dart';
@@ -35,8 +39,21 @@ void main() async {
           BlocProvider<HomeLayoutCubit>(
             create: (context) => getIt<HomeLayoutCubit>(),
           ),
+          BlocProvider<HomeLayoutGuideCubit>(
+            create: (context) => getIt<HomeLayoutGuideCubit>(),
+          ),
           BlocProvider<NotificationCubit>(
-            create: (context) => getIt<NotificationCubit>()..loadNotifications(),
+            create: (context) =>
+                getIt<NotificationCubit>()..loadNotifications(),
+          ),
+          BlocProvider<SignUpGuideCubit>(
+            create: (_) => getIt<SignUpGuideCubit>(),
+          ),
+          BlocProvider<HomeGuideCubit>(
+            create: (_) => getIt<HomeGuideCubit>(),
+          ),
+          BlocProvider<OffersGuideCubit>(
+            create: (_) => getIt<OffersGuideCubit>(),
           ),
         ],
         child: const MyApp(),

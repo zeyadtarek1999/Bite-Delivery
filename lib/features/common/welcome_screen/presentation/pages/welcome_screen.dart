@@ -76,7 +76,8 @@ class WelcomeScreen extends StatelessWidget {
                 textStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: AppColors.mainColor,
                     ),
-                onPressed: () {},
+                onPressed: () { Navigator.pushNamed(
+                    context, AppRoutes.signUpScreenGuide);},
                 style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(AppColors.white)),
               ),

@@ -12,7 +12,7 @@ class SectionContainerWidget extends StatelessWidget {
     required this.title,
     required this.reservations,
     required this.onDetailsPressed,
-  });
+  }); 
 
   @override
   Widget build(BuildContext context) {

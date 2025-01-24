@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:satourz/core/utils/app_colors.dart';
- import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
+import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/manager/offers_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/widgets/bullet_list_widget.dart';
 import 'package:satourz/features/Tourist/offer_screen_tourist/presentation/widgets/section_title_widget.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
@@ -90,7 +90,7 @@ class OfferDetailsScreen extends StatelessWidget {
                       children: [
                         Padding(
                           padding: EdgeInsets.only(top: 12.0.h, left: 12.w, right: 12.w),
-                          child: SectionTitle(title: 'وصف المكان'),
+                          child: SectionTitle(title: LocaleKeys.place_description.tr()),
                         ),
                         Divider(
                           color: AppColors.lineColor,
@@ -99,7 +99,7 @@ class OfferDetailsScreen extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.only(left: 12.w, right: 12.w),
                           child: Text(
-                            'بوليفارد الرياض هو وجهة تسوق وتسلية شهيرة في الرياض. يضم العديد من المحلات التجارية والمطاعم والمقاهي، بالإضافة إلى نافورة موسيقية وحديقة. يعتبر البوليفارد مكانًا رائعًا لقضاء وقت ممتع مع الأصدقاء والعائلة.',
+                            LocaleKeys.place_details.tr(),
                             style: Theme.of(context).textTheme.bodyMedium,
                             textAlign: TextAlign.justify,
                           ),
@@ -114,7 +114,7 @@ class OfferDetailsScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
                         Padding(
                           padding: EdgeInsets.only(left: 12.w, right: 12.w),
-                          child: SectionTitle(title: 'أنشطة المكان'),
+                          child: SectionTitle(title: LocaleKeys.activities.tr()),
                         ),
                         Divider(
                           color: AppColors.lineColor,
@@ -124,11 +124,11 @@ class OfferDetailsScreen extends StatelessWidget {
                           padding: EdgeInsets.only(left: 12.w, right: 12.w),
                           child: BulletList(
                             items: [
-                              'تسوق في المحلات التجارية المتنوعة.',
-                              'تناول الطعام في أحد المطاعم أو المقاهي.',
-                              'استمتع بالنافورة الموسيقية.',
-                              'اذهب في نزهة في الحديقة.',
-                              'شاهد عرضًا في مسرح البوليفارد.',
+                              LocaleKeys.activity_1.tr(),
+                              LocaleKeys.activity_2.tr(),
+                              LocaleKeys.activity_3.tr(),
+                              LocaleKeys.activity_4.tr(),
+                              LocaleKeys.activity_5.tr(),
                             ],
                           ),
                         ),
@@ -142,7 +142,7 @@ class OfferDetailsScreen extends StatelessWidget {
                         SizedBox(height: 16.h),
                         Padding(
                           padding: EdgeInsets.only(left: 12.w, right: 12.w),
-                          child: SectionTitle(title: 'معلومات إضافية'),
+                          child: SectionTitle(title: LocaleKeys.additional_information.tr()),
                         ),
                         Divider(
                           color: AppColors.lineColor,
@@ -152,10 +152,10 @@ class OfferDetailsScreen extends StatelessWidget {
                           padding: EdgeInsets.only(left: 12.w, right: 12.w),
                           child: BulletList(
                             items: [
-                              'البوليفارد مفتوح من الساعة 10 صباحًا إلى 12 صباحًا يوميًا.',
-                              'يوفر المواقف العامة مجانًا.',
-                              'الدخول مجاني لجميع الزوار.',
-                              'يتوفر الوصول إلى العديد من المحلات التجارية والمطاعم.',
+                              LocaleKeys.info_1.tr(),
+                              LocaleKeys.info_2.tr(),
+                              LocaleKeys.info_3.tr(),
+                              LocaleKeys.info_4.tr(),
                             ],
                           ),
                         ),

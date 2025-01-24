@@ -1,9 +1,12 @@
 // splash_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
  import 'package:satourz/features/common/splash_screen/domain/use_cases/splash_uc.dart';
+import 'package:satourz/gen/assets.gen.dart';
+import 'dart:ui' as ui;
 
 import '../../../../../injection_container.dart';
 import '../manager/splash_screen_cubit.dart';
@@ -34,11 +37,36 @@ class SplashScreen extends StatelessWidget {
             child: BlocBuilder<SplashScreenCubit, SplashScreenState>(
               builder: (context, state) {
                 if (state is SplashScreenLoading) {
-                  return const CircularProgressIndicator();
+                  return  Directionality(
+                    textDirection: ui.TextDirection.ltr,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Assets.icons.logo.image(),
+                        SizedBox(width: 16.w),
+                        Text(
+                          'Satourz',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.white ,fontSize: 28.sp ,fontWeight: FontWeight.w400),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  );
                 }
-                return const Text(
-                  'Splash Screen',
-                  style: TextStyle(color: Colors.white, fontSize: 24),
+                return   Directionality(
+                  textDirection: ui.TextDirection.ltr,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Assets.icons.logo.image(),
+                      SizedBox(width: 16.w),
+                      Text(
+                        'Satourz',
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.white ,fontSize: 28.sp ,fontWeight: FontWeight.w400),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 );
               },
             ),

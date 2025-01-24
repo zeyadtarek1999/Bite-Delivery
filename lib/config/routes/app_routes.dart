@@ -19,16 +19,23 @@ import 'package:satourz/features/common/notification/presentation/pages/notifica
 import 'package:satourz/features/common/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:satourz/features/common/splash_screen/presentation/pages/splash_screen.dart';
 import 'package:satourz/features/common/welcome_screen/presentation/pages/welcome_screen.dart';
+import 'package:satourz/features/guide/auth/sign_in_guide/presentation/pages/sign_in_screen_guide.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/pages/sign_up_add_phone_guide.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/pages/sign_up_check_phone_otp_screen_guide.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/pages/sign_up_files_guide.dart';
+import 'package:satourz/features/guide/auth/sign_up_guide/presentation/pages/sign_up_screen_guide.dart';
+import 'package:satourz/features/guide/home_layout_guide/presentation/pages/home_layout_guide_screen.dart';
+import 'package:satourz/features/guide/home_screen_guide/presentation/pages/tour_details.dart';
+import 'package:satourz/features/guide/trips_quide/presentation/pages/trip_details_guide_screen.dart';
+import 'package:satourz/features/guide/trips_quide/presentation/pages/trips_guides_screens.dart';
   import 'package:satourz/shared_widgets/success_screen/success_screen_tourist.dart';
 
 import '../../features/Tourist/auth/sign_up/presentation/pages/sign_up_check_phone_otp_screen.dart';
-import '../../features/first_feature/presentation/screens/feature_screen.dart';
 
 class AppRoutes {
 
   /// CommonRoutes
-  static String homeScreenRoute = 'homeScreen';
-  static String splashScreenRoute = 'splashScreen';
+   static String splashScreenRoute = 'splashScreen';
   static String onBoardingScreenRoute = 'onBoardingScreen';
   static String welcomeScreenRoute = 'welcomeScreen';
   static String successScreen = 'successScreen';
@@ -57,12 +64,24 @@ class AppRoutes {
 
 
   /// GuideRoutes
+  static String signUpScreenGuide = 'signUpScreenGuide';
+  static String signUpFilesGuide = 'signUpFilesGuide';
+  static String signUpAddPhoneGuide = 'signUpAddPhoneGuide';
+  static String signUpCheckPhoneOtpGuideScreen = 'signUpCheckPhoneOtpGuideScreen';
+  static String homeLayoutGuideScreen = 'homeLayoutGuideScreen';
+  static String signInScreenGuide = 'signInScreenGuide';
+  static String tourDetailsGuide = 'tourDetailsGuide';
+  static String tripsGuidesScreens = 'tripsGuidesScreens';
+  static String tripDetailsGuideScreen = 'tripDetailsGuideScreen';
+
+
+
+
 
   static get routes {
     return {
       /// CommonRoutes
 
-      AppRoutes.homeScreenRoute: (context) => const HomeScreen(),
       AppRoutes.splashScreenRoute: (context) => const SplashScreen(),
       AppRoutes.onBoardingScreenRoute: (context) => const OnBoardingScreen(),
       AppRoutes.welcomeScreenRoute: (context) => const WelcomeScreen(),
@@ -91,6 +110,17 @@ class AppRoutes {
       AppRoutes.touristProfileScreen: (context) => const TouristProfileScreen(),
       AppRoutes.editProfileScreen: (context) => const EditProfileScreen(),
 
+
+      /// GuideRoutes
+      AppRoutes.signUpScreenGuide: (context) => const SignUpScreenGuide(),
+       AppRoutes.signUpCheckPhoneOtpGuideScreen: (context) => const SignUpCheckPhoneOtpGuideScreen(),
+      AppRoutes.signUpFilesGuide: (context) => const SignUpFilesGuide(),
+      AppRoutes.signUpAddPhoneGuide: (context) => const SignUpAddPhoneGuide(),
+      AppRoutes.homeLayoutGuideScreen: (context) => const HomeLayoutGuideScreen(),
+      AppRoutes.signInScreenGuide: (context) => const SignInScreenGuide(),
+      AppRoutes.tourDetailsGuide: (context) => const TourDetailsGuide(),
+      AppRoutes.tripsGuidesScreens: (context) => const TripsGuidesScreens(),
+      AppRoutes.tripDetailsGuideScreen: (context) => const TripDetailsGuideScreen(),
 
 
 

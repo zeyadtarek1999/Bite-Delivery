@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/make_your_plan/presentation/manager/make_your_plan_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:satourz/generated/locale_keys.g.dart';
 
 class RecomendationTextFormField extends StatelessWidget {
   const RecomendationTextFormField({super.key});
@@ -37,7 +39,7 @@ class RecomendationTextFormField extends StatelessWidget {
               maxLines: null,
               keyboardType: TextInputType.multiline,
               decoration: InputDecoration(
-                hintText: 'أدخل خطتك اليومية...',
+                hintText: LocaleKeys.enter_daily_plan.tr(),
                 hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.hintColor,
                 ),

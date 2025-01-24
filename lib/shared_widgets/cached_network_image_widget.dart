@@ -30,7 +30,7 @@ class CachedNetworkImageWidget extends StatelessWidget {
       imageBuilder: (context, imageProvider) {
         return Container(
           decoration: BoxDecoration(
-            image: DecorationImage(image: imageProvider, fit: fit), // Use the fit parameter
+            image: DecorationImage(image: imageProvider, fit: fit),
             borderRadius: BorderRadius.all(Radius.circular(radius.r)),
           ),
         );

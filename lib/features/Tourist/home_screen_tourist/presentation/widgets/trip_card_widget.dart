@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_line/dotted_line.dart';
+import 'package:satourz/config/routes/app_routes.dart';
 import 'package:satourz/core/utils/app_colors.dart';
 import 'package:satourz/features/Tourist/home_screen_tourist/presentation/widgets/animated_dot.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
@@ -119,7 +120,8 @@ class TripCardWidget extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: GestureDetector(
-              onTap: () {},
+              onTap: () {                        Navigator.pushNamed(context, AppRoutes.offerDetailsScreen);
+              },
               child: Text(
                 LocaleKeys.view_trip.tr(),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(

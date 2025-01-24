@@ -84,7 +84,8 @@ class SignUpAddPhoneTourist extends StatelessWidget {
                       PhoneInputField(
                         controller: signUpCubit.phoneController,
                         hintText: LocaleKeys.enter_phone_number.tr(),
-                        validator: AppValidator.phoneValidation,
+                        // validator: AppValidator.phoneValidation,
+                        validator: null,
                         onChanged: (value) {
                            if (signUpCubit.formKey.currentState!.validate()) {
                             log('Phone Number: $value is valid');

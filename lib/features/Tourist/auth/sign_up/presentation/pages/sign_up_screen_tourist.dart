@@ -110,6 +110,7 @@ class SignUpScreenTourist extends StatelessWidget {
                       ),
                       onChange: (text) {
                         log('Password: $text');
+                        context.read<SignUpTouristCubit>().passwordController.text = text;
                         context.read<SignUpTouristCubit>().validatePassword(text);
                       },
                     );
@@ -118,96 +119,112 @@ class SignUpScreenTourist extends StatelessWidget {
                 SizedBox(height: 20.h),
                 BlocBuilder<SignUpTouristCubit, SignUpTouristState>(
                   builder: (context, state) {
-                    return CustomTextFormFieldWidget(
-                      hint: LocaleKeys.enterYourConfirmPassword.tr(),
-                      obscureText: !context.read<SignUpTouristCubit>().isConfirmPasswordVisible,
-                      textInputType: TextInputType.text,
-                      textInputAction: TextInputAction.done,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return LocaleKeys.enterYourConfirmPassword.tr();
-                        }
-                        return null;
-                      },
-                      withBorders: true,
-                      fillColor: AppColors.brown,
-                      hintColor: AppColors.lineColor,
-                      textColor: AppColors.white,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          context.read<SignUpTouristCubit>().isConfirmPasswordVisible
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                          color: AppColors.lineColor,
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomTextFormFieldWidget(
+                          hint: LocaleKeys.enterYourConfirmPassword.tr(),
+                          obscureText: !context.read<SignUpTouristCubit>().isConfirmPasswordVisible,
+                          textInputType: TextInputType.text,
+                          textInputAction: TextInputAction.done,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return LocaleKeys.enterYourConfirmPassword.tr();
+                            }
+                            return null;
+                          },
+                          withBorders: true,
+                          fillColor: AppColors.brown,
+                          hintColor: AppColors.lineColor,
+                          textColor: AppColors.white,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              context.read<SignUpTouristCubit>().isConfirmPasswordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                              color: AppColors.lineColor,
+                            ),
+                            onPressed: () {
+                              context.read<SignUpTouristCubit>().toggleConfirmPasswordVisibility();
+                            },
+                          ),
+                          onChange: (text) {
+                            log('Confirm Password: $text');
+                            context.read<SignUpTouristCubit>().confirmPasswordController.text = text;
+                            context.read<SignUpTouristCubit>().validatePasswordMatch();
+                          },
                         ),
-                        onPressed: () {
-                          context.read<SignUpTouristCubit>().toggleConfirmPasswordVisibility();
-                        },
-                      ),
-                      onChange: (text) {
-                        log('Confirm Password: $text');
-                      },
+                        if (!context.read<SignUpTouristCubit>().arePasswordsMatching)
+                          Padding(
+                            padding: EdgeInsets.only(top: 8.h),
+                            child: Text(
+                              LocaleKeys.passwordsDoNotMatch.tr(),
+                              style: TextStyle(
+                                color: AppColors.red,
+                                fontSize: 12.sp,
+                              ),
+                            ),
+                          ),
+                      ],
                     );
                   },
                 ),
+
                 SizedBox(height: 30.h),
                 BlocBuilder<SignUpTouristCubit, SignUpTouristState>(
                   builder: (context, state) {
-                     if (state is SignUpTouristPasswordValidated) {
-                      return Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.symmetric(horizontal: 10.w),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 8.0.h),
-                              child: Text(
-                                LocaleKeys.passwordAtLeast8.tr(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                  color: state.isLengthValid
-                                      ? AppColors.green
-                                      : AppColors.white,
-                                ),
+                    return Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.0.h),
+                            child: Text(
+                              LocaleKeys.passwordAtLeast8.tr(),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                color: state is SignUpTouristPasswordValidated && state.isLengthValid
+                                    ? AppColors.green
+                                    : AppColors.white,
                               ),
                             ),
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 8.0.h),
-                              child: Text(
-                                LocaleKeys.passwordMustHaveUpperCase.tr(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                  color: state.isUpperCaseValid
-                                      ? AppColors.green
-                                      : AppColors.white,
-                                ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.0.h),
+                            child: Text(
+                              LocaleKeys.passwordMustHaveUpperCase.tr(),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                color: state is SignUpTouristPasswordValidated && state.isUpperCaseValid
+                                    ? AppColors.green
+                                    : AppColors.white,
                               ),
                             ),
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 8.0.h),
-                              child: Text(
-                                LocaleKeys.passwordMustHaveNumber.tr(),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                  color: state.isNumberValid
-                                      ? AppColors.green
-                                      : AppColors.white,
-                                ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.0.h),
+                            child: Text(
+                              LocaleKeys.passwordMustHaveNumber.tr(),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                color: state is SignUpTouristPasswordValidated && state.isNumberValid
+                                    ? AppColors.green
+                                    : AppColors.white,
                               ),
                             ),
-                          ],
-                        ),
-                      );
-                    }
-                    return Container();
+                          ),
+                        ],
+                      ),
+                    );
                   },
                 ),
                 SizedBox(height: 30.h),

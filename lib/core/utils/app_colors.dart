@@ -12,6 +12,7 @@ class AppColors {
   static Color lineColor = const Color(0xff8E8E8E);
   static Color thirdTextColor = const Color(0xffE8E8E8);
   static Color forthTextColor = const Color(0xffBBBBBB);
+  static Color lightMainColor = const Color(0xffD6AEF5);
 
 ///---------------------------------------------------------------
 

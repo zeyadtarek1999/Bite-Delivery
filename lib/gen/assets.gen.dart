@@ -62,6 +62,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow_left.svg
   SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow_left.svg');
 
+  /// File path: assets/icons/attachment.svg
+  SvgGenImage get attachment =>
+      const SvgGenImage('assets/icons/attachment.svg');
+
   /// File path: assets/icons/back_arrow.svg
   SvgGenImage get backArrow => const SvgGenImage('assets/icons/back_arrow.svg');
 
@@ -73,6 +77,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/chat.svg
   SvgGenImage get chat => const SvgGenImage('assets/icons/chat.svg');
+
+  /// File path: assets/icons/chat2.svg
+  SvgGenImage get chat2 => const SvgGenImage('assets/icons/chat2.svg');
 
   /// File path: assets/icons/chat_icon.svg
   SvgGenImage get chatIcon => const SvgGenImage('assets/icons/chat_icon.svg');
@@ -89,6 +96,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/error.svg
   SvgGenImage get error => const SvgGenImage('assets/icons/error.svg');
 
+  /// File path: assets/icons/eye_outline.svg
+  SvgGenImage get eyeOutline =>
+      const SvgGenImage('assets/icons/eye_outline.svg');
+
   /// File path: assets/icons/faq.svg
   SvgGenImage get faq => const SvgGenImage('assets/icons/faq.svg');
 
@@ -101,6 +112,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/home.svg
   SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
+
+  /// File path: assets/icons/idea.svg
+  SvgGenImage get idea => const SvgGenImage('assets/icons/idea.svg');
 
   /// File path: assets/icons/language.svg
   SvgGenImage get language => const SvgGenImage('assets/icons/language.svg');
@@ -127,6 +141,12 @@ class $AssetsIconsGen {
   SvgGenImage get notification =>
       const SvgGenImage('assets/icons/notification.svg');
 
+  /// File path: assets/icons/offer.svg
+  SvgGenImage get offer => const SvgGenImage('assets/icons/offer.svg');
+
+  /// File path: assets/icons/offer_icon.svg
+  SvgGenImage get offerIcon => const SvgGenImage('assets/icons/offer_icon.svg');
+
   /// File path: assets/icons/people.svg
   SvgGenImage get people => const SvgGenImage('assets/icons/people.svg');
 
@@ -149,19 +169,23 @@ class $AssetsIconsGen {
   List<dynamic> get values => [
         saudiArabiaLogo,
         arrowLeft,
+        attachment,
         backArrow,
         book,
         calender,
         chat,
+        chat2,
         chatIcon,
         delete,
         edit,
         email,
         error,
+        eyeOutline,
         faq,
         filter,
         filterIcon,
         home,
+        idea,
         language,
         location,
         lock,
@@ -170,6 +194,8 @@ class $AssetsIconsGen {
         moneyIcon,
         note,
         notification,
+        offer,
+        offerIcon,
         people,
         phone,
         profile,

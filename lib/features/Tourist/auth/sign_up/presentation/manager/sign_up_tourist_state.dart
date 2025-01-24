@@ -30,3 +30,4 @@ class SignUpTouristRememberMeChanged extends SignUpTouristState {
 
   SignUpTouristRememberMeChanged(this.rememberMe);
 }
+

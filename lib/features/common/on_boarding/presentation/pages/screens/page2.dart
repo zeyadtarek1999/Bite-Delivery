@@ -22,7 +22,7 @@ class OnBoardingPage2 extends StatelessWidget {
                 Assets.icons.logo.image(),
                 SizedBox(width: 16.w),
                 Text(
-                  'Sartourz',
+                  'Satourz',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: AppColors.white,
                       fontSize: 28.sp,

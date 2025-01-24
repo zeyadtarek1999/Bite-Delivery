@@ -9,6 +9,10 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
    final TextEditingController phoneController = TextEditingController();
    final TextEditingController otpController = TextEditingController();
    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+   final TextEditingController passwordController = TextEditingController();
+   final TextEditingController confirmPasswordController =
+   TextEditingController();
+
 
   bool isPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
@@ -18,7 +22,7 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
   bool isPasswordValidUpperCase = false;
   bool isPasswordValidNumber = false;
   bool isPasswordValid = false;
-
+    bool arePasswordsMatching = true;
   SignUpTouristCubit() : super(SignUpTouristInitial());
    bool validateForm() {
       if (formKey.currentState != null && formKey.currentState!.validate()) {
@@ -43,27 +47,47 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
       _emitValidatedState();
     }
   }
+   bool _hasPasswordValidationChanged(
+       bool newLengthValid,
+       bool newUpperCaseValid,
+       bool newNumberValid,
+       bool newPasswordValid,
+       ) {
+     return isPasswordValidLength != newLengthValid ||
+         isPasswordValidUpperCase != newUpperCaseValid ||
+         isPasswordValidNumber != newNumberValid ||
+         isPasswordValid != newPasswordValid;
+   }
 
-  void validatePassword(String password) {
-    final newLengthValid = password.length >= 8;
-    final newUpperCaseValid = RegExp(r'^(?=.*[A-Z])').hasMatch(password);
-    final newNumberValid = RegExp(r'^(?=.*\d)').hasMatch(password);
-    final newPasswordValid =
-        newLengthValid && newUpperCaseValid && newNumberValid;
+   /// Validates the password and updates the validation state.
+   void validatePassword(String password) {
+     final newLengthValid = password.length >= 8;
+     final newUpperCaseValid = RegExp(r'^(?=.*[A-Z])').hasMatch(password);
+     final newNumberValid = RegExp(r'^(?=.*\d)').hasMatch(password);
+     final newPasswordValid =
+         newLengthValid && newUpperCaseValid && newNumberValid;
 
-    if (isPasswordValidLength != newLengthValid ||
-        isPasswordValidUpperCase != newUpperCaseValid ||
-        isPasswordValidNumber != newNumberValid ||
-        isPasswordValid != newPasswordValid) {
-      isPasswordValidLength = newLengthValid;
-      isPasswordValidUpperCase = newUpperCaseValid;
-      isPasswordValidNumber = newNumberValid;
-      isPasswordValid = newPasswordValid;
-      _emitValidatedState();
-    }
-  }
+     if (_hasPasswordValidationChanged(
+       newLengthValid,
+       newUpperCaseValid,
+       newNumberValid,
+       newPasswordValid,
+     )) {
+       isPasswordValidLength = newLengthValid;
+       isPasswordValidUpperCase = newUpperCaseValid;
+       isPasswordValidNumber = newNumberValid;
+       isPasswordValid = newPasswordValid;
+       validatePasswordMatch();
+       _emitValidatedState();
+     }
+   }
+   void validatePasswordMatch() {
+     arePasswordsMatching =
+         passwordController.text == confirmPasswordController.text;
+     _emitValidatedState();
+   }
 
-  void _emitValidatedState() {
+   void _emitValidatedState() {
     emit(SignUpTouristPasswordValidated(
       isLengthValid: isPasswordValidLength,
       isUpperCaseValid: isPasswordValidUpperCase,

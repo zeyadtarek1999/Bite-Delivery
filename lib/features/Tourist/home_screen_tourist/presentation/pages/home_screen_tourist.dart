@@ -99,9 +99,12 @@ class HomeTouristScreen extends StatelessWidget {
                               itemCount: places.length,
                               itemBuilder: (context, index) {
                                 final place = places[index];
-                                return PlaceCardWidget(
-                                  title: place.title,
-                                  imagePath: place.imagePath,
+                                return GestureDetector(onTap: (){                        Navigator.pushNamed(context, AppRoutes.offerDetailsScreen);
+                                },
+                                  child: PlaceCardWidget(
+                                    title: place.title,
+                                    imagePath: place.imagePath,
+                                  ),
                                 );
                               },
                             ),

@@ -8,6 +8,7 @@ import 'package:satourz/core/validations/app_validation.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_up_tourist_cubit.dart';
 import 'package:satourz/gen/assets.gen.dart';
 import 'package:satourz/generated/locale_keys.g.dart';
+import 'package:satourz/injection_container.dart';
 import 'package:satourz/shared_widgets/buttons/elevated_btn_widget.dart';
 import 'package:satourz/shared_widgets/custom_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -22,7 +23,7 @@ class SignUpAddPhoneTourist extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return BlocProvider(
-      create: (context) => SignUpTouristCubit(),
+      create: (context) => getIt<SignUpTouristCubit>(),
       child: BlocBuilder<SignUpTouristCubit, SignUpTouristState>(
         builder: (context, state) {
           final signUpCubit = context.read<SignUpTouristCubit>();

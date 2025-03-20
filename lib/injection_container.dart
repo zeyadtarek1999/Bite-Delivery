@@ -1,8 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:satourz/core/helpers/saudi_cities.dart';
+import 'package:satourz/core/services/device_info_service.dart';
 import 'package:satourz/core/services/permission_service.dart';
 import 'package:satourz/features/Tourist/auth/sign_in/presentation/manager/sign_in_cubit.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/data/data_sources/sign_up_remote_data_source.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/data/repositories/sign_up_repository_imp.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/domain/repositories/sign_up_repository.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/domain/use_cases/sign_up_uc.dart';
 import 'package:satourz/features/Tourist/auth/sign_up/presentation/manager/sign_up_tourist_cubit.dart';
 import 'package:satourz/features/Tourist/guide_profile_tourist_view/presentation/manager/guide_profile_tourist_view_cubit.dart';
 import 'package:satourz/features/Tourist/home_layout_tourist/presentation/manager/home_layout_cubit.dart';
@@ -42,7 +47,7 @@ Future<void> getItInit() async {
   /// Blocs
 
    getIt.registerLazySingleton (() => SplashScreenCubit(  splashUseCase: getIt()));
-  getIt.registerLazySingleton<SignUpTouristCubit>(() => SignUpTouristCubit());
+  getIt.registerLazySingleton<SignUpTouristCubit>(() => SignUpTouristCubit(signUpUseCase: getIt()));
   getIt.registerLazySingleton<SignInCubit>(() => SignInCubit());
   getIt.registerLazySingleton<HomeLayoutCubit>(() => HomeLayoutCubit());
   getIt.registerLazySingleton<HomeTouristCubit>(() => HomeTouristCubit());
@@ -63,14 +68,21 @@ Future<void> getItInit() async {
 
 getIt
       .registerLazySingleton (() => SplashUseCase(  )); // use get it when implement
+getIt
+      .registerLazySingleton (() => SignUpUseCase( repository: getIt() ));
 
   /// Repository
   // getIt.registerLazySingleton<FirstFeatureRepository>(() =>
   //     FirstFeatureRepositoryImpl(networkInfo: getIt(), firstFeatureRemoteDataSource: getIt()));
+getIt.registerLazySingleton<SignUpRepository>(() =>
+    SignUpRepositoryImpl( remoteDataSource: getIt()));
 
   /// Data Sources
   // getIt.registerLazySingleton<FirstFeatureRemoteDataSource>(
   //     () => FirstFeatureRemoteDataSourceImpl(client: getIt()));
+   
+  getIt.registerLazySingleton<SignUpRemoteDataSource>(
+     () => SignUpRemoteDataSourceImpl(client: getIt(), cacheHelper: getIt(),deviceService: getIt()));
 
   /// Core
   getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(connectionChecker: getIt()));
@@ -93,6 +105,7 @@ getIt
   getIt.registerLazySingleton(() => PermissionService());
   getIt.registerLazySingleton(() => AlertService());
   getIt.registerLazySingleton(() => SaudiCitiesHelper());
+  getIt.registerLazySingleton(() => DeviceService());
   getIt.registerLazySingleton(() => PrettyDioLogger(
         request: true,
         requestHeader: true,

@@ -3,16 +3,26 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/domain/entities/sign_up_entity.dart';
+import 'package:satourz/features/Tourist/auth/sign_up/domain/use_cases/sign_up_uc.dart';
 part 'sign_up_tourist_state.dart';
 
 class SignUpTouristCubit extends Cubit<SignUpTouristState> {
-   final TextEditingController phoneController = TextEditingController();
+
+
+  final SignUpUseCase signUpUseCase;
+
+
+  final TextEditingController phoneController = TextEditingController();
    final TextEditingController otpController = TextEditingController();
    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
    final TextEditingController passwordController = TextEditingController();
    final TextEditingController confirmPasswordController =
    TextEditingController();
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
 
+  SignUpEntity? signUpEntity;
 
   bool isPasswordVisible = false;
   bool isConfirmPasswordVisible = false;
@@ -23,7 +33,7 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
   bool isPasswordValidNumber = false;
   bool isPasswordValid = false;
     bool arePasswordsMatching = true;
-  SignUpTouristCubit() : super(SignUpTouristInitial());
+  SignUpTouristCubit({required this.signUpUseCase}) : super(SignUpTouristInitial());
    bool validateForm() {
       if (formKey.currentState != null && formKey.currentState!.validate()) {
        return true;
@@ -97,10 +107,40 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
     ));
   }
 
+  Future<void> signUp() async {
+    emit(SignUpTouristLoading());
+
+     if (!validateForm()) {
+      emit(SignUpTouristError("Please fill in all the required fields"));
+      return;
+    }
+
+    final result = await signUpUseCase.call(
+      fName: firstNameController.text,
+      lName: lastNameController.text,
+      phone: phoneController.text,
+      password: passwordController.text,
+      passwordConfirmation: confirmPasswordController.text,
+      userType: "user", ///tourist
+    );
+
+    result.fold(
+          (failure) {
+        emit(SignUpTouristError(failure.massage));
+      },
+          (signUpEntity) {
+         this.signUpEntity = signUpEntity;
+        emit(SignUpTouristSuccess(signUpEntity));
+      },
+    );
+  }
+
   @override
   Future<void> close() {
     phoneController.dispose();
     otpController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
     return super.close();
   }
 }

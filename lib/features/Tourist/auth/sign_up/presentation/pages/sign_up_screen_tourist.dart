@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,6 +68,26 @@ class SignUpScreenTourist extends StatelessWidget {
                 CustomTextFormFieldWidget(
                   hint: LocaleKeys.enterYourUsername.tr(),
                   textInputType: TextInputType.text,
+                  controller: getIt<SignUpTouristCubit>().firstNameController,
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return LocaleKeys.enterYourUsername.tr();
+                    }
+                    return null;
+                  },
+                  withBorders: true,
+                  fillColor: AppColors.brown,
+                  hintColor: AppColors.lineColor,
+                  textColor: AppColors.white,
+                  onChange: (text) {
+                    log('Username: $text');
+                  },
+                ),
+                CustomTextFormFieldWidget(
+                  hint: LocaleKeys.enterYourUsername.tr(),
+                  textInputType: TextInputType.text,
+                  controller: getIt<SignUpTouristCubit>().lastNameController,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -87,7 +108,7 @@ class SignUpScreenTourist extends StatelessWidget {
                   builder: (context, state) {
                     return CustomTextFormFieldWidget(
                       hint: LocaleKeys.enterYourPassword.tr(),
-                      obscureText: !context.read<SignUpTouristCubit>().isPasswordVisible,
+                      obscureText: !getIt<SignUpTouristCubit>().isPasswordVisible,
                       textInputType: TextInputType.text,
                       textInputAction: TextInputAction.next,
                       validator: (value) {
@@ -99,19 +120,19 @@ class SignUpScreenTourist extends StatelessWidget {
                       textColor: AppColors.white,
                       suffixIcon: IconButton(
                         icon: Icon(
-                          context.read<SignUpTouristCubit>().isPasswordVisible
+                          getIt<SignUpTouristCubit>().isPasswordVisible
                               ? Icons.visibility
                               : Icons.visibility_off,
                           color: AppColors.lineColor,
                         ),
                         onPressed: () {
-                          context.read<SignUpTouristCubit>().togglePasswordVisibility();
+                          getIt<SignUpTouristCubit>().togglePasswordVisibility();
                         },
                       ),
                       onChange: (text) {
                         log('Password: $text');
-                        context.read<SignUpTouristCubit>().passwordController.text = text;
-                        context.read<SignUpTouristCubit>().validatePassword(text);
+                        getIt<SignUpTouristCubit>().passwordController.text = text;
+                        getIt<SignUpTouristCubit>().validatePassword(text);
                       },
                     );
                   },
@@ -124,7 +145,7 @@ class SignUpScreenTourist extends StatelessWidget {
                       children: [
                         CustomTextFormFieldWidget(
                           hint: LocaleKeys.enterYourConfirmPassword.tr(),
-                          obscureText: !context.read<SignUpTouristCubit>().isConfirmPasswordVisible,
+                          obscureText: !getIt<SignUpTouristCubit>().isConfirmPasswordVisible,
                           textInputType: TextInputType.text,
                           textInputAction: TextInputAction.done,
                           validator: (value) {
@@ -139,22 +160,22 @@ class SignUpScreenTourist extends StatelessWidget {
                           textColor: AppColors.white,
                           suffixIcon: IconButton(
                             icon: Icon(
-                              context.read<SignUpTouristCubit>().isConfirmPasswordVisible
+                              getIt<SignUpTouristCubit>().isConfirmPasswordVisible
                                   ? Icons.visibility
                                   : Icons.visibility_off,
                               color: AppColors.lineColor,
                             ),
                             onPressed: () {
-                              context.read<SignUpTouristCubit>().toggleConfirmPasswordVisibility();
+                              getIt<SignUpTouristCubit>().toggleConfirmPasswordVisibility();
                             },
                           ),
                           onChange: (text) {
                             log('Confirm Password: $text');
-                            context.read<SignUpTouristCubit>().confirmPasswordController.text = text;
-                            context.read<SignUpTouristCubit>().validatePasswordMatch();
+                            getIt<SignUpTouristCubit>().confirmPasswordController.text = text;
+                            getIt<SignUpTouristCubit>().validatePasswordMatch();
                           },
                         ),
-                        if (!context.read<SignUpTouristCubit>().arePasswordsMatching)
+                        if (!getIt<SignUpTouristCubit>().arePasswordsMatching)
                           Padding(
                             padding: EdgeInsets.only(top: 8.h),
                             child: Text(
@@ -169,7 +190,6 @@ class SignUpScreenTourist extends StatelessWidget {
                     );
                   },
                 ),
-
                 SizedBox(height: 30.h),
                 BlocBuilder<SignUpTouristCubit, SignUpTouristState>(
                   builder: (context, state) {
@@ -243,9 +263,9 @@ class SignUpScreenTourist extends StatelessWidget {
                     BlocBuilder<SignUpTouristCubit, SignUpTouristState>(
                       builder: (context, state) {
                         return CustomToggleSwitch(
-                          value: context.read<SignUpTouristCubit>().rememberMe,
+                          value: getIt<SignUpTouristCubit>().rememberMe,
                           onChanged: (newValue) {
-                            context.read<SignUpTouristCubit>().toggleRememberMe(newValue);
+                            getIt<SignUpTouristCubit>().toggleRememberMe(newValue);
                             log('Toggle switched: $newValue');
                           },
                         );
@@ -259,10 +279,10 @@ class SignUpScreenTourist extends StatelessWidget {
                   btnHeight: 50.h,
                   text: LocaleKeys.createAccount.tr(),
                   textStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
-
                       fontWeight: FontWeight.w700
-                  ),                  onPressed: () {
-                    Navigator.pushNamed(context, AppRoutes.signUpAddPhoneTouristRoute);
+                  ),
+                  onPressed: () {
+                     getIt<SignUpTouristCubit>().signUp();
                   },
                 ),
                 SizedBox(height: 50.h),

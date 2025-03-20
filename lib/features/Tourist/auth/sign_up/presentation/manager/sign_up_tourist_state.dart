@@ -31,3 +31,16 @@ class SignUpTouristRememberMeChanged extends SignUpTouristState {
   SignUpTouristRememberMeChanged(this.rememberMe);
 }
 
+class SignUpTouristLoading extends SignUpTouristState {}
+
+class SignUpTouristSuccess extends SignUpTouristState {
+  final SignUpEntity signUpEntity;
+
+  SignUpTouristSuccess(this.signUpEntity);
+}
+
+class SignUpTouristError extends SignUpTouristState {
+  final String message;
+
+  SignUpTouristError(this.message);
+}

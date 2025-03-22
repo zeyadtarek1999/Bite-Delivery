@@ -66,13 +66,13 @@ class SignUpScreenTourist extends StatelessWidget {
                 ),
                 SizedBox(height: 100.h),
                 CustomTextFormFieldWidget(
-                  hint: LocaleKeys.enterYourUsername.tr(),
+                  hint: LocaleKeys.firstName.tr(),
                   textInputType: TextInputType.text,
                   controller: getIt<SignUpTouristCubit>().firstNameController,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return LocaleKeys.enterYourUsername.tr();
+                      return LocaleKeys.enterYourFirstName.tr();
                     }
                     return null;
                   },
@@ -84,14 +84,16 @@ class SignUpScreenTourist extends StatelessWidget {
                     log('Username: $text');
                   },
                 ),
+                SizedBox(height: 20.h),
+
                 CustomTextFormFieldWidget(
-                  hint: LocaleKeys.enterYourUsername.tr(),
+                  hint: LocaleKeys.lastName.tr(),
                   textInputType: TextInputType.text,
                   controller: getIt<SignUpTouristCubit>().lastNameController,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return LocaleKeys.enterYourUsername.tr();
+                      return LocaleKeys.enterYourLastName.tr();
                     }
                     return null;
                   },

@@ -47,8 +47,8 @@ Future<void> getItInit() async {
   /// Blocs
 
    getIt.registerLazySingleton (() => SplashScreenCubit(  splashUseCase: getIt()));
-  getIt.registerLazySingleton<SignUpTouristCubit>(() => SignUpTouristCubit(signUpUseCase: getIt()));
-  getIt.registerLazySingleton<SignInCubit>(() => SignInCubit());
+  getIt.registerFactory<SignUpTouristCubit>(() => SignUpTouristCubit(signUpUseCase: getIt()));
+  getIt.registerFactory<SignInCubit>(() => SignInCubit());
   getIt.registerLazySingleton<HomeLayoutCubit>(() => HomeLayoutCubit());
   getIt.registerLazySingleton<HomeTouristCubit>(() => HomeTouristCubit());
   getIt.registerLazySingleton<OffersTouristCubit>(() => OffersTouristCubit());
@@ -56,7 +56,7 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<GuideProfileTouristViewCubit>(() => GuideProfileTouristViewCubit());
   getIt.registerLazySingleton<ReservationTouristCubit>(() => ReservationTouristCubit());
   getIt.registerLazySingleton<NotificationCubit>(() => NotificationCubit());
-  getIt.registerLazySingleton<ProfileTouristCubit>(() => ProfileTouristCubit());
+  getIt.registerFactory<ProfileTouristCubit>(() => ProfileTouristCubit());
   getIt.registerLazySingleton<SignUpGuideCubit>(() => SignUpGuideCubit());
   getIt.registerLazySingleton<HomeLayoutGuideCubit>(() => HomeLayoutGuideCubit());
   getIt.registerLazySingleton<HomeGuideCubit>(() => HomeGuideCubit());

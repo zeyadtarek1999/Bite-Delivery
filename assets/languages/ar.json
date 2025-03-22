@@ -195,6 +195,10 @@
   "rejected": "المرفوضة",
   "logout": "تسجيل الخروج",
   "profile"
-     : "الشخصية"
+     : "الشخصية",
+  "firstName": "الاسم الأول",
+  "lastName": "الاسم الأخير",
+  "enterYourFirstName": "من فضلك أدخل اسمك الأول",
+  "enterYourLastName": "من فضلك أدخل اسمك الأخير"
 
 }

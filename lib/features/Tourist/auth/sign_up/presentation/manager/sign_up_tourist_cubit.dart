@@ -140,7 +140,6 @@ class SignUpTouristCubit extends Cubit<SignUpTouristState> {
     phoneController.dispose();
     otpController.dispose();
     firstNameController.dispose();
-    lastNameController.dispose();
-    return super.close();
+     return super.close();
   }
 }

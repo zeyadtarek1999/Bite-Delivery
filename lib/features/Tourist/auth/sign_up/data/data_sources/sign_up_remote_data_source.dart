@@ -42,7 +42,7 @@ class SignUpRemoteDataSourceImpl implements SignUpRemoteDataSource {
     required String userType,
   }) async {
     try {
-       final deviceId = await deviceService.getDeviceId() ?? 'Unknown';
+       // final deviceId = await deviceService.getDeviceId() ?? 'Unknown';
 
       final response = await client.post(
         EndPoints.touristRegister,
@@ -53,7 +53,7 @@ class SignUpRemoteDataSourceImpl implements SignUpRemoteDataSource {
           'password': password,
           'password_confirmation': passwordConfirmation,
           'user_type': userType,
-          'device_id': deviceId,
+          'device_id': 'sdsw',
         },
       );
 

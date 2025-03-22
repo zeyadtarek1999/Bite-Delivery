@@ -1,22 +1,13 @@
-import 'dart:io';
-import 'package:device_info_plus/device_info_plus.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class DeviceService {
-    Future<String?> getDeviceId() async {
-    final deviceInfo = DeviceInfoPlugin();
-
-    String? deviceId;
-
-    if (Platform.isAndroid) {
-      final androidInfo = await deviceInfo.androidInfo;
-      deviceId = androidInfo.id;
-    } else if (Platform.isIOS) {
-      final iosInfo = await deviceInfo.iosInfo;
-      deviceId = iosInfo.identifierForVendor;
-    } else {
-      deviceId = 'Unknown';
+  Future<String?> getDeviceId() async {
+    try {
+       final fcmToken = await FirebaseMessaging.instance.getToken();
+      return fcmToken;
+    } catch (e) {
+      print("Error getting FCM token: $e");
+      return null;
     }
-
-    return deviceId;
   }
 }

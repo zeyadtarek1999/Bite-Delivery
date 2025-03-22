@@ -13,7 +13,7 @@ final class ProfileTouristLoaded extends ProfileTouristState {
   final String phoneNumber;
   final bool notificationsEnabled;
   final String language;
-  final bool isPasswordVisible; // New property added
+  final bool isPasswordVisible;
 
   ProfileTouristLoaded({
     required this.name,

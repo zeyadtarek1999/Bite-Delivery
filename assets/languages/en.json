@@ -198,5 +198,9 @@
   "rejected": "Rejected",
   "logout": "Logout",
   "profile"
-  : "Profile"
+  : "Profile",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "enterYourFirstName": "Please enter your first name",
+  "enterYourLastName": "Please enter your last name"
 }

@@ -128,9 +128,9 @@ abstract class  LocaleKeys {
   static const passwordRequirementsNotMet = 'passwordRequirementsNotMet';
   static const passwordsDoNotMatch = 'passwordsDoNotMatch';
   static const fillRequiredFields = 'fillRequiredFields';
-  static const noCitiesFound = 'noCitiesFound';
   static const selectCity = 'selectCity';
   static const idNameHint = 'idNameHint';
+  static const noCitiesFound = 'noCitiesFound';
   static const uploadTourismLicense = 'uploadTourismLicense';
   static const uploadDrivingLicense = 'uploadDrivingLicense';
   static const uploadPersonalPhoto = 'uploadPersonalPhoto';
@@ -164,12 +164,12 @@ abstract class  LocaleKeys {
   static const info_3 = 'info_3';
   static const info_4 = 'info_4';
   static const withdraw = 'withdraw';
-  static const suggestions = 'suggestions';
-  static const add_suggestions_hint = 'add_suggestions_hint';
   static const personal_details = 'personal_details';
   static const your_trips = 'your_trips';
   static const your_offers = 'your_offers';
   static const guide_name = 'guide_name';
+  static const suggestions = 'suggestions';
+  static const add_suggestions_hint = 'add_suggestions_hint';
   static const reservations = 'reservations';
   static const tomorrow_trip = 'tomorrow_trip';
   static const upcoming_trips = 'upcoming_trips';
@@ -188,5 +188,9 @@ abstract class  LocaleKeys {
   static const rejected = 'rejected';
   static const logout = 'logout';
   static const profile = 'profile';
+  static const firstName = 'firstName';
+  static const lastName = 'lastName';
+  static const enterYourFirstName = 'enterYourFirstName';
+  static const enterYourLastName = 'enterYourLastName';
 
 }

@@ -47,7 +47,7 @@ Future<void> getItInit() async {
   /// Blocs
 
    getIt.registerLazySingleton (() => SplashScreenCubit(  splashUseCase: getIt()));
-  getIt.registerFactory<SignUpTouristCubit>(() => SignUpTouristCubit(signUpUseCase: getIt()));
+  getIt.registerLazySingleton<SignUpTouristCubit>(() => SignUpTouristCubit(signUpUseCase: getIt()));
   getIt.registerFactory<SignInCubit>(() => SignInCubit());
   getIt.registerLazySingleton<HomeLayoutCubit>(() => HomeLayoutCubit());
   getIt.registerLazySingleton<HomeTouristCubit>(() => HomeTouristCubit());

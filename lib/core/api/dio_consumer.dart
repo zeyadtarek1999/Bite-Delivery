@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import '../../app.dart';
 import '../../injection_container.dart';
 import '../error/exceptions.dart';
 import 'api_consumer.dart';
@@ -17,12 +20,23 @@ class DioConsumer implements ApiConsumer {
       client.badCertificateCallback = (X509Certificate cert, String host, int port) => true;
       return client;
     };
+    final appLang = EasyLocalization.of(navigatorKey.currentState!.context)?.locale.languageCode ?? 'en';
+    final appVersion = '1.0';
 
     client.options
       ..baseUrl = EndPoints.baseUrl
       ..responseType = ResponseType.json
       ..followRedirects = false
-      ..contentType = Headers.jsonContentType;
+      ..contentType = Headers.jsonContentType
+      ..headers = {
+        'device-type': Platform.isAndroid ? 'android' : 'ios',
+        'app-version-id': appVersion,
+        'Accept': 'application/json',
+
+        'Accept-Language': appLang,
+      };
+
+
     // ..validateStatus = (status) {
     //   return status! < StatusCode.internalServerError;
     // };

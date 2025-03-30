@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../injection_container.dart';
+import 'package:bakeDelivary/injection_container.dart';
 
 class CacheHelper {
   final sharedPref = getIt<SharedPreferences>();
@@ -39,5 +39,8 @@ class CacheHelper {
 
   Future<bool> saveDataList({required String key, required List<String> valList}) {
     return sharedPref.setStringList(key, valList);
+  }
+  Future<bool> removeData({required String key}) async {
+    return await sharedPref.remove(key);
   }
 }

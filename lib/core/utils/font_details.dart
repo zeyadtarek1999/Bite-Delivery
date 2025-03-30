@@ -17,6 +17,6 @@ class FontDetails {
   static double fontSizeXS = 12.sp;
   static double fontSizeS = 14.sp;
   static double fontSizeM = 16.sp;
-  static double fontSizeL = 23.sp;
+  static double fontSizeL = 24.sp;
   static double fontSizeXL = 30.sp;
 }

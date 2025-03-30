@@ -4,25 +4,26 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/utils/app_colors.dart';
 
 class CustomTextFormFieldWidget extends StatelessWidget {
-  const CustomTextFormFieldWidget(
-      {super.key,
-      required this.hint,
-      this.suffixIcon,
-      this.obscureText = false,
-      this.withBorders = false,
-      this.readOnly = false,
-      this.textInputType,
-      this.textInputAction,
-      this.textAlign = TextAlign.start,
-      this.fillColor,
-      this.labelColor,
-      this.hintColor,
-      this.textColor,
-      this.controller,
-      this.onChange,
-      required this.validator,
-      this.prefixIcon,
-      this.onEditingComplete});
+  const CustomTextFormFieldWidget({
+    super.key,
+    required this.hint,
+    this.suffixIcon,
+    this.obscureText = false,
+    this.withBorders = true, // Ensure border is always visible
+    this.readOnly = false,
+    this.textInputType,
+    this.textInputAction,
+    this.textAlign = TextAlign.start,
+    this.fillColor,
+    this.labelColor,
+    this.hintColor,
+    this.textColor,
+    this.controller,
+    this.onChange,
+    required this.validator,
+    this.prefixIcon,
+    this.onEditingComplete,
+  });
 
   final TextEditingController? controller;
   final String hint;
@@ -60,7 +61,7 @@ class CustomTextFormFieldWidget extends StatelessWidget {
           cursorColor: AppColors.mainColor,
           onEditingComplete: onEditingComplete,
           style: TextStyle(
-            color: textColor ?? AppColors.mainColor,
+            color: textColor ?? AppColors.mainTextColor,
             fontSize: 16.sp,
             fontWeight: FontWeight.w500,
           ),
@@ -69,47 +70,50 @@ class CustomTextFormFieldWidget extends StatelessWidget {
             prefixIcon: prefixIcon,
             hintText: hint,
             hintStyle: TextStyle(
-              color: hintColor ?? AppColors.mainTextColor,
+              color: hintColor ?? AppColors.hintColor,
+              fontSize: 14.sp,
             ),
             filled: fillColor != null,
-            fillColor: fillColor,
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
-            border: withBorders
-                ? OutlineInputBorder(
-                    borderSide:
-                        BorderSide(color: AppColors.brown, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(18.r),
-                  )
-                : OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(18.r),
-                  ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.brown, width: 0.5.w),
-              borderRadius: BorderRadius.circular(18.r),
+            fillColor: fillColor ?? Colors.transparent,
+            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+
+            // Border when NOT focused
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                color: withBorders ? AppColors.hintColor : Colors.transparent,
+                width: 1.w,
+              ),
+              borderRadius: BorderRadius.circular(10.r),
             ),
-            errorBorder: withBorders
-                ? OutlineInputBorder(
-                    borderSide:
-                        BorderSide(color: AppColors.error, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(18.r),
-                  )
-                : OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(18.r),
-                  ),
-            focusedErrorBorder: withBorders
-                ? OutlineInputBorder(
-                    borderSide:
-                        BorderSide(color: AppColors.error, width: 0.5.w),
-                    borderRadius: BorderRadius.circular(18.r),
-                  )
-                : OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(18.r),
-                  ),
+
+            // Border when focused
+            focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                color: AppColors.mainColor,
+                width: 1.5.w,
+              ),
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+
+            // Border when there's an error
+            errorBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                color: AppColors.error,
+                width: 1.w,
+              ),
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+
+            // Border when focused and there's an error
+            focusedErrorBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                color: AppColors.error,
+                width: 1.5.w,
+              ),
+              borderRadius: BorderRadius.circular(10.r),
+            ),
           ),
-        )
+        ),
       ],
     );
   }

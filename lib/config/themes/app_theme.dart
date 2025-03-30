@@ -1,166 +1,122 @@
 import 'package:flutter/material.dart';
+import 'package:bakeDelivary/gen/fonts.gen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:satourz/gen/assets.gen.dart';
 import '../../core/utils/app_colors.dart';
-import '../../gen/fonts.gen.dart';
+import '../../core/utils/font_details.dart';
 
 ThemeData appTheme() {
   return ThemeData(
-    // Global Settings
-    primaryColor: AppColors.mainColor,
-    hintColor: AppColors.hintColor,
-    brightness: Brightness.light,
-    scaffoldBackgroundColor: AppColors.bgColor,
-    fontFamily: FontFamily.cairo,  // Use the global Cairo font family
-
-    // Text Styles
-    textTheme: TextTheme(
-      // Display Text Styles
-      displayLarge: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainColor,
-        fontSize: 30.sp,
-      ),
-      displayMedium: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainColor,
-        fontSize: 24.sp,
-      ),
-      displaySmall: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainColor,
-        fontSize: 18.sp,
-      ),
-
-      ///-----------------
-      headlineLarge: TextStyle(
-        fontWeight: FontWeight.bold,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.white,
-        fontSize: 28.sp,
-      ),
-      headlineMedium: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.white,
-        fontSize: 22.sp,
-      ),
-      headlineSmall: TextStyle(
-        fontWeight: FontWeight.normal,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.white,
-        fontSize: 16.sp,
-      ),
-
-      ///-----------------
-      titleSmall: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.black,
-        fontSize: 14.sp,
-      ),
-      titleMedium: TextStyle(
-        fontWeight: FontWeight.w600,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.black,
-        fontSize: 18.sp,
-      ),
-      titleLarge: TextStyle(
-        fontWeight: FontWeight.w600,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.black,
-        fontSize: 20.sp,
-      ),
-
-      ///-----------------
-      bodySmall: TextStyle(
-        fontWeight: FontWeight.w400,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainTextColor,
-        fontSize: 13.sp,
-      ),
-      bodyMedium: TextStyle(
-        fontWeight: FontWeight.w400,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainTextColor,
-        fontSize: 16.sp,
-      ),
-      bodyLarge: TextStyle(
-        fontWeight: FontWeight.w400,
-        fontFamily: FontFamily.cairo,   
-        color: AppColors.mainTextColor,
-        fontSize: 18.sp,
-      ),
-    ),
-
-    // Button Styles
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ButtonStyle(
-        backgroundColor:  WidgetStateProperty.all(AppColors.mainColor),
-        shape:  WidgetStateProperty.all(RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        )),
-        textStyle:  WidgetStateProperty.resolveWith(
-              (states) => TextStyle(
-            fontWeight: FontWeight.w500,
-            fontFamily: FontFamily.cairo,   
-            fontSize: 16.sp,
-            color: AppColors.white,
-          ),
-        ),
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ButtonStyle(
-        backgroundColor:  WidgetStateProperty.all(AppColors.mainColor),
-        shape:  WidgetStateProperty.all(RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22.r),
-        )),
-        textStyle:  WidgetStateProperty.resolveWith(
-              (states) => TextStyle(
-            fontWeight: FontWeight.w500,
-            fontFamily: FontFamily.cairo,   
-            fontSize: 16.sp,
-            color: AppColors.white,
-          ),
-        ),
-      ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: ButtonStyle(
-        backgroundColor: WidgetStateProperty.all(Colors.transparent),
-        shape:  WidgetStateProperty.all(RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22.r),
-        )),
-        textStyle:  WidgetStateProperty.resolveWith(
-              (states) => TextStyle(
-            fontWeight: FontWeight.w500,
-            fontFamily: FontFamily.cairo,   
-            fontSize: 16.sp,
+      primaryColor: AppColors.mainColor,
+      hintColor: AppColors.hintColor,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: Colors.white,
+      fontFamily: FontFamily.alexandria,
+      textTheme: TextTheme(
+        displayLarge: TextStyle(
+            fontWeight: FontDetails.boldFontWeight,
             color: AppColors.mainColor,
+            fontSize: FontDetails.fontSizeXL),
+        displayMedium: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.mainColor,
+            fontSize: FontDetails.fontSizeM),
+        displaySmall: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.mainColor,
+            fontSize: FontDetails.fontSizeS),
+
+        ///-----------------
+        headlineLarge: TextStyle(
+            fontWeight: FontDetails.boldFontWeight,
+            color: AppColors.mainTextColor,   fontFamily: FontFamily.alexandria,
+            fontSize: FontDetails.fontSizeL),
+        headlineMedium: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.white,
+            fontSize: FontDetails.fontSizeM),
+        headlineSmall: TextStyle(
+            fontWeight: FontDetails.regularFontWeight,
+            color: AppColors.white,
+            fontSize: FontDetails.fontSizeXS),
+
+        ///-----------------
+        titleSmall: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.black,
+            fontSize: FontDetails.fontSizeXS),
+        titleMedium: TextStyle(
+            fontWeight: FontDetails.semiBoldFontWeight,
+            color: AppColors.black,
+            fontSize: FontDetails.fontSizeM),
+        titleLarge: TextStyle(
+            fontWeight: FontDetails.semiBoldFontWeight,
+            color: AppColors.black,
+            fontSize: FontDetails.fontSizeL),
+
+        ///-----------------
+        // labelSmall: ,
+        // labelMedium: ,
+        // labelLarge: ,
+
+        ///-----------------
+        bodySmall: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.mainTextColor,
+            fontSize: FontDetails.fontSizeXS),
+        bodyMedium: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.mainTextColor,
+            fontSize: FontDetails.fontSizeM),
+        bodyLarge: TextStyle(
+            fontWeight: FontDetails.mediumFontWeight,
+            color: AppColors.mainTextColor,
+            fontSize: FontDetails.fontSizeL),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(AppColors.mainColor),
+          shape: WidgetStateProperty.all(RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r))),
+          textStyle: WidgetStateProperty.resolveWith(
+            (states) => TextStyle(
+              fontWeight: FontDetails.mediumFontWeight,
+              fontSize: FontDetails.fontSizeM,
+              color: AppColors.white,
+            ),
           ),
         ),
       ),
-    ),
-    // Scrollbar Theme
-    scrollbarTheme: ScrollbarThemeData(trackVisibility: WidgetStatePropertyAll(true),
-      thumbColor: MaterialStateProperty.all(AppColors.mainColor), // Thumb color
-      trackColor: MaterialStateProperty.all(AppColors.black), // Track color
-      trackBorderColor: MaterialStateProperty.all(Colors.transparent), // Track border
-      radius: Radius.circular(8.r),thumbVisibility: WidgetStatePropertyAll(true),crossAxisMargin: -3,
-      thickness: MaterialStateProperty.all(8.w), // Thumb width
-     ),
-
-
-    // Dialog Theme
-    dialogTheme: DialogTheme(
-      backgroundColor: AppColors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(20.r)),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(AppColors.mainColor),
+          shape: WidgetStateProperty.all(RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22.r))),
+          textStyle: WidgetStateProperty.resolveWith(
+            (states) => TextStyle(
+              fontWeight: FontDetails.mediumFontWeight,
+              fontSize: FontDetails.fontSizeM,
+              color: AppColors.white,
+            ),
+          ),
+        ),
       ),
-    ),
-  );
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(Colors.transparent),
+          shape: WidgetStateProperty.all(RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22.r))),
+          textStyle: WidgetStateProperty.resolveWith(
+            (states) => TextStyle(
+              fontWeight: FontDetails.mediumFontWeight,
+              fontSize: FontDetails.fontSizeM,
+              color: AppColors.mainColor,
+            ),
+          ),
+        ),
+      ),
+      dialogTheme: DialogTheme(
+        backgroundColor: AppColors.white,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(20.r))),
+      ));
 }

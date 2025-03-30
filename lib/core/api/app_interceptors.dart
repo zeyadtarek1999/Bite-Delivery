@@ -1,9 +1,10 @@
-import 'dart:io';
+ import 'package:bakeDelivary/app.dart';
 import 'package:dio/dio.dart';
-import '../../injection_container.dart';
-import '../app_constants/local_cache_keys.dart';
-import '../helpers/shared_prefrences.dart';
-import '../network/netwok_info.dart';
+import 'package:bakeDelivary/injection_container.dart';
+import 'package:bakeDelivary/core/app_constants/local_cache_keys.dart';
+import 'package:bakeDelivary/core/helpers/shared_prefrences.dart';
+import 'package:bakeDelivary/core/network/netwok_info.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class AppInterceptors extends Interceptor {
   @override
@@ -13,6 +14,8 @@ class AppInterceptors extends Interceptor {
       if (token != null) {
         options.headers['Authorization'] = 'Bearer $token';
       }
+      options.headers['Content-Language'] = navigatorKey.currentContext!.locale.languageCode;
+
       super.onRequest(options, handler);
     } else {
       handler.next(options);

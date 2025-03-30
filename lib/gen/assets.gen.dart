@@ -7,245 +7,199 @@
 // ignore_for_file: type=lint
 // ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:vector_graphics/vector_graphics.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
 class $AssetsFontsGen {
   const $AssetsFontsGen();
 
-  /// File path: assets/fonts/Cairo-Black.ttf
-  String get cairoBlack => 'assets/fonts/Cairo-Black.ttf';
-
-  /// File path: assets/fonts/Cairo-Bold.ttf
-  String get cairoBold => 'assets/fonts/Cairo-Bold.ttf';
-
-  /// File path: assets/fonts/Cairo-ExtraBold.ttf
-  String get cairoExtraBold => 'assets/fonts/Cairo-ExtraBold.ttf';
-
-  /// File path: assets/fonts/Cairo-ExtraLight.ttf
-  String get cairoExtraLight => 'assets/fonts/Cairo-ExtraLight.ttf';
-
-  /// File path: assets/fonts/Cairo-Light.ttf
-  String get cairoLight => 'assets/fonts/Cairo-Light.ttf';
-
-  /// File path: assets/fonts/Cairo-Medium.ttf
-  String get cairoMedium => 'assets/fonts/Cairo-Medium.ttf';
-
-  /// File path: assets/fonts/Cairo-Regular.ttf
-  String get cairoRegular => 'assets/fonts/Cairo-Regular.ttf';
-
-  /// File path: assets/fonts/Cairo-SemiBold.ttf
-  String get cairoSemiBold => 'assets/fonts/Cairo-SemiBold.ttf';
+  /// File path: assets/fonts/Alexandria-VariableFont_wght.ttf
+  String get alexandriaVariableFontWght =>
+      'assets/fonts/Alexandria-VariableFont_wght.ttf';
 
   /// List of all assets
-  List<String> get values => [
-        cairoBlack,
-        cairoBold,
-        cairoExtraBold,
-        cairoExtraLight,
-        cairoLight,
-        cairoMedium,
-        cairoRegular,
-        cairoSemiBold
-      ];
+  List<String> get values => [alexandriaVariableFontWght];
 }
 
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/Saudi_Arabia_logo.png
-  AssetGenImage get saudiArabiaLogo =>
-      const AssetGenImage('assets/icons/Saudi_Arabia_logo.png');
+  /// File path: assets/icons/Orders.svg
+  SvgGenImage get orders => const SvgGenImage('assets/icons/Orders.svg');
 
-  /// File path: assets/icons/arrow_left.svg
-  SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow_left.svg');
+  /// File path: assets/icons/Orders_icon.svg
+  SvgGenImage get ordersIcon =>
+      const SvgGenImage('assets/icons/Orders_icon.svg');
 
-  /// File path: assets/icons/attachment.svg
-  SvgGenImage get attachment =>
-      const SvgGenImage('assets/icons/attachment.svg');
+  /// File path: assets/icons/add_location.svg
+  SvgGenImage get addLocation =>
+      const SvgGenImage('assets/icons/add_location.svg');
 
-  /// File path: assets/icons/back_arrow.svg
-  SvgGenImage get backArrow => const SvgGenImage('assets/icons/back_arrow.svg');
+  /// File path: assets/icons/arrow_down.svg
+  SvgGenImage get arrowDown => const SvgGenImage('assets/icons/arrow_down.svg');
 
-  /// File path: assets/icons/book.svg
-  SvgGenImage get book => const SvgGenImage('assets/icons/book.svg');
+  /// File path: assets/icons/arrow_front.svg
+  SvgGenImage get arrowFront =>
+      const SvgGenImage('assets/icons/arrow_front.svg');
 
-  /// File path: assets/icons/calender.svg
-  SvgGenImage get calender => const SvgGenImage('assets/icons/calender.svg');
+  /// File path: assets/icons/back_icon.svg
+  SvgGenImage get backIcon => const SvgGenImage('assets/icons/back_icon.svg');
 
-  /// File path: assets/icons/chat.svg
-  SvgGenImage get chat => const SvgGenImage('assets/icons/chat.svg');
+  /// File path: assets/icons/cart_icon.svg
+  SvgGenImage get cartIcon => const SvgGenImage('assets/icons/cart_icon.svg');
 
-  /// File path: assets/icons/chat2.svg
-  SvgGenImage get chat2 => const SvgGenImage('assets/icons/chat2.svg');
+  /// File path: assets/icons/check_mark.svg
+  SvgGenImage get checkMark => const SvgGenImage('assets/icons/check_mark.svg');
 
-  /// File path: assets/icons/chat_icon.svg
-  SvgGenImage get chatIcon => const SvgGenImage('assets/icons/chat_icon.svg');
+  /// File path: assets/icons/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/icons/clock.svg');
+
+  /// File path: assets/icons/close.svg
+  SvgGenImage get close => const SvgGenImage('assets/icons/close.svg');
 
   /// File path: assets/icons/delete.svg
   SvgGenImage get delete => const SvgGenImage('assets/icons/delete.svg');
 
-  /// File path: assets/icons/edit.svg
-  SvgGenImage get edit => const SvgGenImage('assets/icons/edit.svg');
+  /// File path: assets/icons/delivary.svg
+  SvgGenImage get delivary => const SvgGenImage('assets/icons/delivary.svg');
+
+  /// File path: assets/icons/divider_vertical.svg
+  SvgGenImage get dividerVertical =>
+      const SvgGenImage('assets/icons/divider_vertical.svg');
+
+  /// File path: assets/icons/done.svg
+  SvgGenImage get done => const SvgGenImage('assets/icons/done.svg');
 
   /// File path: assets/icons/email.svg
   SvgGenImage get email => const SvgGenImage('assets/icons/email.svg');
 
-  /// File path: assets/icons/error.svg
-  SvgGenImage get error => const SvgGenImage('assets/icons/error.svg');
+  /// File path: assets/icons/error_alert.svg
+  SvgGenImage get errorAlert =>
+      const SvgGenImage('assets/icons/error_alert.svg');
 
-  /// File path: assets/icons/eye_outline.svg
-  SvgGenImage get eyeOutline =>
-      const SvgGenImage('assets/icons/eye_outline.svg');
-
-  /// File path: assets/icons/faq.svg
-  SvgGenImage get faq => const SvgGenImage('assets/icons/faq.svg');
-
-  /// File path: assets/icons/filter.svg
-  SvgGenImage get filter => const SvgGenImage('assets/icons/filter.svg');
-
-  /// File path: assets/icons/filter_icon.svg
-  SvgGenImage get filterIcon =>
-      const SvgGenImage('assets/icons/filter_icon.svg');
-
-  /// File path: assets/icons/home.svg
-  SvgGenImage get home => const SvgGenImage('assets/icons/home.svg');
-
-  /// File path: assets/icons/idea.svg
-  SvgGenImage get idea => const SvgGenImage('assets/icons/idea.svg');
-
-  /// File path: assets/icons/language.svg
-  SvgGenImage get language => const SvgGenImage('assets/icons/language.svg');
+  /// File path: assets/icons/home_icon2.svg
+  SvgGenImage get homeIcon2 => const SvgGenImage('assets/icons/home_icon2.svg');
 
   /// File path: assets/icons/location.svg
   SvgGenImage get location => const SvgGenImage('assets/icons/location.svg');
 
-  /// File path: assets/icons/lock.svg
-  SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
+  /// File path: assets/icons/location_outline.svg
+  SvgGenImage get locationOutline =>
+      const SvgGenImage('assets/icons/location_outline.svg');
 
-  /// File path: assets/icons/logo.png
-  AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
+  /// File path: assets/icons/logout_icon.svg
+  SvgGenImage get logoutIcon =>
+      const SvgGenImage('assets/icons/logout_icon.svg');
 
-  /// File path: assets/icons/map.svg
-  SvgGenImage get map => const SvgGenImage('assets/icons/map.svg');
+  /// File path: assets/icons/my_order.svg
+  SvgGenImage get myOrder => const SvgGenImage('assets/icons/my_order.svg');
 
-  /// File path: assets/icons/money_icon.svg
-  SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
+  /// File path: assets/icons/my_orders_icon.svg
+  SvgGenImage get myOrdersIcon =>
+      const SvgGenImage('assets/icons/my_orders_icon.svg');
 
-  /// File path: assets/icons/note.svg
-  SvgGenImage get note => const SvgGenImage('assets/icons/note.svg');
+  /// File path: assets/icons/order_icon.svg
+  SvgGenImage get orderIcon => const SvgGenImage('assets/icons/order_icon.svg');
 
-  /// File path: assets/icons/notification.svg
-  SvgGenImage get notification =>
-      const SvgGenImage('assets/icons/notification.svg');
+  /// File path: assets/icons/order_not_progress.svg
+  SvgGenImage get orderNotProgress =>
+      const SvgGenImage('assets/icons/order_not_progress.svg');
 
-  /// File path: assets/icons/offer.svg
-  SvgGenImage get offer => const SvgGenImage('assets/icons/offer.svg');
+  /// File path: assets/icons/phone_icon.svg
+  SvgGenImage get phoneIcon => const SvgGenImage('assets/icons/phone_icon.svg');
 
-  /// File path: assets/icons/offer_icon.svg
-  SvgGenImage get offerIcon => const SvgGenImage('assets/icons/offer_icon.svg');
+  /// File path: assets/icons/profile_icon.svg
+  SvgGenImage get profileIcon =>
+      const SvgGenImage('assets/icons/profile_icon.svg');
 
-  /// File path: assets/icons/people.svg
-  SvgGenImage get people => const SvgGenImage('assets/icons/people.svg');
-
-  /// File path: assets/icons/phone.svg
-  SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
-
-  /// File path: assets/icons/profile.svg
-  SvgGenImage get profile => const SvgGenImage('assets/icons/profile.svg');
-
-  /// File path: assets/icons/search.svg
-  SvgGenImage get search => const SvgGenImage('assets/icons/search.svg');
-
-  /// File path: assets/icons/support.svg
-  SvgGenImage get support => const SvgGenImage('assets/icons/support.svg');
-
-  /// File path: assets/icons/warn.svg
-  SvgGenImage get warn => const SvgGenImage('assets/icons/warn.svg');
+  /// File path: assets/icons/success_alert.svg
+  SvgGenImage get successAlert =>
+      const SvgGenImage('assets/icons/success_alert.svg');
 
   /// List of all assets
-  List<dynamic> get values => [
-        saudiArabiaLogo,
-        arrowLeft,
-        attachment,
-        backArrow,
-        book,
-        calender,
-        chat,
-        chat2,
-        chatIcon,
+  List<SvgGenImage> get values => [
+        orders,
+        ordersIcon,
+        addLocation,
+        arrowDown,
+        arrowFront,
+        backIcon,
+        cartIcon,
+        checkMark,
+        clock,
+        close,
         delete,
-        edit,
+        delivary,
+        dividerVertical,
+        done,
         email,
-        error,
-        eyeOutline,
-        faq,
-        filter,
-        filterIcon,
-        home,
-        idea,
-        language,
+        errorAlert,
+        homeIcon2,
         location,
-        lock,
-        logo,
-        map,
-        moneyIcon,
-        note,
-        notification,
-        offer,
-        offerIcon,
-        people,
-        phone,
-        profile,
-        search,
-        support,
-        warn
+        locationOutline,
+        logoutIcon,
+        myOrder,
+        myOrdersIcon,
+        orderIcon,
+        orderNotProgress,
+        phoneIcon,
+        profileIcon,
+        successAlert
       ];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/empty_image.svg
-  SvgGenImage get emptyImage =>
-      const SvgGenImage('assets/images/empty_image.svg');
+  /// File path: assets/images/defualt_profile.png
+  AssetGenImage get defualtProfile =>
+      const AssetGenImage('assets/images/defualt_profile.png');
 
-  /// File path: assets/images/firstimageonboard.svg
-  SvgGenImage get firstimageonboard =>
-      const SvgGenImage('assets/images/firstimageonboard.svg');
+  /// File path: assets/images/delivary_man.png
+  AssetGenImage get delivaryMan =>
+      const AssetGenImage('assets/images/delivary_man.png');
 
-  /// File path: assets/images/firstimageonboard1.png
-  AssetGenImage get firstimageonboard1 =>
-      const AssetGenImage('assets/images/firstimageonboard1.png');
+  /// File path: assets/images/empty_cart.png
+  AssetGenImage get emptyCart =>
+      const AssetGenImage('assets/images/empty_cart.png');
 
-  /// File path: assets/images/no_internet.png
-  AssetGenImage get noInternet =>
-      const AssetGenImage('assets/images/no_internet.png');
+  /// File path: assets/images/empty_order.png
+  AssetGenImage get emptyOrder =>
+      const AssetGenImage('assets/images/empty_order.png');
 
-  /// File path: assets/images/onboard1.svg
-  SvgGenImage get onboard1 => const SvgGenImage('assets/images/onboard1.svg');
+  /// File path: assets/images/on_boarding.svg
+  SvgGenImage get onBoarding =>
+      const SvgGenImage('assets/images/on_boarding.svg');
 
-  /// File path: assets/images/onboard2.svg
-  SvgGenImage get onboard2 => const SvgGenImage('assets/images/onboard2.svg');
+  /// File path: assets/images/onboarding.jpg
+  AssetGenImage get onboarding =>
+      const AssetGenImage('assets/images/onboarding.jpg');
 
-  /// File path: assets/images/onboard3.svg
-  SvgGenImage get onboard3 => const SvgGenImage('assets/images/onboard3.svg');
+  /// File path: assets/images/order_icon.png
+  AssetGenImage get orderIcon =>
+      const AssetGenImage('assets/images/order_icon.png');
 
-  /// File path: assets/images/success.svg
-  SvgGenImage get success => const SvgGenImage('assets/images/success.svg');
+  /// File path: assets/images/profile_back_ground.png
+  AssetGenImage get profileBackGround =>
+      const AssetGenImage('assets/images/profile_back_ground.png');
+
+  /// File path: assets/images/time_res.png
+  AssetGenImage get timeRes =>
+      const AssetGenImage('assets/images/time_res.png');
 
   /// List of all assets
   List<dynamic> get values => [
-        emptyImage,
-        firstimageonboard,
-        firstimageonboard1,
-        noInternet,
-        onboard1,
-        onboard2,
-        onboard3,
-        success
+        defualtProfile,
+        delivaryMan,
+        emptyCart,
+        emptyOrder,
+        onBoarding,
+        onboarding,
+        orderIcon,
+        profileBackGround,
+        timeRes
       ];
 }
 
@@ -263,7 +217,7 @@ class $AssetsLanguagesGen {
 }
 
 class Assets {
-  Assets._();
+  const Assets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
@@ -272,11 +226,16 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(this._assetName, {this.size = null});
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+  });
 
   final String _assetName;
 
   final Size? size;
+  final Set<String> flavors;
 
   Image image({
     Key? key,
@@ -296,10 +255,10 @@ class AssetGenImage {
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Rect? centerSlice,
     bool matchTextDirection = false,
-    bool gaplessPlayback = false,
+    bool gaplessPlayback = true,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.low,
+    FilterQuality filterQuality = FilterQuality.medium,
     int? cacheWidth,
     int? cacheHeight,
   }) {
@@ -350,20 +309,22 @@ class AssetGenImage {
 class SvgGenImage {
   const SvgGenImage(
     this._assetName, {
-    this.size = null,
+    this.size,
+    this.flavors = const {},
   }) : _isVecFormat = false;
 
   const SvgGenImage.vec(
     this._assetName, {
-    this.size = null,
+    this.size,
+    this.flavors = const {},
   }) : _isVecFormat = true;
 
   final String _assetName;
-
   final Size? size;
+  final Set<String> flavors;
   final bool _isVecFormat;
 
-  SvgPicture svg({
+  _svg.SvgPicture svg({
     Key? key,
     bool matchTextDirection = false,
     AssetBundle? bundle,
@@ -376,19 +337,30 @@ class SvgGenImage {
     WidgetBuilder? placeholderBuilder,
     String? semanticsLabel,
     bool excludeFromSemantics = false,
-    SvgTheme? theme,
+    _svg.SvgTheme? theme,
     ColorFilter? colorFilter,
     Clip clipBehavior = Clip.hardEdge,
     @deprecated Color? color,
     @deprecated BlendMode colorBlendMode = BlendMode.srcIn,
     @deprecated bool cacheColorFilter = false,
   }) {
-    return SvgPicture(
-      _isVecFormat
-          ? AssetBytesLoader(_assetName,
-              assetBundle: bundle, packageName: package)
-          : SvgAssetLoader(_assetName,
-              assetBundle: bundle, packageName: package),
+    final _svg.BytesLoader loader;
+    if (_isVecFormat) {
+      loader = _vg.AssetBytesLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+      );
+    } else {
+      loader = _svg.SvgAssetLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+        theme: theme,
+      );
+    }
+    return _svg.SvgPicture(
+      loader,
       key: key,
       matchTextDirection: matchTextDirection,
       width: width,
@@ -399,7 +371,6 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      theme: theme,
       colorFilter: colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,

@@ -10,6 +10,6 @@
 class FontFamily {
   FontFamily._();
 
-  /// Font family: Cairo
-  static const String cairo = 'Cairo';
+  /// Font family: Alexandria
+  static const String alexandria = 'Alexandria';
 }

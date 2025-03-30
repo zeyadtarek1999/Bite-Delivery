@@ -1,9 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shimmer/shimmer.dart';
 import '../core/utils/app_colors.dart';
-import '../gen/assets.gen.dart';
 
 class CachedNetworkImageWidget extends StatelessWidget {
   const CachedNetworkImageWidget({
@@ -12,61 +10,61 @@ class CachedNetworkImageWidget extends StatelessWidget {
     this.height,
     this.width,
     required this.radius,
-    this.fit = BoxFit.cover,    });
+  });
 
-  final String url;
+  final String? url;
   final double? height;
   final double? width;
   final double radius;
-  final BoxFit fit;
+
   @override
   Widget build(BuildContext context) {
-    return url.isNotEmpty
+    return url != null
         ? CachedNetworkImage(
-      imageUrl: url,
+      imageUrl: url!,
       height: height,
       width: width,
       alignment: Alignment.center,
       imageBuilder: (context, imageProvider) {
         return Container(
           decoration: BoxDecoration(
-            image: DecorationImage(image: imageProvider, fit: fit),
-            borderRadius: BorderRadius.all(Radius.circular(radius.r)),
+            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+             borderRadius: BorderRadius.all(Radius.circular(radius.r)),
           ),
         );
       },
-      placeholder: (context, url) {
-        return Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.grey.shade100,
-          child: Container(
-            height: height,
-            width: width,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              borderRadius: BorderRadius.all(Radius.circular(radius.r)),
-            ),
-          ),
-        );
-      },
-      errorWidget: (context, url, error) {
-        return Container(
-          height: height,
-          width: width,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(radius.r)),
-          ),
-          child: Assets.icons.error.svg(fit: BoxFit.scaleDown),
-        );
-      },
+      placeholder: (context, url) => Center(
+        child: CircularProgressIndicator.adaptive(
+          backgroundColor: AppColors.mainColor,
+        ),
+      ),
+      errorWidget: (context, url, error) => Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: Colors.grey[300],
+           borderRadius: BorderRadius.all(Radius.circular(radius.r)),
+        ),
+        child: Icon(
+          Icons.broken_image,
+          size: 40.w,
+          color: Colors.grey[600],
+        ),
+      ),
     )
         : Container(
       height: height,
       width: width,
       decoration: BoxDecoration(
+        color: Colors.grey[300],
+        border: Border.all(color: AppColors.mainColor),
         borderRadius: BorderRadius.all(Radius.circular(radius.r)),
       ),
-      child: Assets.icons.error.svg(fit: BoxFit.scaleDown),
+      child: Icon(
+        Icons.image,
+        size: 40.w,
+        color: Colors.grey[600],
+      ),
     );
   }
 }

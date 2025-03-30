@@ -1,4 +1,4 @@
-import '../entities/no_response_entity.dart';
+import 'package:bakeDelivary/core/api/entities/no_response_entity.dart';
 
 class NoResponseModel extends NoResponseEntity {
   NoResponseModel({required super.message});

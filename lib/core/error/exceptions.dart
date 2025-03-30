@@ -9,42 +9,52 @@ class ServerException implements Exception {
     String? errorMsg;
 
     switch (statusCode) {
-      //400
       case StatusCode.badRequest:
-        errorMsg = response['error']['errors'][0]['message'];
-        throw ServerException(errorMsg!);
-      //401
       case StatusCode.unauthorized:
-        errorMsg = response['error']['errors'][0]['message'] ?? 'You Are Not Allowed!';
-        throw ServerException(errorMsg!);
-      //403
       case StatusCode.forbidden:
-        errorMsg = response['error']['errors'][0]['message'] ?? 'Wrong Credentials!';
-        throw ServerException(errorMsg!);
-      //404
       case StatusCode.notFound:
-        errorMsg = response['error']['errors'][0]['message'] ?? 'Not found!';
-        throw ServerException(errorMsg!);
-      //409
       case StatusCode.conflict:
-        errorMsg = response['error']['errors'][0]['message'];
-        throw ServerException(errorMsg!);
-      //422
+        errorMsg = _extractFirstMessage(response) ?? 'Unexpected Error';
+        break;
+
       case StatusCode.unProcessableEntity:
-        var message = response['error']['errors'][0]['message'];
-        if (message is Map) {
-          errorMsg = message.values.toList().toString();
+        final errors = response['data'];
+
+        if (errors is Map<String, dynamic> && errors['errors'] != null) {
+          final errorFields = errors['errors'];
+          if (errorFields is Map<String, dynamic>) {
+            final allMessages = errorFields.values
+                .expand((e) => e is List ? e : [e])
+                .cast<String>()
+                .toList();
+            errorMsg = allMessages.join("\n");
+          }
+        } else if (response['msg'] != null) {
+          errorMsg = response['msg'];
         } else {
-          // errorMsg = message;
-          errorMsg = message[0];
+          errorMsg = 'Validation Error';
         }
-        throw ServerException(errorMsg!);
-      //500
+        break;
+
       case StatusCode.internalServerError:
-        throw ServerException(errorMsg!);
+        errorMsg = 'Internal Server Error';
+        break;
 
       default:
-        throw const ServerException('Error, Try again!');
+        errorMsg = response['msg'] ?? 'Error, Try again!';
+        break;
+    }
+
+    return ServerException(errorMsg ?? 'Unknown error');
+  }
+
+  static String? _extractFirstMessage(Map<String, dynamic> response) {
+    try {
+      return response['error']?['errors']?[0]?['message'] ??
+          response['message'] ??
+          response['msg'];
+    } catch (_) {
+      return null;
     }
   }
 

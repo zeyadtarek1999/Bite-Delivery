@@ -1,26 +1,23 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static Color mainColor = const Color(0xff831AD3);
-  static Color bgColor = const Color(0xff231F20);
-  static Color secondColor = const Color(0xffA4A4A4);
-  static Color mainTextColor = const Color(0xff231F20);
-  static Color secTextColor = const Color(0xffD2D2D2);
-  static Color hintColor = const Color(0x966D6D6D);
-  static Color thirdColor = const Color(0xff777777);
-  static Color error = const Color(0xffcb0505);
-  static Color lineColor = const Color(0xff8E8E8E);
-  static Color thirdTextColor = const Color(0xffE8E8E8);
-  static Color forthTextColor = const Color(0xffBBBBBB);
-  static Color lightMainColor = const Color(0xffD6AEF5);
-
-///---------------------------------------------------------------
+  static Color mainColor = const Color(0xffF3BC28);
+  static Color secondColor = const Color(0xffBC8B09);
+  static Color mainTextColor = const Color(0xff010101);
+  static Color hintColor = const Color(0xff838282);
+  static Color error = const Color(0xffC72727);
+  static Color stroke = const Color(0xff838282);
+  static Color dividerColor = const Color(0xffFFF9E8);
+  static Color containerColor = const Color(0xffBC8B09);
 
   static Color red = const Color(0xffD42A0F);
   static Color green = const Color(0xff39A238);
   static Color white = const Color(0xffffffff);
   static Color black = const Color(0xff000000);
-  static Color brown = const Color(0xff333333);
-  static Color darkGrey = const Color(0xff4A4A4A);
-  static Color darkYellow = const Color(0xffDFB400);
+
+  static Color successGradientStart = const Color(0xFF6DD400);
+  static Color successGradientEnd = const Color(0xFF1D5E00);
+
+  static Color errorGradientStart = const Color(0xFFFF4B5C);
+  static Color errorGradientEnd = const Color(0xFFB11230);
 }

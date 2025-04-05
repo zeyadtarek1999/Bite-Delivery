@@ -1,6 +1,8 @@
+import 'package:bakeDelivary/config/routes/app_routes.dart';
 import 'package:bakeDelivary/core/utils/app_colors.dart';
 import 'package:bakeDelivary/features/home/presentation/widgets/order_cart_widget.dart';
 import 'package:bakeDelivary/features/home/presentation/widgets/user_info_contianer.dart';
+import 'package:bakeDelivary/gen/assets.gen.dart';
 import 'package:bakeDelivary/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -51,9 +53,10 @@ class _HomeScreenState extends State<HomeScreen> {
         }
         if (state is HomeError) {
           return Scaffold(
-            body: Center(child: Text('Error: ${state.message}')),
+            body: Center(child: Assets.images.emptyOrder.image()),
           );
         }
+
 
         // Get profile information
 
@@ -61,52 +64,55 @@ class _HomeScreenState extends State<HomeScreen> {
         final homeCubit = getIt<HomeCubit>();
         final orders = homeCubit.processingOrders; // Use the fetched orders
 
+
         return Scaffold(
           body: SafeArea(
             child: SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    // UserInfoContainer shows profile details
+                  crossAxisAlignment:   CrossAxisAlignment.start,
+                   children: <Widget>[
                     BlocBuilder<ProfileCubit, ProfileState>(
                       builder: (context, state) {
                         final profile = getIt<ProfileCubit>().profileData;
-                        return  state is ProfileLoading ?  CircularProgressIndicator(color: AppColors.mainColor,): UserInfoContainer(
+                        return state is ProfileLoading
+                            ? Center(child: CircularProgressIndicator(color: AppColors.mainColor))
+                            : UserInfoContainer(
                           userName: profile!.name,
                           branchInfo: "فرع المقاصف، حدائق حلوان",
-                          // Replace with actual branch info
                           onPressed: () {
                             getIt<ProfileCubit>().logout(context);
                           },
                         );
                       },
-                    ), // Show nothing if profile is null
+                    ),
                     SizedBox(height: 20.h),
 
-                    // Order List using ListView.builder
-                    ListView.separated(
-                      separatorBuilder: (context, index) =>
-                          SizedBox(height: 20.h),
-                      shrinkWrap: true,
-                      // Ensures the ListView uses only as much space as needed
-                      physics: NeverScrollableScrollPhysics(),
-                      // Prevents scrolling inside the list
-                      itemCount: orders.length,
-                      itemBuilder: (context, index) {
-                        final order = orders[index];
-                        return OrderCartWidget(
-                          text: '${LocaleKeys.order.tr()} ${order.id}',
-                          // Display localized order ID
-                          subText: formatDate(order.createdAt),
-                          // Display formatted createdAt date
-                          onPressed: () {
-                            print("Order ${order.id} details");
-                          },
-                        );
-                      },
-                    ),
+                     if (orders.isEmpty)
+                      Center(child: Assets.images.emptyOrder.image())
+                    else
+                      ListView.separated(
+                        separatorBuilder: (context, index) => SizedBox(height: 20.h),
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: orders.length,
+                        itemBuilder: (context, index) {
+                          final order = orders[index];
+                          return OrderCartWidget(
+                            text: '${LocaleKeys.order.tr()} ${order.id}',
+                            subText: formatDate(order.createdAt),
+                            onPressed: () {
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.orderDetailsDelivary,
+                                arguments: order.id,
+                              );
+                              print("Order ${order.id} details");
+                            },
+                          );
+                        },
+                      ),
                   ],
                 ),
               ),

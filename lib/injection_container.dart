@@ -1,4 +1,7 @@
 import 'package:bakeDelivary/features/home/domain/use_cases/fetch_processing_orders_uc.dart';
+import 'package:bakeDelivary/features/home/domain/use_cases/update_order_status_uc.dart';
+import 'package:bakeDelivary/features/my_orders/domain/use_cases/complete_order_uc.dart';
+import 'package:bakeDelivary/features/my_orders/domain/use_cases/fetch_my_order_delivery_uc.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:bakeDelivary/core/helpers/cart_sql.dart';
@@ -94,10 +97,10 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<ForgetPassCubit>(() => ForgetPassCubit(forgetPasswordUseCase: getIt() ,verifyForgetPasswordUseCase: getIt() ,resetPasswordUseCase: getIt() ));
   getIt.registerFactory<OtpCubit>(() => OtpCubit( ));
   getIt.registerFactory<HomeLayoutCubit>(() => HomeLayoutCubit( ));
-  getIt.registerLazySingleton<HomeCubit>(() => HomeCubit(getUserAddressesUseCase: getIt(),getProductsUseCase: getIt(),getSettingsUseCase: getIt(),fetchProcessingOrdersUseCase: getIt ()));
+  getIt.registerLazySingleton<HomeCubit>(() => HomeCubit(updateOrderStatusUseCase: getIt(),getUserAddressesUseCase: getIt(),getProductsUseCase: getIt(),getSettingsUseCase: getIt(),fetchProcessingOrdersUseCase: getIt ()));
   getIt.registerLazySingleton<CartCubit>(() => CartCubit( makeOrderUseCase: getIt(), cartDb: getIt()));
   getIt.registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit( ));
-  getIt.registerFactory<MyOrdersCubit>(() => MyOrdersCubit( fetchOrdersUseCase: getIt()));
+  getIt.registerFactory<MyOrdersCubit>(() => MyOrdersCubit( completeOrderUseCase: getIt(),fetchMyDeliveryOrdersUseCase: getIt(),fetchOrdersUseCase: getIt()));
   getIt.registerLazySingleton<ProfileCubit>(() => ProfileCubit( getTermsAndConditionsUseCase: getIt(),changePasswordUseCase: getIt(),logOutUseCase: getIt(),getProfileUseCase: getIt(),updateProfileUseCase: getIt()));
   getIt.registerLazySingleton<AddressesCubit>(() => AddressesCubit(deleteAddressUseCase: getIt(),
     getUserAddressesUseCase: getIt(),updateAddressUseCase: getIt(),
@@ -149,6 +152,9 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<ChangePasswordUseCase>(() => ChangePasswordUseCase(repository: getIt()));
   getIt.registerLazySingleton<GetTermsAndConditionsUseCase>(() => GetTermsAndConditionsUseCase(repository: getIt()));
   getIt.registerLazySingleton<FetchProcessingOrdersUseCase>(() => FetchProcessingOrdersUseCase(  getIt()));
+  getIt.registerLazySingleton<UpdateOrderStatusUseCase>(() => UpdateOrderStatusUseCase( productsRepository:   getIt()));
+  getIt.registerLazySingleton<FetchMyDeliveryOrdersUseCase>(() => FetchMyDeliveryOrdersUseCase( repository:   getIt()));
+  getIt.registerLazySingleton<CompleteOrderUseCase>(() => CompleteOrderUseCase( repository:   getIt()));
 
   /// Repository
   getIt.registerLazySingleton<FirstFeatureRepository>(() =>

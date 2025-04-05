@@ -92,4 +92,9 @@ class EndPoints {
   static String processingOrder = 'delivery/orders/available';
 
 
+///delivery my orders
+
+  static String deliveryMyOrder = 'delivery/orders';
+
+
 }

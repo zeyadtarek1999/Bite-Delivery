@@ -6,71 +6,38 @@ import 'package:bakeDelivary/gen/assets.gen.dart';
 import 'package:bakeDelivary/generated/locale_keys.g.dart';
 import 'package:bakeDelivary/shared_widgets/cached_network_image_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import '../../../home/domain/entities/process_order_entity.dart';
 import '../manager/order_details_cubit.dart';
 import 'package:bakeDelivary/features/cart/domain/entities/order_entity.dart';
-
 import 'package:intl/intl.dart';
 
 class OrdersPlacedSection extends StatelessWidget {
-  final OrderEntity orderDetails; // Receiving orderDetails from parent
+  final ProcessOrderEntity orderDetails;
 
   const OrdersPlacedSection({required this.orderDetails});
 
   @override
   Widget build(BuildContext context) {
-    // Get the current date and time
-    String formattedTime = DateFormat('h:mm a').format(DateTime.now()); // Get current time in "09:41 م" format
+    String formattedTime = DateFormat('h:mm a').format(DateTime.now());
 
     return Container(
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(15.r),
+        border: Border.all(
+          color: AppColors.stroke, // Border color
+          width: 1 , // Border width
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Display order timestamp
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Assets.icons.clock.svg(width: 20.w, height: 20.h),
-              SizedBox(width: 8.w),
-              Text(
-                  LocaleKeys.today.tr(),                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey,
-                  fontSize: 14.sp,
-                ),
-              ),
-              SizedBox(width: 8.w),
-              Assets.icons.dividerVertical.svg(),
-              SizedBox(width: 8.w),
-              Text(
-                formattedTime, // Dynamic time
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey,
-                  fontSize: 14.sp,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-
           // ListView for displaying products in the order
           ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
-            itemCount: orderDetails.products.length, // Accessing the products from the order details
+            itemCount: orderDetails.products.length,
             itemBuilder: (context, index) {
               final order = orderDetails.products[index];
 
@@ -81,7 +48,7 @@ class OrdersPlacedSection extends StatelessWidget {
                     child: Row(
                       children: [
                         CachedNetworkImageWidget(
-                          url: order.image, // Product image URL
+                          url: order.image,
                           height: 39.w,
                           width: 59.w,
                           radius: 8.w,
@@ -93,31 +60,29 @@ class OrdersPlacedSection extends StatelessWidget {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // Use Flexible to handle the product name overflow
                               Flexible(
                                 flex: 3,
                                 child: Text(
-                                  order.name, // Product name
+                                  order.name,
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppColors.mainTextColor,
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14.sp,
                                   ),
-                                  overflow: TextOverflow.ellipsis, // Add this to handle overflow
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               SizedBox(width: 8.w),
-                              // Use Flexible to handle the quantity overflow
                               Flexible(
                                 flex: 1,
                                 child: Text(
-                                  'x ${order.quantity}', // Quantity of the product
+                                  'x ${order.quantity}',
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppColors.mainTextColor,
                                     fontWeight: FontWeight.w300,
                                     fontSize: 14.sp,
                                   ),
-                                  overflow: TextOverflow.ellipsis, // Add this to handle overflow
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],
@@ -126,7 +91,7 @@ class OrdersPlacedSection extends StatelessWidget {
 
                         // Display product price
                         Text(
-                          '${order.price} ج.م', // Product price
+                          '${order.price} ${LocaleKeys.minimumOrderCurrency.tr()}',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AppColors.mainTextColor,
                             fontWeight: FontWeight.w300,
@@ -136,14 +101,13 @@ class OrdersPlacedSection extends StatelessWidget {
                       ],
                     ),
                   ),
-
-                  // Divider between products
+                  // Full-width Divider between products
                   if (index != orderDetails.products.length - 1)
                     Divider(
-                      color: AppColors.dividerColor,
+                      color: AppColors.stroke, 
                       thickness: 1,
-                      indent: 16.w,
-                      endIndent: 16.w,
+                      indent: 0, // Full width
+                      endIndent: 0, // Full width
                     ),
                 ],
               );

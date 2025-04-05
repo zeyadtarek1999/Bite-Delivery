@@ -157,6 +157,12 @@ abstract class  LocaleKeys {
   static const signInTitle = 'signInTitle';
   static const branchManager = 'branchManager';
   static const delivery = 'delivery';
+  static const start_delivery = 'start_delivery';
+  static const delivered = 'delivered';
+  static const orderCompletedSuccessfully = 'orderCompletedSuccessfully';
+  static const orderStartedShipping = 'orderStartedShipping';
+  static const mapLocation = 'mapLocation';
+  static const deliveryLocation = 'deliveryLocation';
   static const passwordLengthError = 'passwordLengthError';
   static const missingFields = 'missingFields';
   static const details = 'details';

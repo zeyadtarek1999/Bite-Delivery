@@ -158,7 +158,12 @@
   "passwordNotEdited": "You haven't edited the password fields.",
   "details": "Details",
   "order": "Order #",
-
+  "start_delivery": "Start Delivery",
+  "delivered": "Delivered",
+  "orderCompletedSuccessfully": "Order completed successfully",
+  "orderStartedShipping": "The order has started shipping",
+  "mapLocation": "Location on the Map",
+  "deliveryLocation": "Delivery Location",
   "missingFields": "Please fill in all required fields",
   "stepInProgress": "In Progress",
   "deliveryNotAssignedYet": "Delivery not assigned yet",

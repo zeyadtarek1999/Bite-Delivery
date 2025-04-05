@@ -21,3 +21,4 @@ class HomeError extends HomeState {
 
 class HomeProductUpdated extends HomeState {}
 class HomeTimeChecked extends HomeState {}
+class OrderStatusUpdated extends HomeState {}

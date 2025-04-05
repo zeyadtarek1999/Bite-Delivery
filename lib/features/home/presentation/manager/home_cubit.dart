@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:bakeDelivary/core/enum/alert_enum.dart';
 import 'package:bakeDelivary/features/home/domain/use_cases/fetch_processing_orders_uc.dart';
+import 'package:bakeDelivary/features/home/domain/use_cases/update_order_status_uc.dart';
 import 'package:bakeDelivary/features/on_boarding/presentation/pages/on_boarding_screen.dart';
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -18,12 +19,14 @@ import 'package:bakeDelivary/features/home/presentation/widgets/time_restriction
 import 'package:bakeDelivary/features/on_boarding/domain/entities/setting_entity.dart';
 import 'package:bakeDelivary/injection_container.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/app_constants/local_cache_keys.dart';
 import '../../../../core/services/alert_service.dart';
 import '../../../../generated/locale_keys.g.dart';
 import '../../../addresses/domain/entities/user_address_entity.dart';
+import '../../../home_layout/presentation/pages/home_layout.dart';
 import '../../../on_boarding/domain/use_cases/get_setting_data_uc.dart';
 import '../../domain/entities/process_order_entity.dart';
 
@@ -33,12 +36,14 @@ class HomeCubit extends Cubit<HomeState> {
   final GetProductsUseCase getProductsUseCase;
   final GetUserAddressesUseCase getUserAddressesUseCase;
   final GetSettingsUseCase getSettingsUseCase;
-  final FetchProcessingOrdersUseCase fetchProcessingOrdersUseCase; // Inject the use case
+  final FetchProcessingOrdersUseCase fetchProcessingOrdersUseCase;
+  final UpdateOrderStatusUseCase updateOrderStatusUseCase;
 
   HomeCubit({
     required this.getProductsUseCase,
     required this.getUserAddressesUseCase,
     required this.getSettingsUseCase,
+    required this.updateOrderStatusUseCase,
     required this.fetchProcessingOrdersUseCase,
   }) : super(HomeInitial());
 
@@ -303,4 +308,32 @@ class HomeCubit extends Cubit<HomeState> {
       emit(HomeError('Failed to fetch processing orders: $e'));
     }
   }
+
+  Future<void> updateOrderStatusToShipped(int orderId, BuildContext context) async {
+    emit(HomeLoading());
+
+    try {
+      await updateOrderStatusUseCase.execute(orderId);
+
+      Fluttertoast.showToast(
+        msg: LocaleKeys.orderStartedShipping.tr(),
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.green,
+        textColor: Colors.white,
+        fontSize: 14.0,
+      );
+
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) =>   HomeLayout()),
+            (route) => false,
+      );
+
+      emit(OrderStatusUpdated());
+    } catch (e) {
+      emit(HomeError('$e'));
+    }
+  }
+
+
 }

@@ -38,4 +38,13 @@ class ProductsRepositoryImpl implements ProductsRepository {
       rethrow;
     }
   }
+  @override
+  Future<void> updateOrderStatusToShipped(int orderId) async {
+    try {
+       await remoteDataSource.updateOrderStatusToShipped(orderId);
+    } catch (e, stack) {
+      log('[Repository Error] Failed to update order status: $e\n$stack');
+      rethrow;
+    }
+  }
 }

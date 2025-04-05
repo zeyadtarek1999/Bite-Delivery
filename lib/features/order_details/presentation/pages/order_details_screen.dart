@@ -47,12 +47,15 @@ class OrderDetailsScreen extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             AddressAndDeliveryDetails(
+              lat: double.parse(orderDetails.address.lat),
+              lng: double.parse(orderDetails.address.long),
               address: fullAddress,
               phoneNumber: orderDetails.client.phone,
               deliveryDetails: '',
             ),
+
             SizedBox(height: 16.h),
-            OrdersPlacedSection(orderDetails: orderDetails),
+            // OrdersPlacedSection(orderDetails: orderDetails),
             SizedBox(height: 20.h),
             OrderDetailsSummary(
               productCost: orderDetails.subtotal,

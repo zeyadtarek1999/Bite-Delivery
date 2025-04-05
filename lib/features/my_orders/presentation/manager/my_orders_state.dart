@@ -19,3 +19,25 @@ class MyOrdersError extends MyOrdersState {
 
   MyOrdersError({required this.error});
 }
+class DeliveryOrdersLoading extends MyOrdersState {}
+
+class DeliveryOrdersLoaded extends MyOrdersState {
+  final List<OrderEntityDelivery> orders;
+
+  DeliveryOrdersLoaded(this.orders);
+}
+
+class DeliveryOrdersError extends MyOrdersState {
+  final String error;
+
+  DeliveryOrdersError(this.error);
+}
+class CompleteOrderLoading extends MyOrdersState {}
+
+class CompleteOrderSuccess extends MyOrdersState {}
+
+class CompleteOrderError extends MyOrdersState {
+  final String error;
+
+  CompleteOrderError(this.error);
+}

@@ -7,7 +7,9 @@ import 'package:bakeDelivary/features/auth/register/presentation/pages/register_
 import 'package:bakeDelivary/features/auth/sign_in/presentation/pages/sign_in_choose_type.dart';
 import 'package:bakeDelivary/features/auth/sign_in/presentation/pages/sign_in_screen.dart';
 import 'package:bakeDelivary/features/cart/presentation/pages/cart_screen.dart';
+import 'package:bakeDelivary/features/home/presentation/pages/order_details_delivary.dart';
 import 'package:bakeDelivary/features/home_layout/presentation/pages/home_layout.dart';
+import 'package:bakeDelivary/features/my_orders/presentation/pages/my_order_details_screen.dart';
 import 'package:bakeDelivary/features/my_orders/presentation/pages/my_order_screen.dart';
 import 'package:bakeDelivary/features/on_boarding/presentation/pages/on_boarding_screen.dart';
 
@@ -33,6 +35,8 @@ class AppRoutes {
   static String editProfileScreen = 'editProfileScreen';
   static String termsAndConditionsScreen = 'termsAndConditionsScreen';
   static String signInTypeScreen = 'signInTypeScreen';
+  static String orderDetailsDelivary = 'orderDetailsDelivary';
+  static String myOrderDetailsDeliveryScreen = 'myOrderDetailsDeliveryScreen';
 
   static get routes {
     return {
@@ -52,6 +56,8 @@ class AppRoutes {
       AppRoutes.editProfileScreen: (context) =>   EditProfileScreen(),
       AppRoutes.termsAndConditionsScreen: (context) =>   TermsAndConditionsScreen(),
       AppRoutes.signInTypeScreen: (context) =>   SignInTypeScreen(),
+      AppRoutes.orderDetailsDelivary: (context) =>   OrderDetailsDelivary(),
+      AppRoutes.myOrderDetailsDeliveryScreen: (context) =>   MyOrderDetailsDeliveryScreen(),
     };
   }
 }

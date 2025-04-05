@@ -11,6 +11,7 @@ import 'package:bakeDelivary/core/observers/bloc_observer.dart';
 import 'package:bakeDelivary/features/home/presentation/manager/home_cubit.dart';
 import 'package:bakeDelivary/features/addresses/presentation/manager/addresses_cubit.dart';
 import 'app.dart';
+import 'features/my_orders/presentation/manager/my_orders_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,6 +50,8 @@ class MyAppWithProviders extends StatelessWidget {
         ),
         BlocProvider<ForgetPassCubit>(
           create: (BuildContext context) => getIt<ForgetPassCubit>(),
+        ), BlocProvider<MyOrdersCubit>(
+          create: (BuildContext context) => getIt<MyOrdersCubit>(),
         ),
       ],
       child: const MyApp(),

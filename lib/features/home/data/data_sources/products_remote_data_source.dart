@@ -8,6 +8,8 @@ import 'package:bakeDelivary/features/home/data/models/product_model.dart';
 abstract class ProductsRemoteDataSource {
   Future<List<CategoryWithProductsModel>> fetchAllProducts();
   Future<List<ProcessOrderModel>> fetchProcessingOrders();
+  Future<void> updateOrderStatusToShipped(int orderId);
+
 
 }
 
@@ -55,6 +57,19 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
       return ordersList;
     } catch (error, stackTrace) {
       log('[API Error] Failed to fetch processing orders: $error\n$stackTrace');
+      rethrow;
+    }
+  }
+  @override
+  Future<void> updateOrderStatusToShipped(int orderId) async {
+    try {
+      final response = await client.patch(
+        '${EndPoints.baseUrl}delivery/orders/$orderId/shipped',
+      );
+
+      log('[API Response] Order updated to shipped: $response');
+    } catch (error, stackTrace) {
+      log('[API Error] Failed to update order status: $error\n$stackTrace');
       rethrow;
     }
   }

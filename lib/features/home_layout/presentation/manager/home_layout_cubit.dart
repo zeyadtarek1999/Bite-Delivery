@@ -16,7 +16,7 @@ class HomeLayoutCubit extends Cubit<HomeLayoutState> {
 
   List<Widget> screens = [
     HomeScreen(),
-    CartScreen(),
+    MyOrdersScreen(),
 
 
   ];

@@ -9,6 +9,7 @@ class AppColors {
   static Color stroke = const Color(0xff838282);
   static Color dividerColor = const Color(0xffFFF9E8);
   static Color containerColor = const Color(0xffBC8B09);
+  static Color completeColor = const Color(0xff4DDA91);
 
   static Color red = const Color(0xffD42A0F);
   static Color green = const Color(0xff39A238);

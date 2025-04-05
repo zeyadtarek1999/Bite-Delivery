@@ -7,18 +7,23 @@ import 'package:bakeDelivary/core/utils/app_colors.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../generated/locale_keys.g.dart';
 import '../../../../injection_container.dart';
+import '../pages/show_in_map_screen.dart';
 
 class AddressAndDeliveryDetails extends StatelessWidget {
   final String address;
   final String? phoneNumber;
   final String ?deliveryDetails;
+  final double lat;
+  final double lng;
 
   const AddressAndDeliveryDetails({
-    Key? key,
+    super.key,
     required this.address,
-      this.phoneNumber,
-      this.deliveryDetails,
-  }) : super(key: key);
+    required this.lat,
+    required this.lng,
+    this.phoneNumber,
+    this.deliveryDetails,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +38,26 @@ class AddressAndDeliveryDetails extends StatelessWidget {
             Assets.icons.location.svg(),
             SizedBox(width: 8.w),
             Expanded(
-              child: Text(
-                address,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 14.sp,
-                  color: AppColors.mainTextColor,
+              child:GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => MapScreen(latitude: lat, longitude: lng),
+                    ),
+                  );
+                },
+                child: Text(
+                  address,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14.sp,
+                    color: AppColors.mainTextColor,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
+
             ),
           ],
         ),

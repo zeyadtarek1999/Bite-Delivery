@@ -5,9 +5,11 @@ import 'package:bakeDelivary/features/my_orders/data/models/my_order_delivery_mo
 import 'package:bakeDelivary/features/my_orders/data/models/orders_model.dart';
 import 'package:bakeDelivary/features/my_orders/domain/entities/orders_entity.dart';
 
+import '../../../home/data/models/all_product_model.dart';
+
 abstract class MyOrderRemoteDataSource {
   Future<OrdersWithPaginationModel> fetchOrders(int page, int limit);
-  Future<List<OrderModelDelivery>> fetchOrdersDelivery();
+  Future<List<OrderDetailsModel>> fetchOrdersDelivery();
   Future<void> completeOrder(int orderId);
 }
 
@@ -43,10 +45,13 @@ class MyOrderRemoteDataSourceImpl implements MyOrderRemoteDataSource {
   }
 
   @override
-  Future<List<OrderModelDelivery>> fetchOrdersDelivery() async {
+  Future<List<OrderDetailsModel>> fetchOrdersDelivery() async {
     try {
       final response = await client.get(
         '${EndPoints.baseUrl}${EndPoints.deliveryMyOrder}',
+        queryParameters: {
+          'status[]': ['completed'],
+        },
       );
 
       log('[API Response] Orders: $response');
@@ -54,8 +59,8 @@ class MyOrderRemoteDataSourceImpl implements MyOrderRemoteDataSource {
       if (response['data'] != null && response['data']['orders'] != null) {
         final orders = response['data']['orders'];
 
-        final List<OrderModelDelivery> orderModels = (orders as List)
-            .map((orderJson) => OrderModelDelivery.fromJson(orderJson))
+        final List<OrderDetailsModel> orderModels = (orders as List)
+            .map((orderJson) => OrderDetailsModel.fromJson(orderJson))
             .toList();
 
         return orderModels;

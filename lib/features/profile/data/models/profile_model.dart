@@ -6,25 +6,33 @@ class ProfileModel extends ProfileEntity {
     required String name,
     required String email,
     required String phone,
+    required String role,
+    int? branchId,
+    String? branchName,
   }) : super(
     id: id,
     name: name,
     email: email,
     phone: phone,
+    role: role,
+    branchId: branchId,
+    branchName: branchName,
   );
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
-    // Null check to ensure 'user' exists in the response
-    if (json['data'] != null && json['data']['user'] != null) {
-      return ProfileModel(
-        id: json['data']['user']['id'] ?? 0, // Default to 0 if null
-        name: json['data']['user']['name'] ?? '',
-        email: json['data']['user']['email'] ?? '',
-        phone: json['data']['user']['phone'] ?? '',
-      );
-    } else {
-      throw Exception("User data is missing or malformed in the response");
-    }
+    final user = json['data']['user'];
+    final branch = json['data']['branch'];
+    final role = json['data']['role'];
+
+    return ProfileModel(
+      id: user['id'] ?? 0,
+      name: user['name'] ?? '',
+      email: user['email'] ?? '',
+      phone: user['phone'] ?? '',
+      role: role ?? '',
+      branchId: branch?['id'],
+      branchName: branch?['name'],
+    );
   }
 
   ProfileEntity toEntity() {
@@ -33,6 +41,9 @@ class ProfileModel extends ProfileEntity {
       name: name,
       email: email,
       phone: phone,
+      role: role,
+      branchId: branchId,
+      branchName: branchName,
     );
   }
 }

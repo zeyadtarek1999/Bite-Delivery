@@ -170,6 +170,22 @@
   "passwordLengthError": "يجب أن تكون كلمة المرور على الأقل 8 أحرف.",
   "missingFields": "يرجى ملء جميع الحقول المطلوبة",
   "details": "التفاصيل",
-  "order": "الطلب رقم"
+  "order": "الطلب رقم",
+  "selectBranch": "اختر الفرع",
+  "trackDelivery": "تتبع التوصيل",
+
+  "failedToLoadMap": "فشل تحميل الخريطة، حاول مرة أخرى.",
+  "locationServiceDisabled": "خدمات الموقع معطلة. يرجى تفعيلها.",
+  "locationPermissionDenied": "تم رفض إذن الوصول للموقع.",
+  "locationPermissionPermanentlyDenied": "تم رفض إذن الموقع نهائيًا. يرجى تفعيله من الإعدادات.",
+  "end_delivery": "إنهاء التوصيل",
+  "open_map": "افتح الخريطة",
+  "orderLocation": "موقع الطلب",
+  "currentLocation": "الموقع الحالي",
+  "not_assigned_message": "هذا الطلب لم يتم تعيينه لمندوب التوصيل بعد.",
+  "order_processing_message": "جاري تجهيز الطلب وسيتم تعيين مندوب توصيل قريبًا.",
+
+  "delivery_in_progress_message": "مندوب التوصيل في طريقه الآن إلى موقع العميل. يُرجى متابعة التتبع للحصول على التحديثات اللحظية.",
+  "order_delivered_message": "تم توصيل الطلب بنجاح."
 
 }

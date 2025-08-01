@@ -13,6 +13,7 @@ class AddressAndDeliveryDetails extends StatelessWidget {
   final String address;
   final String? phoneNumber;
   final String ?deliveryDetails;
+  final int ?orderId;
   final double lat;
   final double lng;
 
@@ -21,6 +22,7 @@ class AddressAndDeliveryDetails extends StatelessWidget {
     required this.address,
     required this.lat,
     required this.lng,
+    required this.orderId,
     this.phoneNumber,
     this.deliveryDetails,
   });
@@ -43,7 +45,7 @@ class AddressAndDeliveryDetails extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => MapScreen(latitude: lat, longitude: lng),
+                      builder: (_) => MapScreen(latitude: lat,longitude:lng ,),
                     ),
                   );
                 },

@@ -1,37 +1,54 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
+
+import '../../domain/entities/delivery_location_entity.dart';
+import '../../domain/use_cases/get_delivery_tracking_use_case.dart';
+import '../../domain/use_cases/post_delivery_tracking_use_case.dart';
 
 part 'order_details_state.dart';
 
 class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit() : super(OrderDetailsInitial());
+  final GetDeliveryTrackingUseCase getDeliveryTrackingUseCase;
+  final PostDeliveryTrackingUseCase postDeliveryTrackingUseCase;
 
-  void loadOrderDetails() async {
+  OrderDetailsCubit({
+    required this.getDeliveryTrackingUseCase,
+    required this.postDeliveryTrackingUseCase,
+  }) : super(OrderDetailsInitial());
+
+  void loadOrderDetails(int orderId) async {
     try {
       emit(OrderDetailsLoading());
 
-      // Simulating data fetching from an API or local source
-      final orderDetails = OrderDetails(
-        orderId: "18546",
-        statuses: [
-          OrderStatus(status: "تم استلام الطلب", time: "9:41", date: "13/1/2025", isActive: true),
-          OrderStatus(status: "تم خروج الطلب", time: "10:00", date: "13/1/2025", isActive: false),
-          OrderStatus(status: "تم التوصيل", time: "11:00", date: "13/1/2025", isActive: false),
-        ],
-        customer: Customer(name: "محمد أشرف", phone: "01144012080", address: "15 شارع الفروس، كوتشين النيل، حدائق حلوان، القاهرة"),
-        products: [
-          Product(name: "شامي كبير 7×", quantity: 1, price: 10, imageUrl: "https://picsum.photos/200/300"),
-          Product(name: "بلدي وسط 13×", quantity: 3, price: 10, imageUrl: "https://picsum.photos/200/300"),
-          Product(name: "بلدي وسط 13×", quantity: 3, price: 10, imageUrl: "https://picsum.photos/200/300"),
-          Product(name: "بلدي وسط 13×", quantity: 3, price: 10, imageUrl: "https://picsum.photos/200/300"),
-        ],
-        productCost: 100.0,
-        deliveryCost: 10.0,
-      );
+      final deliveryLocation = await getDeliveryLocation(orderId);
 
-      emit(OrderDetailsLoaded(orderDetails: orderDetails));
+      emit(OrderDetailsLoaded(
+        deliveryLocation: deliveryLocation,
+      ));
     } catch (e) {
       emit(OrderDetailsError(error: e.toString()));
+    }
+  }
+
+  Future<DeliveryLocationEntity> getDeliveryLocation(int orderId) async {
+    return await getDeliveryTrackingUseCase(orderId);
+  }
+
+  Future<void> postDeliveryLocation({
+    required int orderId,
+    required String lat,
+    required String long,
+  }) async {
+    try {
+      await postDeliveryTrackingUseCase(
+        orderId: orderId,
+        lat: lat,
+        long: long,
+      );
+     } catch (e) {
+      log('[Cubit] Error posting location: $e');
     }
   }
 }

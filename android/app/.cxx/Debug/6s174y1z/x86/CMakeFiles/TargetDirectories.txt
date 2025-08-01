@@ -1,0 +1,2 @@
+/Users/zeyad/StudioProjects/bakeDelivary/android/app/.cxx/Debug/6s174y1z/x86/CMakeFiles/edit_cache.dir
+/Users/zeyad/StudioProjects/bakeDelivary/android/app/.cxx/Debug/6s174y1z/x86/CMakeFiles/rebuild_cache.dir

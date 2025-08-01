@@ -51,6 +51,7 @@ class OrderDetailsScreen extends StatelessWidget {
               lng: double.parse(orderDetails.address.long),
               address: fullAddress,
               phoneNumber: orderDetails.client.phone,
+              orderId: orderDetails.id,
               deliveryDetails: '',
             ),
 

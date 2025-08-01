@@ -62,15 +62,15 @@ class MyOrdersCubit extends Cubit<MyOrdersState> {
   }
   List<OrderEntityDelivery> deliveryOrders = [];
 
-  Future<void> loadDeliveryOrders() async {
-    emit(DeliveryOrdersLoading());
-    try {
-      deliveryOrders = await fetchMyDeliveryOrdersUseCase.execute();
-      emit(DeliveryOrdersLoaded(deliveryOrders));
-    } catch (e) {
-      emit(DeliveryOrdersError(e.toString()));
-    }
-  }
+  // Future<void> loadDeliveryOrders() async {
+  //   emit(DeliveryOrdersLoading());
+  //   try {
+  //     deliveryOrders = await fetchMyDeliveryOrdersUseCase.execute();
+  //     emit(DeliveryOrdersLoaded(deliveryOrders));
+  //   } catch (e) {
+  //     emit(DeliveryOrdersError(e.toString()));
+  //   }
+  // }
   Future<void> completeOrder(int orderId, BuildContext context) async {
     emit(CompleteOrderLoading());
     try {

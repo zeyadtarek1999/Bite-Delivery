@@ -12,6 +12,11 @@ class HomeLoaded extends HomeState {
 
  HomeLoaded(this.products);
 }
+class HomeOrdersLoaded extends HomeState {
+ final List<OrderDetailsEntity> orders;
+
+ HomeOrdersLoaded(this.orders);
+}
 
 class HomeError extends HomeState {
  final String message;
@@ -22,3 +27,8 @@ class HomeError extends HomeState {
 class HomeProductUpdated extends HomeState {}
 class HomeTimeChecked extends HomeState {}
 class OrderStatusUpdated extends HomeState {}
+class HomeBranchesLoaded extends HomeState {
+ final List<BranchOwnerEntity> branches;
+
+ HomeBranchesLoaded(this.branches);
+}

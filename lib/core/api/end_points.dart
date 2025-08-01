@@ -1,5 +1,5 @@
 class EndPoints {
-  static String baseUrl = 'https://beka.digitalchoice-eg.com/api/';
+  static String baseUrl = 'https://freshbakes.digitalchoice-eg.com/api/';
 
 
 
@@ -91,10 +91,29 @@ class EndPoints {
 
   static String processingOrder = 'delivery/orders/available';
 
+///All Owner Orders
+
+  static String ownerOrders = 'owner/orders';
+
+
+///Get  Owner Branches
+
+  static String ownerBranches = 'owner/branches';
+
+///Get Manager Orders
+
+  static String managerOrders = 'manager/orders';
+
 
 ///delivery my orders
 
   static String deliveryMyOrder = 'delivery/orders';
+
+/// Get Delivery tracking
+   static String deliveryTracking(int id) => 'delivery/tracking/$id';
+
+/// Post Delivery tracking
+   static String postDeliveryTracking(int id) => 'delivery/tracking';
 
 
 }

@@ -82,7 +82,15 @@ import 'core/network/netwok_info.dart';
 import 'core/services/alert_service.dart';
 import 'core/services/url_launcher_service.dart';
 import 'features/auth/sign_in/data/repositories/login_repository_imp.dart';
+import 'features/home/domain/use_cases/fetch_manager_orders_uc.dart';
+import 'features/home/domain/use_cases/fetch_owner_branches_uc.dart';
+import 'features/home/domain/use_cases/fetch_owner_orders_uc.dart';
 import 'features/on_boarding/presentation/manager/on_boarding_cubit.dart';
+import 'features/order_details/data/data_sources/order_details_remote_data_source.dart';
+import 'features/order_details/data/repositories/order_details_repository.dart';
+import 'features/order_details/domain/repositories/order_details_repository_imp.dart';
+import 'features/order_details/domain/use_cases/get_delivery_tracking_use_case.dart';
+import 'features/order_details/domain/use_cases/post_delivery_tracking_use_case.dart';
 
 final getIt = GetIt.instance;
 
@@ -97,9 +105,14 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<ForgetPassCubit>(() => ForgetPassCubit(forgetPasswordUseCase: getIt() ,verifyForgetPasswordUseCase: getIt() ,resetPasswordUseCase: getIt() ));
   getIt.registerFactory<OtpCubit>(() => OtpCubit( ));
   getIt.registerFactory<HomeLayoutCubit>(() => HomeLayoutCubit( ));
-  getIt.registerLazySingleton<HomeCubit>(() => HomeCubit(updateOrderStatusUseCase: getIt(),getUserAddressesUseCase: getIt(),getProductsUseCase: getIt(),getSettingsUseCase: getIt(),fetchProcessingOrdersUseCase: getIt ()));
+  getIt.registerLazySingleton<HomeCubit>(() => HomeCubit(updateOrderStatusUseCase: getIt(),getUserAddressesUseCase: getIt(),getProductsUseCase: getIt(),getSettingsUseCase: getIt(),fetchProcessingOrdersUseCase: getIt () ,fetchOwnerOrdersUseCase : getIt() ,fetchOwnerBranchesUseCase:getIt() ,fetchManagerOrdersUseCase: getIt(),fetchMyDeliveryOrdersUseCase: getIt()));
   getIt.registerLazySingleton<CartCubit>(() => CartCubit( makeOrderUseCase: getIt(), cartDb: getIt()));
-  getIt.registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit( ));
+  getIt.registerFactory<OrderDetailsCubit>(
+        () => OrderDetailsCubit(
+      getDeliveryTrackingUseCase: getIt(),
+      postDeliveryTrackingUseCase: getIt(),
+    ),
+  );
   getIt.registerFactory<MyOrdersCubit>(() => MyOrdersCubit( completeOrderUseCase: getIt(),fetchMyDeliveryOrdersUseCase: getIt(),fetchOrdersUseCase: getIt()));
   getIt.registerLazySingleton<ProfileCubit>(() => ProfileCubit( getTermsAndConditionsUseCase: getIt(),changePasswordUseCase: getIt(),logOutUseCase: getIt(),getProfileUseCase: getIt(),updateProfileUseCase: getIt()));
   getIt.registerLazySingleton<AddressesCubit>(() => AddressesCubit(deleteAddressUseCase: getIt(),
@@ -155,6 +168,16 @@ Future<void> getItInit() async {
   getIt.registerLazySingleton<UpdateOrderStatusUseCase>(() => UpdateOrderStatusUseCase( productsRepository:   getIt()));
   getIt.registerLazySingleton<FetchMyDeliveryOrdersUseCase>(() => FetchMyDeliveryOrdersUseCase( repository:   getIt()));
   getIt.registerLazySingleton<CompleteOrderUseCase>(() => CompleteOrderUseCase( repository:   getIt()));
+  getIt.registerLazySingleton<FetchOwnerOrdersUseCase>(() => FetchOwnerOrdersUseCase(   getIt()));
+  getIt.registerLazySingleton<FetchOwnerBranchesUseCase>(() => FetchOwnerBranchesUseCase(   getIt()));
+  getIt.registerLazySingleton<FetchManagerOrdersUseCase>(() => FetchManagerOrdersUseCase(   getIt()));
+  getIt.registerLazySingleton<GetDeliveryTrackingUseCase>(
+        () => GetDeliveryTrackingUseCase(repository: getIt()),
+  );
+
+  getIt.registerLazySingleton<PostDeliveryTrackingUseCase>(
+        () => PostDeliveryTrackingUseCase(repository: getIt()),
+  );
 
   /// Repository
   getIt.registerLazySingleton<FirstFeatureRepository>(() =>
@@ -186,6 +209,9 @@ Future<void> getItInit() async {
 
   getIt.registerLazySingleton<ForgetPasswordRepository>(() =>
       ForgetPasswordRepositoryImpl (remoteDataSource:    getIt()));
+  getIt.registerLazySingleton<OrderDetailsRepository>(
+        () => OrderDetailsRepositoryImpl(remoteDataSource: getIt()),
+  );
 
   /// Data Sources
   getIt.registerLazySingleton<FirstFeatureRemoteDataSource>(
@@ -217,6 +243,10 @@ Future<void> getItInit() async {
 
   getIt.registerLazySingleton<ForgetPasswordRemoteDataSource>(
       () => ForgetPasswordRemoteDataSourceImpl(client: getIt()));
+
+  getIt.registerLazySingleton<OrderDetailsRemoteDataSource>(
+        () => OrderDetailsRemoteDataSourceImpl(client: getIt()),
+  );
 
   /// Core
   getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(connectionChecker: getIt()));

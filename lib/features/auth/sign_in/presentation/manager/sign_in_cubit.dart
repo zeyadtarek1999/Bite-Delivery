@@ -62,12 +62,14 @@ class SignInCubit extends Cubit<SignInState> {
     } catch (e) {
       debugPrint('❌ Login Error: $e');
       emit(SignInError(e.toString()));
-      getIt<AlertService>().showAlert(
-        context: context,
-        title:   LocaleKeys.error.tr(),
-        subtitle: e.toString(),
-        status: AlertStatus.error,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        getIt<AlertService>().showAlert(
+          context: context,
+          title: LocaleKeys.error.tr(),
+          subtitle: e.toString(),
+          status: AlertStatus.error,
+        );
+      });
     }
     checkFormValidity();
 

@@ -6,13 +6,14 @@ import 'package:bakeDelivary/gen/assets.gen.dart';
 import 'package:bakeDelivary/generated/locale_keys.g.dart';
 import 'package:bakeDelivary/shared_widgets/cached_network_image_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../home/domain/entities/all_product_entity.dart';
 import '../../../home/domain/entities/process_order_entity.dart';
 import '../manager/order_details_cubit.dart';
 import 'package:bakeDelivary/features/cart/domain/entities/order_entity.dart';
 import 'package:intl/intl.dart';
 
 class OrdersPlacedSection extends StatelessWidget {
-  final ProcessOrderEntity orderDetails;
+  final OrderDetailsEntity orderDetails;
 
   const OrdersPlacedSection({required this.orderDetails});
 
@@ -37,9 +38,9 @@ class OrdersPlacedSection extends StatelessWidget {
           ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
-            itemCount: orderDetails.products.length,
+            itemCount: orderDetails.products?.length,
             itemBuilder: (context, index) {
-              final order = orderDetails.products[index];
+              final order = orderDetails.products?[index];
 
               return Column(
                 children: [
@@ -48,7 +49,7 @@ class OrdersPlacedSection extends StatelessWidget {
                     child: Row(
                       children: [
                         CachedNetworkImageWidget(
-                          url: order.image,
+                          url: order?.image,
                           height: 39.w,
                           width: 59.w,
                           radius: 8.w,
@@ -63,7 +64,7 @@ class OrdersPlacedSection extends StatelessWidget {
                               Flexible(
                                 flex: 3,
                                 child: Text(
-                                  order.name,
+                                  order!.name ??'',
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppColors.mainTextColor,
                                     fontWeight: FontWeight.w300,
@@ -102,7 +103,7 @@ class OrdersPlacedSection extends StatelessWidget {
                     ),
                   ),
                   // Full-width Divider between products
-                  if (index != orderDetails.products.length - 1)
+                  if (index != orderDetails.products!.length - 1)
                     Divider(
                       color: AppColors.stroke, 
                       thickness: 1,

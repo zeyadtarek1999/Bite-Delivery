@@ -13,6 +13,7 @@ class OrderDetailsWidget extends StatelessWidget {
   final String customerName;
   final String deliveryDetails;
   final String phoneNumber;
+  final int orderId;
   final String address;
   final String street;
   final String building;
@@ -24,6 +25,7 @@ class OrderDetailsWidget extends StatelessWidget {
   const OrderDetailsWidget({
     Key? key,
     required this.customerName,
+    required this.orderId,
     required this.deliveryDetails,
     required this.phoneNumber,
     required this.address,
@@ -108,7 +110,7 @@ class OrderDetailsWidget extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => MapScreen(latitude: latitude, longitude: longitude),
+                            builder: (_) => MapScreen(latitude:latitude , longitude:longitude ),
                           ),
                         );
                       },

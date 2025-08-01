@@ -10,8 +10,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bakeDelivary/injection_container.dart';
 import 'package:bakeDelivary/features/home/presentation/manager/home_cubit.dart';
-import 'package:bakeDelivary/features/profile/presentation/manager/profile_cubit.dart'; // Import ProfileCubit
-import 'package:bakeDelivary/shared_widgets/buttons/elevated_btn_widget.dart'; // Import your ElevatedButton Widget
+import 'package:bakeDelivary/features/profile/presentation/manager/profile_cubit.dart';
+import 'package:bakeDelivary/shared_widgets/buttons/elevated_btn_widget.dart';
+
+import '../../../../core/app_constants/local_cache_keys.dart';
+import '../../../../core/helpers/shared_prefrences.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -19,24 +22,41 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String? role;
+
   @override
   void initState() {
     super.initState();
     final homeCubit = getIt<HomeCubit>();
-    homeCubit
-        .fetchProcessingOrders(); // Fetch processing orders when the screen is loaded
-    homeCubit.checkRoleAndNavigate(context); // Ensure role check
+    homeCubit.fetchOrdersAccordingToRole();
+    homeCubit.checkRoleAndNavigate(context);
 
+    // Load profile
     getIt<ProfileCubit>().loadProfile();
+
+    // Load role & fetch branches if owner
+    _initRoleAndBranches();
+  }
+
+  Future<void> _initRoleAndBranches() async {
+    final cachedRole = await getIt<CacheHelper>().getData(key: AppLocalCacheKey.role);
+    setState(() => role = cachedRole ?? '');
+
+    final homeCubit = getIt<HomeCubit>();
+
+    if (role == 'owner') {
+      await homeCubit.fetchOwnerBranches();
+      if (homeCubit.ownerBranches.isNotEmpty) {
+        homeCubit.setSelectedBranch(homeCubit.ownerBranches.first);
+      }
+    }
   }
 
   String formatDate(String date) {
     try {
-      DateTime parsedDate =
-          DateTime.parse(date); // Parse the date from the string
-      var formatter = DateFormat("h:mm a"); // Format it to match "9:41 م"
-      String formattedTime = formatter.format(parsedDate);
-      return '$formattedTime | اليوم';
+      DateTime parsedDate = DateTime.parse(date);
+      var formatter = DateFormat("h:mm a");
+      return '${formatter.format(parsedDate)} | اليوم';
     } catch (e) {
       return 'Invalid date';
     }
@@ -46,24 +66,25 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (BuildContext context, HomeState state) {
-        if (state is HomeLoading) {
+        final homeCubit = getIt<HomeCubit>();
+        final orders =  role == 'owner' ?homeCubit.processingOrders :role == 'manager' ? homeCubit.managerOrders : homeCubit.processingOrders;
+        final selectedBranch = homeCubit.selectedBranch;
+        final profile = getIt<ProfileCubit>().profileData;
+
+        // Wait until everything is ready
+        final isLoading = state is HomeLoading  ;
+
+        if (isLoading) {
           return Scaffold(
-            body: Center(child: CircularProgressIndicator(color: AppColors.mainColor,)),
+            body: Center(child: CircularProgressIndicator(color: AppColors.mainColor)),
           );
         }
+
         if (state is HomeError) {
           return Scaffold(
             body: Center(child: Assets.images.emptyOrder.image()),
           );
         }
-
-
-        // Get profile information
-
-        // Here you can get the orders from processingOrders list
-        final homeCubit = getIt<HomeCubit>();
-        final orders = homeCubit.processingOrders; // Use the fetched orders
-
 
         return Scaffold(
           body: SafeArea(
@@ -71,25 +92,47 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Column(
-                  crossAxisAlignment:   CrossAxisAlignment.start,
-                   children: <Widget>[
-                    BlocBuilder<ProfileCubit, ProfileState>(
-                      builder: (context, state) {
-                        final profile = getIt<ProfileCubit>().profileData;
-                        return state is ProfileLoading
-                            ? Center(child: CircularProgressIndicator(color: AppColors.mainColor))
-                            : UserInfoContainer(
-                          userName: profile!.name,
-                          branchInfo: "فرع المقاصف، حدائق حلوان",
-                          onPressed: () {
-                            getIt<ProfileCubit>().logout(context);
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    UserInfoContainer(
+                      userName: profile?.name ?? '',
+                      role: role!,
+                      selectedBranchName: role == 'owner' ? selectedBranch?.name ??'' : profile?.branchName ?? '',
+                      onBranchPressed: () {
+                        showModalBottomSheet(
+                          context: context,
+                          backgroundColor: AppColors.containerColor,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+                          ),
+                          builder: (_) {
+                            return Padding(
+                              padding: EdgeInsets.all(16.r),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: homeCubit.ownerBranches.map((branch) {
+                                  return ListTile(
+                                    title: Text(branch.name, style: TextStyle(color: Colors.white)),
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                      homeCubit.setSelectedBranch(branch);
+                                    },
+                                  );
+                                }).toList(),
+                              ),
+                            );
                           },
                         );
                       },
+                      onPressed: () {
+                        getIt<ProfileCubit>().logout(context);
+                      },
                     ),
+
                     SizedBox(height: 20.h),
 
-                     if (orders.isEmpty)
+                    if (orders.isEmpty)
                       Center(child: Assets.images.emptyOrder.image())
                     else
                       ListView.separated(
@@ -101,14 +144,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           final order = orders[index];
                           return OrderCartWidget(
                             text: '${LocaleKeys.order.tr()} ${order.id}',
-                            subText: formatDate(order.createdAt),
+                            // subText: formatDate(order.),
                             onPressed: () {
                               Navigator.pushNamed(
                                 context,
                                 AppRoutes.orderDetailsDelivary,
                                 arguments: order.id,
                               );
-                              print("Order ${order.id} details");
                             },
                           );
                         },

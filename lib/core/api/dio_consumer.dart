@@ -49,17 +49,23 @@ class DioConsumer implements ApiConsumer {
   @override
   Future<dynamic> post(String path,
       {Map<String, dynamic>? body,
-      bool formDataIsEnabled = false,
-      Map<String, dynamic>? queryParameters}) async {
+        bool formDataIsEnabled = false,
+        Map<String, dynamic>? queryParameters}) async {
     try {
       final response = await client.post(path,
           queryParameters: queryParameters,
           data: formDataIsEnabled ? FormData.fromMap(body!) : body);
+
+      if (response.data is String) {
+         throw ServerException('  ${response.data}');
+      }
+
       return response.data;
     } on DioException catch (error) {
       return _handleDioException(error);
     }
   }
+
 
   @override
   Future<dynamic> put(String path,

@@ -8,13 +8,13 @@ import 'package:bakeDelivary/core/utils/app_colors.dart'; // Adjust with your Ap
 
 class OrderCartWidget extends StatelessWidget {
   final String text;
-  final String subText;
+  // final String subText;
   final VoidCallback onPressed;
 
   const OrderCartWidget({
     super.key,
     required this.text,
-    required this.subText,
+    // required this.subText,
     required this.onPressed,
   });
 
@@ -50,16 +50,16 @@ class OrderCartWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 // Subtext
-                Text(
-                  subText,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.hintColor,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,  // Ensures truncation
-                ),
+                // Text(
+                //   subText,
+                //   style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                //     fontSize: 12.sp,
+                //     fontWeight: FontWeight.w400,
+                //     color: AppColors.hintColor,
+                //   ),
+                //   overflow: TextOverflow.ellipsis,
+                //   maxLines: 1,  // Ensures truncation
+                // ),
               ],
             ),
           ),

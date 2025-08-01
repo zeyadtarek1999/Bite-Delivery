@@ -170,5 +170,21 @@
   "signInTitle": "Sign In",
   "branchManager": "Branch Manager",
   "delivery": "Delivery",
-  "passwordLengthError": "Password must be at least 8 characters long."
+  "passwordLengthError": "Password must be at least 8 characters long.",
+  "selectBranch": "Select Branch",
+  "trackDelivery": "Track Delivery",
+
+  "failedToLoadMap": "Failed to load map. Please try again.",
+  "locationServiceDisabled": "Location services are disabled. Please enable them.",
+  "locationPermissionDenied": "Location permission denied.",
+  "locationPermissionPermanentlyDenied": "Location permission permanently denied. Please enable it from settings.",
+  "end_delivery": "End Delivery",
+  "open_map": "Open Map",
+  "orderLocation": "Order Location",
+  "currentLocation": "Current Location",
+  "not_assigned_message": "This order has not yet been assigned to a delivery agent.",
+  "delivery_in_progress_message": "The delivery agent is currently en route to the customer's location. Please monitor the tracking for real-time updates.",
+  "order_delivered_message": "The order has been delivered successfully.",
+  "order_processing_message": "The order is being prepared and a delivery agent will be assigned shortly."
+
 }

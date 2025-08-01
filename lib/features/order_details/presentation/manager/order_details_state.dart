@@ -8,9 +8,11 @@ class OrderDetailsInitial extends OrderDetailsState {}
 class OrderDetailsLoading extends OrderDetailsState {}
 
 class OrderDetailsLoaded extends OrderDetailsState {
-  final OrderDetails orderDetails;
+   final DeliveryLocationEntity deliveryLocation;
 
-  OrderDetailsLoaded({required this.orderDetails});
+  OrderDetailsLoaded({
+     required this.deliveryLocation,
+  });
 }
 
 class OrderDetailsError extends OrderDetailsState {

@@ -1,5 +1,5 @@
 class EndPoints {
-  static String baseUrl = 'https://freshbakes.digitalchoice-eg.com/api/';
+  static String baseUrl = 'https://freshbites.digitalchoice-eg.com/api/';
 
 
 
